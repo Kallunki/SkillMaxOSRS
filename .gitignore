@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+scratch/
+.claude/settings.local.json
+node_modules/
+package.json
+package-lock.json

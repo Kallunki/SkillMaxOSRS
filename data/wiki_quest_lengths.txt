@@ -1,0 +1,220 @@
+A Kingdom Divided|Long
+A New Leaf|Short
+A Night at the Theatre|Medium
+A Porcine of Interest|Very Short
+A Ruff Situation|Short
+A Shell of a Friend|Very Short
+A Soul's Bane|Short
+A Tail of Two Cats|Medium
+A Taste of Hope|Medium
+Alfred Grimhand's Barcrawl|Medium
+Animal Magnetism|Medium
+Another Slice of H.A.M.|Short
+At First Light|Short
+Barbarian Training|Medium
+Bear Your Soul|Short
+Below Ice Mountain|Short
+Beneath Cursed Sands|Medium
+Between a Rock...|Medium
+Big Chompy Bird Hunting|Short
+Biohazard|Short
+Black Knights' Fortress|Very Short
+Bone Voyage|Short
+Cabin Fever|Short
+Children of the Sun|Very Short
+Client of Kourend|Short
+Clock Tower|Very Short
+Cold War|Medium
+Contact!|Short
+Cook's Assistant|Very Short
+Crab Quest|Short
+Creature of Fenkenstrain|Medium
+Current Affairs|Short
+Curse of the Empty Lord|Medium
+Daddy's Home|Short
+Darkness of Hallowvale|Long
+Death Plateau|Short
+Death on the Isle|Medium
+Death to the Dorgeshuun|Medium
+Defender of Varrock|Medium
+Demon Slayer|Short
+Desert Treasure I|Long
+Desert Treasure II - The Fallen Empire|Very Long
+Devious Minds|Short
+Doric's Quest|Very Short
+Dragon Slayer I|Medium
+Dragon Slayer II|Very Long
+Dream Mentor|Medium
+Druidic Ritual|Very Short
+Dwarf Cannon|Short
+Eadgar's Ruse|Medium
+Eagles' Peak|Short
+Elemental Workshop I|Very Short
+Elemental Workshop II|Short
+Enakhra's Lament|Medium
+Enlightened Journey|Short
+Enter the Abyss|Very Short
+Ernest the Chicken|Very Short
+Ethically Acquired Antiquities|Short
+Fairytale I - Growing Pains|Medium
+Fairytale II - Cure a Queen|Medium
+Fallen From Grace|Short
+Family Crest|Medium
+Family Pest|Short
+Fight Arena|Short
+Fishing Contest|Very Short
+Forgettable Tale...|Long
+Garden of Tranquillity|Long
+Gertrude's Cat|Very Short
+Getting Ahead|Short
+Ghosts Ahoy|Medium
+Goblin Diplomacy|Very Short
+Grim Tales|Medium
+Haunted Mine|Short
+Hazeel Cult|Very Short
+Heroes' Quest|Medium
+His Faithful Servants|Very Short
+Holy Grail|Short
+Hopespear's Will|Short
+Horror from the Deep|Short
+Icthlarin's Little Helper|Medium
+Imp Catcher|Short
+In Aid of the Myreque|Medium
+In Search of Knowledge|Medium
+In Search of the Myreque|Short
+Jungle Potion|Short
+King's Ransom|Medium
+Lair of Tarn Razorlor|Medium
+Land of the Goblins|Medium
+Learning the Ropes|Very Short
+Legends' Quest|Long
+Lost City|Short
+Lunar Diplomacy|Long
+Mage Arena I|Short
+Mage Arena II|Medium
+Making Friends with My Arm|Medium
+Making History|Short
+Meat and Greet|Short
+Merlin's Crystal|Short
+Misthalin Mystery|Short
+Monk's Friend|Very Short
+Monkey Madness I|Long
+Monkey Madness II|Very Long
+Mountain Daughter|Medium
+Mourning's End Part I|Medium
+Mourning's End Part II|Long
+Mudfoot's Big Adventure|Very Short
+Murder Mystery|Short
+My Arm's Big Adventure|Medium
+Nature Spirit|Short
+Observatory Quest|Short
+Olaf's Quest|Short
+One Small Favour|Long
+Pandemonium|Short
+Perilous Moons|Medium
+Pirate's Treasure|Very Short
+Plague City|Very Short
+Priest in Peril|Short
+Prince Ali Rescue|Short
+Prying Times|Short
+Rag and Bone Man I|Short
+Rag and Bone Man II|Medium
+Rag and Bone Man III|Medium
+Ratcatchers|Medium
+Recipe for Disaster - Another Cook's Quest|Short
+Recipe for Disaster - Defeating the Culinaromancer|Short
+Recipe for Disaster - Freeing Evil Dave|Medium
+Recipe for Disaster - Freeing King Awowogei|Long
+Recipe for Disaster - Freeing Pirate Pete|Medium
+Recipe for Disaster - Freeing Sir Amik Varze|Medium
+Recipe for Disaster - Freeing Skrach Uglogwee|Medium
+Recipe for Disaster - Freeing the Goblin generals|Short
+Recipe for Disaster - Freeing the Lumbridge Guide|Short
+Recipe for Disaster - Freeing the Mountain Dwarf|Short
+Recruitment Drive|Short
+Regicide|Long
+Romeo & Juliet|Short
+Roving Elves|Short
+Royal Trouble|Medium
+Rum Deal|Medium
+Rune Mysteries|Short
+Scorpion Catcher|Short
+Scrambled!|Short
+Sea Slug|Short
+Secrets of the North|Medium
+Shades of Mort'ton|Short
+Shadow of the Storm|Medium
+Shadows of Custodia|Short
+Sheep Herder|Short
+Sheep Shearer|Very Short
+Shield of Arrav|Short
+Shield of Arrav - Black Arm Gang|Short
+Shield of Arrav - Phoenix Gang|Short
+Shilo Village|Medium
+Sins of the Father|Long
+Skippy and the Mogres|Very Short
+Sleeping Giants|Very Short
+Song of the Elves|Very Long
+Spirits of the Elid|Short
+Swan Song|Medium
+Tai Bwo Wannai Trio|Medium
+Tale of the Righteous|Short
+Tears of Guthix|Very Short
+Temple of Ikov|Medium
+Temple of the Eye|Short
+The Ascent of Arceuus|Short
+The Birds and the Wasps|Short
+The Blood Moon Rises|Very Long
+The Corsair Curse|Short
+The Curse of Arrav|Medium
+The Depths of Despair|Short
+The Dig Site|Medium
+The Enchanted Key|Medium
+The Eyes of Glouphrie|Medium
+The Feud|Medium
+The Final Dawn|Long
+The Forsaken Tower|Short
+The Fractured Archive|Medium
+The Fremennik Exiles|Medium
+The Fremennik Isles|Medium
+The Fremennik Trials|Medium
+The Garden of Death|Short
+The General's Shadow|Medium
+The Giant Dwarf|Medium
+The Golem|Short
+The Grand Tree|Medium
+The Graveyard|Medium
+The Great Brain Robbery|Medium
+The Hand in the Sand|Short
+The Heart of Darkness|Medium
+The Ides of Milk|Short
+The Knight's Sword|Short
+The Lost Tribe|Short
+The Path of Glouphrie|Medium
+The Queen of Thieves|Very Short
+The Red Reef|Medium
+The Restless Ghost|Short
+The Ribbiting Tale of a Lily Pad Labour Dispute|Very Short
+The Slug Menace|Medium
+The Tourist Trap|Medium
+The Writing's on the Wall|Short
+Throne of Miscellania|Medium
+Tower of Life|Medium
+Tree Gnome Village|Short
+Tribal Totem|Very Short
+Troll Romance|Short
+Troll Stronghold|Short
+Troubled Tortugans|Medium
+Twilight's Promise|Short
+Underground Pass|Long
+Vale Totems|Very Short
+Vampyre Slayer|Very Short
+Wanted!|Medium
+Watchtower|Medium
+Waterfall Quest|Short
+What Lies Below|Short
+While Guthix Sleeps|Very Long
+Witch's House|Very Short
+Witch's Potion|Very Short
+X Marks the Spot|Very Short
+Zogre Flesh Eaters|Short

@@ -1,0 +1,513 @@
+/* OSRS quest planner (greedy simulation, see CLAUDE.md "Algorithm idea").
+ * UMD: browser global `Planner`, Node `require('./planner.js')`.
+ *   Planner.plan(DATA, {xp:{Skill:xp}, doneQuests:[names], doneDiaries:['Region|Tier'],
+ *                       diaryTargets:{Region:'None'|'Easy'|'Medium'|'Hard'|'Elite'}, boosts:{Skill:n}, lampPriority:[Skill,...],
+ *                       lampExclude:[Skill,...], shortFirst:bool, deprioritize:bool})
+ */
+(function (root, factory) {
+  if (typeof module !== 'undefined' && module.exports) module.exports = factory();
+  else root.Planner = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var TIERS = ['Easy', 'Medium', 'Hard', 'Elite'];
+  var MAX_LEVEL = 99;
+
+  // ---- XP table --------------------------------------------------------------------------------------------------
+  var XP_AT = [0, 0];
+  (function () {
+    var pts = 0;
+    for (var l = 1; l < MAX_LEVEL; l++) {
+      pts += Math.floor(l + 300 * Math.pow(2, l / 7));
+      XP_AT[l + 1] = Math.floor(pts / 4);
+    }
+  })();
+  function xpFor(level) { return level <= 1 ? 0 : XP_AT[Math.min(level, MAX_LEVEL)]; }
+  function levelOf(xp) { // binary search: highest level whose xp threshold is <= xp
+    var lo = 1, hi = MAX_LEVEL;
+    while (lo < hi) {
+      var mid = (lo + hi + 1) >> 1;
+      if (xp >= XP_AT[mid]) lo = mid; else hi = mid - 1;
+    }
+    return lo;
+  }
+
+  function combatLevel(lv) {
+    var base = 0.25 * (lv.Defence + lv.Hitpoints + Math.floor(lv.Prayer / 2));
+    var melee = 0.325 * (lv.Attack + lv.Strength);
+    var ranged = 0.325 * Math.floor(lv.Ranged * 1.5);
+    var mage = 0.325 * Math.floor(lv.Magic * 1.5);
+    return Math.floor(base + Math.max(melee, ranged, mage));
+  }
+
+  // ---- task construction -----------------------------------------------------------------------------------------
+  // Combat-skill-only lamps stay unassigned ("your choice"); mixed lamps are planned on their non-combat skills only.
+  var COMBAT = ['Attack', 'Strength', 'Defence', 'Hitpoints', 'Ranged', 'Magic', 'Prayer'];
+  // Skills in `exclude` (user's choice) are never planned for lamps either.
+  function planLamps(lamps, exclude) {
+    var usable = function (s) { return COMBAT.indexOf(s) < 0 && (exclude || []).indexOf(s) < 0; };
+    return (lamps || []).map(function (l) {
+      var c = Object.assign({}, l);
+      c.skills = (l.skills || []).filter(usable);
+      if (l.pairs) c.pairs = l.pairs.filter(function (pr) { return usable(pr[0]) && usable(pr[1]); });
+      return c;
+    });
+  }
+
+  var LENGTHS = ['Very Short', 'Short', 'Medium', 'Long', 'Very Long'];
+  // Rank for "short quests first": unknown length and diaries sort as Medium.
+  function lengthRank(t) { var i = LENGTHS.indexOf(t.length); return i < 0 ? 2 : i; }
+
+  function buildTasks(D, input, doneQ, doneD) {
+    var tasks = {};
+    var order = [];
+    var warnings = [];
+
+    function addQuest(name) {
+      var id = 'q:' + name;
+      if (tasks[id] || doneQ[name]) return;
+      var q = D.quests[name];
+      if (!q) { warnings.push('unknown quest ' + name); return; }
+      var t = {
+        id: id, kind: 'quest', name: name, mini: q.type === 'MINIQUEST', pre: [], skills: q.skills || [],
+        qp: q.qp || 0, combat: q.combat || 0, length: q.length || '', xp: q.xp || [], lamps: planLamps(q.lamps, input.lampExclude), qpReward: q.qpReward || 0
+      };
+      tasks[id] = t; order.push(id);
+      (q.pre || []).forEach(function (p) {
+        t.pre.push('q:' + p);
+        if (!doneQ[p]) addQuest(p);
+      });
+    }
+
+    // quests: everything except miniquests; required miniquests come in through the prerequisite closure
+    Object.keys(D.quests).forEach(function (n) { if (D.quests[n].type !== 'MINIQUEST') addQuest(n); });
+
+    // diaries up to each region's target tier
+    var byKey = {};
+    D.diaries.forEach(function (d) { byKey[d.region + '|' + d.tier] = d; });
+    var diaryTasks = [];
+    D.diaries.forEach(function (d) {
+      var target = (input.diaryTargets || {})[d.region] || 'None';
+      var ti = TIERS.indexOf(d.tier), tg = TIERS.indexOf(target);
+      if (tg < 0 || ti > tg || doneD[d.region + '|' + d.tier]) return;
+      diaryTasks.push(d);
+    });
+    diaryTasks.forEach(function (d) {
+      var id = 'd:' + d.region + '|' + d.tier;
+      var t = {
+        id: id, kind: 'diary', name: d.region + ' ' + d.tier, region: d.region, tier: d.tier, mini: false, pre: [],
+        skills: d.skills,
+        qp: d.qp || 0, combat: d.combat || 0, xp: [], lamps: planLamps(d.lamp ? [d.lamp] : [], input.lampExclude), qpReward: 0
+      };
+      tasks[id] = t; order.push(id);
+      (d.quests || []).forEach(function (p) { t.pre.push('q:' + p); if (!doneQ[p]) addQuest(p); });
+      var ti = TIERS.indexOf(d.tier);
+      if (ti > 0 && !doneD[d.region + '|' + TIERS[ti - 1]]) t.pre.push('d:' + d.region + '|' + TIERS[ti - 1]);
+    });
+    return { tasks: tasks, order: order, warnings: warnings };
+  }
+
+  // ---- planner ---------------------------------------------------------------------------------------------------
+  function plan(D, input) {
+    var skills = D.skills;
+    var boosts = input.boosts || D.boosts || {};
+    var doneQ = {}, doneD = {};
+    (input.doneQuests || []).forEach(function (n) { doneQ[n] = true; });
+    (input.doneDiaries || []).forEach(function (n) { doneD[n] = true; });
+
+    var xp = {};
+    skills.forEach(function (s) { xp[s] = Math.max(0, (input.xp && input.xp[s]) || 0); });
+    // Hitpoints starts at level 10 (1154 xp) on every account.
+    if (xp.Hitpoints < xpFor(10)) xp.Hitpoints = xpFor(10);
+    var startXp = Object.assign({}, xp);
+
+    var qp = 0;
+    Object.keys(doneQ).forEach(function (n) { if (D.quests[n]) qp += D.quests[n].qpReward || 0; });
+
+    var built = buildTasks(D, input, doneQ, doneD);
+    var tasks = built.tasks;
+    var remaining = built.order.slice(); // ids, original order
+    var doneIds = {};
+    Object.keys(doneQ).forEach(function (n) { doneIds['q:' + n] = true; });
+    Object.keys(doneD).forEach(function (n) { doneIds['d:' + n] = true; });
+
+    function levels() {
+      var l = {};
+      skills.forEach(function (s) { l[s] = levelOf(xp[s]); });
+      return l;
+    }
+    function boostOf(s) { return boosts[s] || 0; }
+    var lampPrio = (input.lampPriority || []).filter(function (s, i, a) { return skills.indexOf(s) >= 0 && a.indexOf(s) === i; });
+
+    // Skill for a single-skill lamp: first priority skill still short of its target (and allowed, level >= minLvl when lv given),
+    // otherwise the allowed skill with the largest deficit. Returns null if none qualifies.
+    function pickLampSkill(l, deficit, lv) {
+      var ok = function (s) { return l.skills.indexOf(s) >= 0 && deficit[s] > 0 && (!lv || lv[s] >= l.minLvl); };
+      for (var i = 0; i < lampPrio.length; i++) if (ok(lampPrio[i])) return lampPrio[i];
+      var best = null;
+      l.skills.forEach(function (s) { if (ok(s) && (best === null || deficit[s] > deficit[best])) best = s; });
+      return best;
+    }
+
+    // Pair lamps (Monkey Madness I): the same amount goes to both skills of one pair. Best pair by covered deficit, or null.
+    function bestPair(l, deficit, lv) {
+      var best = null, bestVal = 0;
+      l.pairs.forEach(function (pr) {
+        if (lv && (lv[pr[0]] < l.minLvl || lv[pr[1]] < l.minLvl)) return;
+        var val = Math.min(l.amount, deficit[pr[0]]) + Math.min(l.amount, deficit[pr[1]]);
+        if (val > bestVal) { bestVal = val; best = pr; }
+      });
+      return best;
+    }
+
+    // Next tier per region: the lowest tier above the selected one that is not done (regions set to None are left out).
+    // Lamps the selected goals do not need go towards these levels instead; the tiers themselves are not planned.
+    var nextT = {}, nextFor = {};
+    skills.forEach(function (s) { nextT[s] = 1; });
+    Object.keys(input.diaryTargets || {}).forEach(function (region) {
+      var ti = TIERS.indexOf(input.diaryTargets[region]);
+      if (ti < 0) return;
+      var up = TIERS.slice(ti + 1).filter(function (t) { return !doneD[region + '|' + t]; })[0];
+      D.diaries.forEach(function (d) {
+        if (d.region !== region || d.tier !== up) return;
+        d.skills.forEach(function (r) {
+          var need = r.boost ? Math.max(1, r.lvl - boostOf(r.s)) : r.lvl;
+          if (need > nextT[r.s]) { nextT[r.s] = need; nextFor[r.s] = region + ' ' + up; }
+        });
+      });
+    });
+
+    // Requirement scan for the remaining tasks: per-skill target level T_s, fixed xp, lamp list, max combat.
+    function analyse() {
+      var T = {}, fixed = {}, lamps = [], maxCombat = 0;
+      skills.forEach(function (s) { T[s] = 1; fixed[s] = 0; });
+      remaining.forEach(function (id) {
+        var t = tasks[id];
+        t.skills.forEach(function (r) {
+          var need = r.boost ? Math.max(1, r.lvl - boostOf(r.s)) : r.lvl;
+          if (need > T[r.s]) T[r.s] = need;
+        });
+        t.xp.forEach(function (p) { fixed[p[0]] += p[1]; });
+        t.lamps.forEach(function (l) { lamps.push(l); });
+        if (t.combat > maxCombat) maxCombat = t.combat;
+      });
+      // Combat level requirements: raise the cheapest skills until the projected final levels reach the maximum.
+      if (maxCombat > 0) {
+        var proj = {};
+        skills.forEach(function (s) { proj[s] = Math.max(T[s], levelOf(xp[s] + fixed[s])); });
+        var add = raiseCombat(proj, maxCombat);
+        Object.keys(add).forEach(function (s) { if (add[s] > T[s]) T[s] = add[s]; });
+      }
+      // Pooled lamp estimate (ignores minLvl/timing): biggest lamps first, to the skill with the largest deficit.
+      var deficit = {};
+      skills.forEach(function (s) { deficit[s] = Math.max(0, xpFor(T[s]) - xp[s] - fixed[s]); });
+      var lampAlloc = {};
+      skills.forEach(function (s) { lampAlloc[s] = 0; });
+      lamps.slice().sort(function (a, b) { return b.amount - a.amount; }).forEach(function (l) {
+        if (l.pairs) {
+          var bp = bestPair(l, deficit, null);
+          if (bp) bp.forEach(function (s) { lampAlloc[s] += l.amount; deficit[s] = Math.max(0, deficit[s] - l.amount); });
+          return;
+        }
+        var best = pickLampSkill(l, deficit, null);
+        if (best === null) return;
+        lampAlloc[best] += l.amount;
+        deficit[best] = Math.max(0, deficit[best] - l.amount);
+      });
+      return { T: T, fixed: fixed, lampAlloc: lampAlloc, minManual: deficit };
+    }
+
+    // Cheapest way (greedy, one combat level at a time) to lift the combat level of `lv` to `want`.
+    // Returns {skill: newLevel} for the raised skills. Memoised: analyse() asks the same question many times.
+    var combatMemo = {};
+    function raiseCombat(lv, want) {
+      var cs = D.combatSkills, cur = {}, out = {};
+      cs.forEach(function (s) { cur[s] = lv[s]; });
+      var key = want + ':' + cs.map(function (s) { return cur[s]; }).join(',');
+      if (combatMemo[key]) return Object.assign({}, combatMemo[key]);
+      var cmb;
+      while ((cmb = combatLevel(cur)) < want) {
+        var goal = cmb + 1, best = null, bestCost = Infinity, bestLvl = 0;
+        cs.forEach(function (s) {
+          var orig = cur[s], l = orig;
+          while (l < MAX_LEVEL && combatLevel(cur) < goal) cur[s] = ++l;
+          var ok = combatLevel(cur) >= goal;
+          cur[s] = orig;
+          if (!ok) return;
+          var cost = xpFor(l) - xpFor(orig);
+          if (cost < bestCost) { bestCost = cost; best = s; bestLvl = l; }
+        });
+        if (best === null) break;
+        cur[best] = bestLvl; out[best] = bestLvl;
+      }
+      combatMemo[key] = out;
+      return Object.assign({}, out);
+    }
+
+    function meets(t, lv, cmb) {
+      if (qp < t.qp || cmb < t.combat) return false;
+      for (var i = 0; i < t.skills.length; i++) {
+        var r = t.skills[i];
+        if (lv[r.s] >= r.lvl) continue;
+        if (r.boost && lv[r.s] + boostOf(r.s) >= r.lvl) continue;
+        return false;
+      }
+      return true;
+    }
+    function prereqsDone(t) {
+      for (var i = 0; i < t.pre.length; i++) if (!doneIds[t.pre[i]]) return false;
+      return true;
+    }
+    function boostsUsed(t, lv) {
+      var res = [];
+      t.skills.forEach(function (r) {
+        if (lv[r.s] < r.lvl && r.boost) res.push({ skill: r.s, level: lv[r.s], boost: r.lvl - lv[r.s] });
+      });
+      return res;
+    }
+
+    // Training targets for a task from the current state: {skill: level}
+    function trainTargets(t, lv) {
+      var tg = {};
+      t.skills.forEach(function (r) {
+        if (lv[r.s] >= r.lvl) return;
+        var need = r.boost ? r.lvl - boostOf(r.s) : r.lvl;
+        if (need > lv[r.s] && (!tg[r.s] || need > tg[r.s])) tg[r.s] = need;
+      });
+      var after = Object.assign({}, lv);
+      Object.keys(tg).forEach(function (s) { after[s] = tg[s]; });
+      if (combatLevel(after) < t.combat) {
+        var add = raiseCombat(after, t.combat);
+        Object.keys(add).forEach(function (s) { tg[s] = add[s]; });
+      }
+      return tg;
+    }
+
+    var steps = [];
+    var manual = {};
+    skills.forEach(function (s) { manual[s] = 0; });
+    var pending = [];     // lamps waiting for a skill that reaches minLvl
+    var unassigned = [];
+    var unresolved = [];
+
+    var initial = analyse();
+
+    function logStep(step) {
+      step.n = steps.length + 1;
+      step.levelsAfter = levels();
+      steps.push(step);
+    }
+
+    // Try to place pending lamps; returns applied [{skill, amount, from, minLvl, pair|next}] and drops lamps nobody can use.
+    function settleLamps(a) {
+      var applied = [];
+      var lv = levels();
+      var deficit = {};
+      skills.forEach(function (s) { deficit[s] = Math.max(0, xpFor(a.T[s]) - xp[s] - a.fixed[s]); });
+      var nextDeficit = function () {
+        var nd = {};
+        skills.forEach(function (s) { nd[s] = Math.max(0, xpFor(nextT[s]) - xp[s] - a.fixed[s]); });
+        return nd;
+      };
+      pending.sort(function (x, y) { return y.amount - x.amount; });
+      var keep = [];
+      pending.forEach(function (l) {
+        if (l.pairs) {
+          var pr = bestPair(l, deficit, lv);
+          if (pr) {
+            pr.forEach(function (s) {
+              applied.push({ skill: s, amount: l.amount, from: l.from, minLvl: l.minLvl, pair: pr });
+              xp[s] += l.amount;
+              deficit[s] = Math.max(0, deficit[s] - l.amount);
+            });
+            pr.forEach(function (s) { lv[s] = levelOf(xp[s]); });
+          } else if (bestPair(l, deficit, null)) keep.push(l);
+          else unassigned.push({ from: l.from, amount: l.amount, skills: l.skills, minLvl: l.minLvl, pairs: l.pairs });
+          return;
+        }
+        var anyDeficit = l.skills.some(function (s) { return deficit[s] > 0; });
+        var best = pickLampSkill(l, deficit, lv), next = null;
+        if (!anyDeficit) { // the selected goals do not need this lamp
+          var nd = nextDeficit();
+          best = pickLampSkill(l, nd, lv);
+          if (best !== null) next = nextFor[best];
+          else anyDeficit = pickLampSkill(l, nd, null) !== null; // keep it until a skill reaches minLvl
+        }
+        if (best !== null) {
+          applied.push({ skill: best, amount: l.amount, from: l.from, minLvl: l.minLvl, next: next });
+          xp[best] += l.amount;
+          deficit[best] = Math.max(0, deficit[best] - l.amount);
+          lv[best] = levelOf(xp[best]);
+        } else if (anyDeficit) keep.push(l);
+        else unassigned.push({ from: l.from, amount: l.amount, skills: l.skills, minLvl: l.minLvl });
+      });
+      pending = keep;
+      return applied;
+    }
+
+    function complete(t, lv) {
+      var gains = [];
+      var used = boostsUsed(t, lv);
+      t.xp.forEach(function (p) { xp[p[0]] += p[1]; gains.push({ skill: p[0], xp: p[1] }); });
+      qp += t.qpReward;
+      doneIds[t.id] = true;
+      remaining.splice(remaining.indexOf(t.id), 1);
+      t.lamps.forEach(function (l) { pending.push({ amount: l.amount, skills: l.skills, minLvl: l.minLvl, pairs: l.pairs, from: t.name }); });
+      var applied = settleLamps(analyse());
+      logStep({
+        type: t.kind, name: t.name, mini: t.mini, region: t.region, tier: t.tier,
+        gains: gains, lamps: applied, boosts: used, qpReward: t.qpReward, length: t.length
+      });
+    }
+
+    function train(tg) {
+      Object.keys(tg).sort(function (a, b) { return skills.indexOf(a) - skills.indexOf(b); }).forEach(function (s) {
+        var need = xpFor(tg[s]) - xp[s];
+        if (need <= 0) return;
+        var fromLevel = levelOf(xp[s]);
+        xp[s] += need; manual[s] += need;
+        var applied = settleLamps(analyse());
+        logStep({ type: 'train', skill: s, fromLevel: fromLevel, toLevel: tg[s], xpNeeded: need, gains: [{ skill: s, xp: need }], lamps: applied });
+      });
+    }
+
+    // Fixed XP per skill that only arrives once t is done: t itself and every remaining task that (transitively) needs t.
+    // That XP can never help reach t's own requirements, so the pick below must not count it as future help.
+    var descMemo = {};
+    function descendants(id) {
+      if (descMemo[id]) return descMemo[id];
+      var out = {}; out[id] = true;
+      var grew = true;
+      while (grew) {
+        grew = false;
+        Object.keys(tasks).forEach(function (j) {
+          if (out[j]) return;
+          if (tasks[j].pre.some(function (p) { return out[p]; })) { out[j] = true; grew = true; }
+        });
+      }
+      return (descMemo[id] = Object.keys(out));
+    }
+    function xpAfter(t) {
+      var res = {};
+      descendants(t.id).forEach(function (j) {
+        if (doneIds[j]) return;
+        tasks[j].xp.forEach(function (p) { res[p[0]] = (res[p[0]] || 0) + p[1]; });
+      });
+      return res;
+    }
+
+    // Main loop
+    var nQuestTasks = Object.keys(tasks).filter(function (id) { return tasks[id].kind === 'quest' && !tasks[id].mini; }).length;
+    var guard = 0;
+    while (remaining.length && guard++ < 5000) {
+      var lv = levels(), cmb = combatLevel(lv);
+      var a = analyse();
+      var ready = remaining.map(function (id) { return tasks[id]; }).filter(prereqsDone);
+
+      // Deprioritize: quests nothing left needs (no quest prereq, no diary except the all-quests cape tiers); 'Very Long' finales stay.
+      // Also just-in-time: a needed quest that is not the last open prerequisite of anything waits (after the quests that are).
+      var needed = {}, lastOpen = {};
+      if (input.deprioritize) remaining.forEach(function (id) {
+        var u = tasks[id];
+        if (u.kind === 'diary' && u.pre.length >= nQuestTasks) return;
+        u.pre.forEach(function (p) { needed[p] = true; });
+        var open = u.pre.filter(function (p) { return !doneIds[p]; });
+        if (open.length === 1) lastOpen[open[0]] = true;
+      });
+      var early = function (t) { return !!input.deprioritize && t.mini && needed[t.id] && !lastOpen[t.id]; };
+      var oneOff = function (t) { return !!input.deprioritize && t.kind === 'quest' && t.length !== 'Very Long' && !needed[t.id]; };
+
+      // 1. anything doable right now: best usefulness first
+      var doable = ready.filter(function (t) { return meets(t, lv, cmb); });
+      if (doable.length) {
+        var deficit = {};
+        skills.forEach(function (s) { deficit[s] = Math.max(0, xpFor(a.T[s]) - xp[s] - a.fixed[s]); });
+        var bestT = null, bestScore = -1, bestRank = 0;
+        doable.forEach(function (t) {
+          var score = 0;
+          t.xp.forEach(function (p) { score += Math.min(p[1], Math.max(0, xpFor(a.T[p[0]]) - xp[p[0]])); });
+          t.lamps.forEach(function (l) {
+            if (l.pairs) {
+              var bp = bestPair(l, deficit, null);
+              if (bp) score += Math.min(l.amount, deficit[bp[0]]) + Math.min(l.amount, deficit[bp[1]]);
+              return;
+            }
+            var m = 0; l.skills.forEach(function (s) { if (deficit[s] > m) m = deficit[s]; });
+            score += Math.min(l.amount, m);
+          });
+          score = score * 1000 + t.qpReward;
+          // short-first: only reorders what is doable right now; never pulls in a quest whose requirements are missing
+          var rank = (oneOff(t) ? 10 : early(t) ? 5 : 0) + (input.shortFirst ? lengthRank(t) : 0);
+          if (bestT === null || rank < bestRank || (rank === bestRank && score > bestScore)) { bestScore = score; bestRank = rank; bestT = t; }
+        });
+        complete(bestT, lv);
+        continue;
+      }
+
+      // 2. nothing doable: pick the task whose missing requirements cost the least extra manual XP
+      var fut = {};
+      skills.forEach(function (s) { fut[s] = a.fixed[s] + a.lampAlloc[s]; });
+      var pick = null;
+      ready.forEach(function (t) {
+        if (qp < t.qp) return; // QP cannot be trained
+        var tg = trainTargets(t, lv);
+        var after = Object.assign({}, lv);
+        Object.keys(tg).forEach(function (s) { after[s] = tg[s]; });
+        if (!meets(t, after, combatLevel(after))) return;
+        var raw = 0, extra = 0, late = xpAfter(t);
+        Object.keys(tg).forEach(function (s) {
+          var cur = xp[s], need = xpFor(tg[s]), Tx = Math.max(xpFor(a.T[s]), need);
+          var direct = need - cur, f = Math.max(0, fut[s] - (late[s] || 0));
+          raw += direct;
+          extra += direct + Math.max(0, Tx - need - f) - Math.max(0, Tx - cur - f);
+        });
+        var reward = 0;
+        t.xp.forEach(function (p) { reward += p[1]; });
+        t.lamps.forEach(function (l) { reward += l.amount * (l.pairs ? 2 : 1); });
+        var cand = { t: t, tg: tg, extra: extra, raw: raw, reward: reward };
+        if (!pick || cand.extra < pick.extra ||
+            (cand.extra === pick.extra && (cand.reward > pick.reward ||
+              (cand.reward === pick.reward && cand.raw < pick.raw)))) pick = cand;
+      });
+      if (!pick) {
+        remaining.forEach(function (id) { unresolved.push(tasks[id].name); });
+        break;
+      }
+      train(pick.tg);
+      complete(pick.t, levels());
+    }
+
+    var totalManual = 0, minManual = 0;
+    skills.forEach(function (s) { totalManual += manual[s]; minManual += initial.minManual[s]; });
+    pending.forEach(function (l) { unassigned.push({ from: l.from, amount: l.amount, skills: l.skills, minLvl: l.minLvl, pairs: l.pairs }); });
+
+    // XP-giving miniquests that were not needed: optional suggestions
+    var optional = [];
+    Object.keys(D.quests).forEach(function (n) {
+      var q = D.quests[n];
+      if (q.type !== 'MINIQUEST' || doneQ[n] || tasks['q:' + n]) return;
+      var total = 0;
+      (q.xp || []).forEach(function (p) { total += p[1]; });
+      (q.lamps || []).forEach(function (l) { total += l.amount; });
+      if (total > 0) optional.push({ name: n, xp: q.xp || [], lamps: q.lamps || [] });
+    });
+
+    return {
+      steps: steps,
+      targets: initial.T,
+      minManualXp: initial.minManual,
+      manualXp: manual,
+      totalManualXp: totalManual,
+      totalMinManualXp: minManual,
+      unassignedLamps: unassigned,
+      unresolved: unresolved,
+      optionalMiniquests: optional,
+      startXp: startXp,
+      finalXp: xp,
+      boostTable: boosts,
+      warnings: built.warnings
+    };
+  }
+
+  return { plan: plan, xpFor: xpFor, levelOf: levelOf, combatLevel: combatLevel };
+});

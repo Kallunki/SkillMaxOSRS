@@ -1,0 +1,46 @@
+# Valbara XP-belöningar (lampor/tomes) enligt OSRS Wiki "Quest experience rewards" (hämtad 2026-12-15)
+# Format: Quest|belopp x antal|tillåtna skills|minsta level i vald skill|övrigt
+X Marks the Spot|300 x1|any|-|
+Romeo & Juliet|500 x1|any|-|
+Shield of Arrav|500 x1|any|-|QH delar upp i två gäng; byggs ihop till en quest
+Ernest the Chicken|500 x1|any|-|
+Client of Kourend|500 x2|any|-|
+The Ides of Milk|1000 x1|combat (Att/Str/Def/Mag/Ran/HP/Pray)|-|
+Demon Slayer|1000 x2|combat|-|
+Black Knights' Fortress|1000 x2|combat|-|
+Fairytale II - Cure a Queen|2500 x1|any|30|
+A New Leaf|2500 x1|combat|-|
+The Great Brain Robbery|5000 x1|any|30|
+King's Ransom|5000 x1|any|50|
+A Tail of Two Cats|2500 x2|any|30|
+Darkness of Hallowvale|2000 x3|any|30|
+A Taste of Hope|2500 x3|any|35|
+The Tourist Trap|4650 x2|Agility/Fletching/Smithing/Thieving|-|
+Shadow of the Storm|10000 x1|combat utan Prayer (wiki-verifierat 2026-12-15)|-|
+Contact!|7000 x2|combat utan Prayer (wiki-verifierat 2026-12-15)|-|
+Dream Mentor|15000 x1|combat utan Prayer/Attack (wiki-verifierat 2026-12-15)|-|
+The Fremennik Isles|10000 x2|Att/Str/Def/HP|-|
+A Kingdom Divided|10000 x2|any|40|
+One Small Favour|10000 x2|any|30|
+Recipe for Disaster - Defeating the Culinaromancer|20000 x1|any|50|
+The Final Dawn|55000 x1|combat|40|wiki-verifierat 2026-12-15
+A Night at the Theatre|20000 x4|combat utan Prayer (wiki-verifierat 2026-12-15)|50|
+Sins of the Father|15000 x6|any|60|
+Dragon Slayer II|25000 x4|combat utan Prayer (wiki-verifierat 2026-12-15)|-|
+Monkey Madness II|50000 x2|combat utan Prayer (wiki-verifierat 2026-12-15)|-|
+Monkey Madness I|15000 x2|Att/Str/Def/HP|-|Daero: 35k i Att+Def eller Str+HP, 20k i det andra paret; 20k i alla fyra räknas som fast XP i build_web_data.py (verifierat 2026-12-15)
+Legends' Quest|30000 x4|Att/Def/Str/HP/Prayer/Magic/Woodcutting/Crafting/Smithing/Herblore/Agility/Thieving|-|verifierat 2026-12-15
+The Blood Moon Rises|30000 x6|any|70|
+Desert Treasure II - The Fallen Empire|100000 x3|Att/Str/Def/Mag/Ran/HP/Pray|60|verifierat 2026-12-15
+The Graveyard|75000 x2|Att/Str/Def/HP/Pray|-|
+Mudfoot's Big Adventure|500 x4|combat|-|släppt 2026-11-03, saknas i Quest Helper-extrakten; läggs till via EXTRA_QUESTS
+# Historian Minas (Varrock Museum) ger en lampa per quest, wiki-verifierat 2026-12-15 (sida "Antique lamp")
+Shield of Arrav|1000 x1|any|20|Historian Minas
+Making History|1000 x1|any|20|Historian Minas
+Merlin's Crystal|1000 x1|any|20|Historian Minas
+Defender of Varrock|5000 x1|any|30|Historian Minas
+# Miniquests (ej krav för Quest cape)
+Curse of the Empty Lord|10000 x1|any|50|
+In Search of Knowledge|10000 x1|any|40|
+# Achievement diary-lampor (verifierat 2026-12-15): Easy 2500 (>=30), Medium 7500 (>=40), Hard 15000 (>=50), Elite 50000 (>=70)
+# Undantag Karamja: Easy 1000 (ingen min), Medium 5000 (>=30), Hard 10000 (>=40). Ligger i DIARY_LAMP i build_web_data.py.

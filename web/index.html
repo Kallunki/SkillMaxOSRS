@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; connect-src https://api.runeprofile.com; base-uri 'none'; form-action 'none'"><title>OSRS Quest Optimizer</title>
+<link rel="stylesheet" href="style.css?v=24"></head><body>
+<header><h1>OSRS Quest Optimizer</h1><span class="dim">Quest cape (all quests) + selected diaries</span><span class="tag" id="saved">Saved locally</span></header>
+<main>
+<div>
+<section><h2>1 · Stats</h2>
+<div class="row"><input id="rsn" placeholder="RuneScape name"><button class="primary" id="load">Load</button></div>
+<div class="dim">Enter username, Load will fetch quests, diaries and stats automatically if your RuneProfile is synced with the plugin.</div>
+<div class="dim" id="age"></div>
+<div class="err" id="err"></div>
+<table style="margin-top:8px"><thead><tr><th>Skill</th><th class="n">XP</th><th class="n">Lvl</th><th class="n">Boost</th></tr></thead><tbody id="skills"></tbody></table></section>
+<section><h2>2 · Diary goals</h2>
+<div class="row"><span class="dim">Set all:</span><select id="setall"><option>None</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Elite</option></select></div>
+<div class="grid" id="goals"></div></section>
+<section><h2>3 · Completed quests</h2><div class="dim" style="margin:-6px 0 10px">Mark your completed quests</div>
+<div class="untr"><b id="uhead"></b><div id="untracked"></div></div>
+<div class="tabs"><button id="tq" class="on">Quests</button><button id="td">Diaries</button></div>
+<div id="qpane"><div class="row"><input id="qsearch" placeholder="Search quests…"><select id="qtype"><option>All</option><option>F2P</option><option>P2P</option><option>Mini</option></select></div>
+<div class="list" id="qlist"></div>
+<div class="dim" style="margin-top:6px">Ticking a quest ticks all its prerequisites; unticking unticks dependents.</div>
+</div>
+<div id="dpane" hidden><div class="grid" id="dlist"></div><div class="dim" style="margin-top:6px">A higher tier ticks the lower ones.</div></div></section>
+</div>
+<div>
+<div class="sum" id="sum"></div>
+<section><h2>Plan</h2>
+<div class="row"><span class="chip q">quest</span><span class="chip d">diary</span><span class="chip t">train</span><span class="chip l">lamp</span>
+<span style="flex:1"></span><input id="psearch" style="flex:0 0 140px" placeholder="Search…"></div>
+<div class="row"><label title="Among quests you can do right now, do the shortest first. Requirements and prerequisites are still respected."><input type="checkbox" id="shortfirst"> Short quests first</label>
+<label title="Quests that nothing else needs (not a prerequisite of any quest or selected diary) are done last among the quests you can do right now. Very Long quests are exempt. Miniquests wait until they are the last thing missing for a quest."><input type="checkbox" id="deprio"> Deprioritize one-off quests</label></div>
+<ol id="plan"></ol></section>
+<section><h2>Unassigned lamps</h2><div id="unlamps" class="dim"></div>
+<h2 style="margin-top:12px">Optional XP miniquests</h2><div id="optmini" class="dim"></div>
+<h2 style="margin-top:12px">Warnings</h2><div id="warns" class="warn"></div></section>
+</div>
+<div><section><h2>Lamp priority</h2><div class="dim">Lamp XP goes to these skills first, in order, until each reaches its needed level; then to the skill with the biggest deficit. Lamps your goals don't need go towards the next diary tier.</div>
+<div class="row" id="prio" style="margin-top:6px;flex-wrap:wrap"></div></section>
+<section><h2>Never use lamps on</h2><div class="dim">Skills you'd rather train yourself. The plan puts no lamp XP here; quest XP still counts.</div>
+<div class="row" id="exclude" style="margin-top:6px;flex-wrap:wrap"></div></section>
+<section><h2>Train while you wait</h2><table id="manual"></table>
+<div class="dim" style="margin-top:6px">Manual XP still needed after quest XP, biggest first. Bar = share of the target covered by current XP + quest XP.</div></section>
+
+<section><div class="row"><button id="reset">Reset</button></div>
+<details style="margin-top:8px"><summary>Backup (export/import)</summary>
+<textarea id="paste" rows="2" style="width:100%;margin-top:4px" placeholder="Export/import state JSON…"></textarea>
+<div class="row" style="margin-top:6px"><button id="export">Export</button><button id="import">Import</button></div></details></section></div>
+</main>
+<footer>
+<div>Data sources: <a href="https://oldschool.runescape.wiki" target="_blank" rel="noopener noreferrer">OSRS Wiki</a> (requirements, quest lengths, rewards; adapted, <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 3.0</a>) · <a href="https://github.com/Zoinkwiz/quest-helper" target="_blank" rel="noopener noreferrer">Quest Helper</a> (prerequisites, quest XP, diaries) · <a href="https://www.runeprofile.com" target="_blank" rel="noopener noreferrer">RuneProfile</a> (player stats and progress). The wiki-derived data in this page is shared under the same licence, CC BY-NC-SA 3.0 (non-commercial).</div>
+<div>Your progress is saved only in this browser. Your RuneScape name is sent only to RuneProfile: when you press Load, and again when you reopen the page (skipped if it loaded in the last 10 minutes). RuneProfile and the host of this page also see your IP address, as any website does. Fan-made, not affiliated with or endorsed by Jagex.</div>
+<details><summary>Quest Helper license</summary><pre>BSD 2-Clause License
+
+Copyright (c) 2020, Zoinkwiz
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></details>
+</footer>
+<script src="data.js"></script><script src="planner.js"></script><script src="app.js"></script></body></html>

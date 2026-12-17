@@ -1,0 +1,1946 @@
+[
+ {
+  "region": "Lumbridge & Draynor",
+  "tier": "Easy",
+  "skills": {
+   "Firemaking": {
+    "lvl": 15,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 15,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 15,
+    "boost": true
+   },
+   "Runecraft": {
+    "lvl": 5,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 7,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 15,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Rune Mysteries": "done",
+   "Cook's Assistant": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Lumbridge & Draynor",
+  "tier": "Medium",
+  "skills": {
+   "Agility": {
+    "lvl": 20,
+    "boost": true
+   },
+   "Crafting": {
+    "lvl": 38,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 30,
+    "boost": true
+   },
+   "Hunter": {
+    "lvl": 42,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 31,
+    "boost": true
+   },
+   "Ranged": {
+    "lvl": 50,
+    "boost": false
+   },
+   "Runecraft": {
+    "lvl": 23,
+    "boost": true
+   },
+   "Strength": {
+    "lvl": 19,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 38,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 30,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Animal Magnetism": "done"
+  },
+  "combat": 70,
+  "qp": 0
+ },
+ {
+  "region": "Lumbridge & Draynor",
+  "tier": "Hard",
+  "skills": {
+   "Agility": {
+    "lvl": 46,
+    "boost": true
+   },
+   "Crafting": {
+    "lvl": 70,
+    "boost": true
+   },
+   "Farming": {
+    "lvl": 63,
+    "boost": true
+   },
+   "Firemaking": {
+    "lvl": 65,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 60,
+    "boost": true
+   },
+   "Prayer": {
+    "lvl": 52,
+    "boost": false
+   },
+   "Runecraft": {
+    "lvl": 59,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 57,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Tears of Guthix": "done",
+   "Recipe for Disaster - Another Cook's Quest": "done",
+   "Another Slice of H.A.M.": "done",
+   "Lost City": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Lumbridge & Draynor",
+  "tier": "Elite",
+  "skills": {
+   "Agility": {
+    "lvl": 70,
+    "boost": true
+   },
+   "Ranged": {
+    "lvl": 70,
+    "boost": true
+   },
+   "Runecraft": {
+    "lvl": 76,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 88,
+    "boost": true
+   },
+   "Strength": {
+    "lvl": 70,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 78,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 75,
+    "boost": true
+   }
+  },
+  "quests": {},
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Western Provinces",
+  "tier": "Easy",
+  "skills": {
+   "Fletching": {
+    "lvl": 20,
+    "boost": true
+   },
+   "Hunter": {
+    "lvl": 9,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 15,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Big Chompy Bird Hunting": "done",
+   "Rune Mysteries": "done"
+  },
+  "combat": 40,
+  "qp": 0
+ },
+ {
+  "region": "Western Provinces",
+  "tier": "Medium",
+  "skills": {
+   "Agility": {
+    "lvl": 37,
+    "boost": true
+   },
+   "Cooking": {
+    "lvl": 42,
+    "boost": true
+   },
+   "Firemaking": {
+    "lvl": 35,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 46,
+    "boost": true
+   },
+   "Hunter": {
+    "lvl": 31,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 40,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 35,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Monkey Madness I": "started",
+   "The Eyes of Glouphrie": "done",
+   "One Small Favour": "started",
+   "Big Chompy Bird Hunting": "done",
+   "Eagles' Peak": "done"
+  },
+  "combat": 70,
+  "qp": 0
+ },
+ {
+  "region": "Western Provinces",
+  "tier": "Hard",
+  "skills": {
+   "Agility": {
+    "lvl": 48,
+    "boost": true
+   },
+   "Construction": {
+    "lvl": 65,
+    "boost": true
+   },
+   "Cooking": {
+    "lvl": 62,
+    "boost": true
+   },
+   "Farming": {
+    "lvl": 68,
+    "boost": true
+   },
+   "Firemaking": {
+    "lvl": 50,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 62,
+    "boost": true
+   },
+   "Hunter": {
+    "lvl": 69,
+    "boost": true
+   },
+   "Ranged": {
+    "lvl": 70,
+    "boost": false
+   },
+   "Magic": {
+    "lvl": 64,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 70,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 75,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 50,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Mourning's End Part I": "started",
+   "Swan Song": "done",
+   "Recipe for Disaster - Freeing King Awowogei": "done"
+  },
+  "combat": 100,
+  "qp": 0
+ },
+ {
+  "region": "Western Provinces",
+  "tier": "Elite",
+  "skills": {
+   "Agility": {
+    "lvl": 85,
+    "boost": true
+   },
+   "Farming": {
+    "lvl": 75,
+    "boost": true
+   },
+   "Fletching": {
+    "lvl": 85,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 93,
+    "boost": false
+   },
+   "Thieving": {
+    "lvl": 85,
+    "boost": true
+   },
+   "Attack": {
+    "lvl": 42,
+    "boost": false
+   },
+   "Strength": {
+    "lvl": 42,
+    "boost": false
+   },
+   "Defence": {
+    "lvl": 42,
+    "boost": false
+   },
+   "Hitpoints": {
+    "lvl": 42,
+    "boost": false
+   },
+   "Ranged": {
+    "lvl": 42,
+    "boost": false
+   },
+   "Magic": {
+    "lvl": 42,
+    "boost": false
+   },
+   "Prayer": {
+    "lvl": 22,
+    "boost": false
+   }
+  },
+  "quests": {
+   "Mourning's End Part I": "started",
+   "Regicide": "started",
+   "Big Chompy Bird Hunting": "done"
+  },
+  "combat": 40,
+  "qp": 0
+ },
+ {
+  "region": "Fremennik",
+  "tier": "Easy",
+  "skills": {
+   "Crafting": {
+    "lvl": 23,
+    "boost": true
+   },
+   "Firemaking": {
+    "lvl": 15,
+    "boost": true
+   },
+   "Hunter": {
+    "lvl": 11,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 20,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 20,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 5,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 15,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Death Plateau": "done",
+   "The Fremennik Trials": "done",
+   "The Giant Dwarf": "started",
+   "Troll Stronghold": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Fremennik",
+  "tier": "Medium",
+  "skills": {
+   "Construction": {
+    "lvl": 37,
+    "boost": true
+   },
+   "Hunter": {
+    "lvl": 35,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 40,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 47,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 42,
+    "boost": true
+   },
+   "Prayer": {
+    "lvl": 43,
+    "boost": false
+   }
+  },
+  "quests": {
+   "Olaf's Quest": "done",
+   "Horror from the Deep": "done",
+   "Between a Rock...": "done",
+   "Eagles' Peak": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Fremennik",
+  "tier": "Hard",
+  "skills": {
+   "Herblore": {
+    "lvl": 66,
+    "boost": true
+   },
+   "Hunter": {
+    "lvl": 55,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 72,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 70,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 60,
+    "boost": false
+   },
+   "Thieving": {
+    "lvl": 75,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 56,
+    "boost": true
+   }
+  },
+  "quests": {
+   "The Fremennik Isles": "done",
+   "Lunar Diplomacy": "done",
+   "The Giant Dwarf": "started",
+   "Throne of Miscellania": "done",
+   "Eadgar's Ruse": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Fremennik",
+  "tier": "Elite",
+  "skills": {
+   "Agility": {
+    "lvl": 80,
+    "boost": true
+   },
+   "Crafting": {
+    "lvl": 80,
+    "boost": true
+   },
+   "Hitpoints": {
+    "lvl": 70,
+    "boost": false
+   },
+   "Ranged": {
+    "lvl": 70,
+    "boost": false
+   },
+   "Runecraft": {
+    "lvl": 82,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 83,
+    "boost": true
+   },
+   "Strength": {
+    "lvl": 70,
+    "boost": false
+   },
+   "Prayer": {
+    "lvl": 43,
+    "boost": false
+   }
+  },
+  "quests": {},
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Kourend & Kebos",
+  "tier": "Easy",
+  "skills": {
+   "Construction": {
+    "lvl": 25,
+    "boost": false
+   },
+   "Fishing": {
+    "lvl": 20,
+    "boost": true
+   },
+   "Herblore": {
+    "lvl": 12,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 15,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 25,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Druidic Ritual": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Kourend & Kebos",
+  "tier": "Medium",
+  "skills": {
+   "Agility": {
+    "lvl": 49,
+    "boost": true
+   },
+   "Crafting": {
+    "lvl": 30,
+    "boost": true
+   },
+   "Farming": {
+    "lvl": 45,
+    "boost": true
+   },
+   "Firemaking": {
+    "lvl": 50,
+    "boost": false
+   },
+   "Fishing": {
+    "lvl": 43,
+    "boost": false
+   },
+   "Hunter": {
+    "lvl": 53,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 42,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 50,
+    "boost": true
+   }
+  },
+  "quests": {
+   "The Depths of Despair": "done",
+   "Eagles' Peak": "done",
+   "Tale of the Righteous": "done",
+   "Fairytale II - Cure a Queen": "started",
+   "The Queen of Thieves": "done",
+   "The Forsaken Tower": "done",
+   "The Ascent of Arceuus": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Kourend & Kebos",
+  "tier": "Hard",
+  "skills": {
+   "Farming": {
+    "lvl": 74,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 66,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 65,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 62,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 70,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 49,
+    "boost": false
+   },
+   "Woodcutting": {
+    "lvl": 60,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Dream Mentor": "done",
+   "The Forsaken Tower": "done"
+  },
+  "combat": 85,
+  "qp": 0
+ },
+ {
+  "region": "Kourend & Kebos",
+  "tier": "Elite",
+  "skills": {
+   "Cooking": {
+    "lvl": 84,
+    "boost": true
+   },
+   "Crafting": {
+    "lvl": 38,
+    "boost": true
+   },
+   "Farming": {
+    "lvl": 85,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 82,
+    "boost": true
+   },
+   "Fletching": {
+    "lvl": 40,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 90,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 38,
+    "boost": true
+   },
+   "Runecraft": {
+    "lvl": 77,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 95,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 90,
+    "boost": true
+   }
+  },
+  "quests": {},
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Desert",
+  "tier": "Easy",
+  "skills": {
+   "Hunter": {
+    "lvl": 5,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 21,
+    "boost": false
+   }
+  },
+  "quests": {},
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Desert",
+  "tier": "Medium",
+  "skills": {
+   "Agility": {
+    "lvl": 30,
+    "boost": true
+   },
+   "Construction": {
+    "lvl": 20,
+    "boost": false
+   },
+   "Herblore": {
+    "lvl": 36,
+    "boost": true
+   },
+   "Hunter": {
+    "lvl": 47,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 22,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 25,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 35,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Spirits of the Elid": "done",
+   "Eagles' Peak": "done",
+   "Enakhra's Lament": "done",
+   "The Golem": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Desert",
+  "tier": "Hard",
+  "skills": {
+   "Agility": {
+    "lvl": 70,
+    "boost": true
+   },
+   "Attack": {
+    "lvl": 50,
+    "boost": false
+   },
+   "Defence": {
+    "lvl": 10,
+    "boost": false
+   },
+   "Firemaking": {
+    "lvl": 60,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 68,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 45,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 68,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 65,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 65,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Dream Mentor": "done",
+   "Contact!": "done",
+   "Desert Treasure I": "done",
+   "The Feud": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Desert",
+  "tier": "Elite",
+  "skills": {
+   "Construction": {
+    "lvl": 78,
+    "boost": true
+   },
+   "Cooking": {
+    "lvl": 85,
+    "boost": true
+   },
+   "Fletching": {
+    "lvl": 95,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 94,
+    "boost": true
+   },
+   "Prayer": {
+    "lvl": 85,
+    "boost": false
+   },
+   "Thieving": {
+    "lvl": 91,
+    "boost": false
+   }
+  },
+  "quests": {
+   "Desert Treasure I": "done",
+   "The Tourist Trap": "done",
+   "Icthlarin's Little Helper": "started",
+   "Priest in Peril": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Ardougne",
+  "tier": "Easy",
+  "skills": {
+   "Thieving": {
+    "lvl": 5,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Rune Mysteries": "done",
+   "Biohazard": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Ardougne",
+  "tier": "Medium",
+  "skills": {
+   "Agility": {
+    "lvl": 39,
+    "boost": true
+   },
+   "Farming": {
+    "lvl": 31,
+    "boost": true
+   },
+   "Firemaking": {
+    "lvl": 50,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 51,
+    "boost": true
+   },
+   "Strength": {
+    "lvl": 38,
+    "boost": true
+   },
+   "Ranged": {
+    "lvl": 21,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 38,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Tower of Life": "done",
+   "Sea Slug": "started",
+   "Underground Pass": "done",
+   "Enlightened Journey": "done",
+   "Watchtower": "started",
+   "The Hand in the Sand": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Ardougne",
+  "tier": "Hard",
+  "skills": {
+   "Construction": {
+    "lvl": 50,
+    "boost": false
+   },
+   "Farming": {
+    "lvl": 70,
+    "boost": true
+   },
+   "Hunter": {
+    "lvl": 59,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 66,
+    "boost": true
+   },
+   "Runecraft": {
+    "lvl": 65,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 68,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 72,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Mourning's End Part II": "done",
+   "Watchtower": "done",
+   "Monkey Madness I": "started",
+   "Legends' Quest": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Ardougne",
+  "tier": "Elite",
+  "skills": {
+   "Agility": {
+    "lvl": 90,
+    "boost": true
+   },
+   "Cooking": {
+    "lvl": 91,
+    "boost": true
+   },
+   "Crafting": {
+    "lvl": 10,
+    "boost": true
+   },
+   "Farming": {
+    "lvl": 85,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 81,
+    "boost": false
+   },
+   "Fletching": {
+    "lvl": 69,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 94,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 91,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 82,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Haunted Mine": "done",
+   "Desert Treasure I": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Falador",
+  "tier": "Easy",
+  "skills": {
+   "Agility": {
+    "lvl": 5,
+    "boost": true
+   },
+   "Construction": {
+    "lvl": 16,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 10,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 13,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Rune Mysteries": "done",
+   "Doric's Quest": "done",
+   "The Knight's Sword": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Falador",
+  "tier": "Medium",
+  "skills": {
+   "Agility": {
+    "lvl": 42,
+    "boost": true
+   },
+   "Crafting": {
+    "lvl": 40,
+    "boost": true
+   },
+   "Defence": {
+    "lvl": 20,
+    "boost": false
+   },
+   "Farming": {
+    "lvl": 23,
+    "boost": true
+   },
+   "Firemaking": {
+    "lvl": 49,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 37,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 40,
+    "boost": true
+   },
+   "Prayer": {
+    "lvl": 10,
+    "boost": false
+   },
+   "Ranged": {
+    "lvl": 19,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 32,
+    "boost": true
+   },
+   "Strength": {
+    "lvl": 37,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 40,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 30,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Skippy and the Mogres": "done",
+   "Recruitment Drive": "done",
+   "Ratcatchers": "started"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Falador",
+  "tier": "Hard",
+  "skills": {
+   "Agility": {
+    "lvl": 50,
+    "boost": true
+   },
+   "Defence": {
+    "lvl": 50,
+    "boost": false
+   },
+   "Mining": {
+    "lvl": 60,
+    "boost": true
+   },
+   "Prayer": {
+    "lvl": 70,
+    "boost": false
+   },
+   "Runecraft": {
+    "lvl": 56,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 72,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 50,
+    "boost": true
+   }
+  },
+  "quests": {
+   "The Slug Menace": "done",
+   "Grim Tales": "done",
+   "Heroes' Quest": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Falador",
+  "tier": "Elite",
+  "skills": {
+   "Agility": {
+    "lvl": 80,
+    "boost": true
+   },
+   "Farming": {
+    "lvl": 91,
+    "boost": true
+   },
+   "Herblore": {
+    "lvl": 81,
+    "boost": true
+   },
+   "Runecraft": {
+    "lvl": 88,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 75,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Wanted!": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Kandarin",
+  "tier": "Easy",
+  "skills": {
+   "Agility": {
+    "lvl": 20,
+    "boost": true
+   },
+   "Farming": {
+    "lvl": 13,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 16,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Elemental Workshop I": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Kandarin",
+  "tier": "Medium",
+  "skills": {
+   "Agility": {
+    "lvl": 36,
+    "boost": true
+   },
+   "Cooking": {
+    "lvl": 43,
+    "boost": true
+   },
+   "Farming": {
+    "lvl": 26,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 46,
+    "boost": true
+   },
+   "Fletching": {
+    "lvl": 50,
+    "boost": true
+   },
+   "Herblore": {
+    "lvl": 48,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 45,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 30,
+    "boost": true
+   },
+   "Ranged": {
+    "lvl": 40,
+    "boost": true
+   },
+   "Strength": {
+    "lvl": 22,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 47,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Alfred Grimhand's Barcrawl": "done",
+   "Elemental Workshop II": "done",
+   "Waterfall Quest": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Kandarin",
+  "tier": "Hard",
+  "skills": {
+   "Agility": {
+    "lvl": 60,
+    "boost": true
+   },
+   "Construction": {
+    "lvl": 50,
+    "boost": false
+   },
+   "Defence": {
+    "lvl": 70,
+    "boost": false
+   },
+   "Firemaking": {
+    "lvl": 65,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 70,
+    "boost": true
+   },
+   "Fletching": {
+    "lvl": 70,
+    "boost": true
+   },
+   "Prayer": {
+    "lvl": 70,
+    "boost": false
+   },
+   "Magic": {
+    "lvl": 56,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 75,
+    "boost": true
+   },
+   "Strength": {
+    "lvl": 50,
+    "boost": false
+   },
+   "Thieving": {
+    "lvl": 53,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 60,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Desert Treasure I": "done",
+   "Tai Bwo Wannai Trio": "done",
+   "KNIGHT_WAVES_TRAINING_GROUNDS": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Kandarin",
+  "tier": "Elite",
+  "skills": {
+   "Agility": {
+    "lvl": 60,
+    "boost": true
+   },
+   "Cooking": {
+    "lvl": 80,
+    "boost": true
+   },
+   "Crafting": {
+    "lvl": 85,
+    "boost": true
+   },
+   "Farming": {
+    "lvl": 79,
+    "boost": true
+   },
+   "Firemaking": {
+    "lvl": 85,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 76,
+    "boost": true
+   },
+   "Herblore": {
+    "lvl": 86,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 87,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 90,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Family Crest": "done",
+   "Lunar Diplomacy": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Karamja",
+  "tier": "Easy",
+  "skills": {
+   "Agility": {
+    "lvl": 15,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 40,
+    "boost": true
+   }
+  },
+  "quests": {},
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Karamja",
+  "tier": "Medium",
+  "skills": {
+   "Agility": {
+    "lvl": 12,
+    "boost": true
+   },
+   "Cooking": {
+    "lvl": 16,
+    "boost": true
+   },
+   "Farming": {
+    "lvl": 27,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 65,
+    "boost": true
+   },
+   "Hunter": {
+    "lvl": 41,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 40,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 50,
+    "boost": true
+   }
+  },
+  "quests": {
+   "The Grand Tree": "done",
+   "Tai Bwo Wannai Trio": "done",
+   "Dragon Slayer I": "done",
+   "Shilo Village": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Karamja",
+  "tier": "Hard",
+  "skills": {
+   "Agility": {
+    "lvl": 53,
+    "boost": true
+   },
+   "Cooking": {
+    "lvl": 30,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 52,
+    "boost": true
+   },
+   "Ranged": {
+    "lvl": 42,
+    "boost": true
+   },
+   "Runecraft": {
+    "lvl": 44,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 50,
+    "boost": false
+   },
+   "Strength": {
+    "lvl": 50,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 50,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 15,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Tai Bwo Wannai Trio": "done"
+  },
+  "combat": 100,
+  "qp": 0
+ },
+ {
+  "region": "Karamja",
+  "tier": "Elite",
+  "skills": {
+   "Farming": {
+    "lvl": 72,
+    "boost": true
+   },
+   "Herblore": {
+    "lvl": 87,
+    "boost": true
+   },
+   "Runecraft": {
+    "lvl": 91,
+    "boost": true
+   }
+  },
+  "quests": {},
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Morytania",
+  "tier": "Easy",
+  "skills": {
+   "Cooking": {
+    "lvl": 12,
+    "boost": true
+   },
+   "Crafting": {
+    "lvl": 15,
+    "boost": true
+   },
+   "Farming": {
+    "lvl": 23,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 15,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Nature Spirit": "done"
+  },
+  "combat": 20,
+  "qp": 0
+ },
+ {
+  "region": "Morytania",
+  "tier": "Medium",
+  "skills": {
+   "Agility": {
+    "lvl": 40,
+    "boost": true
+   },
+   "Cooking": {
+    "lvl": 40,
+    "boost": false
+   },
+   "Herblore": {
+    "lvl": 22,
+    "boost": true
+   },
+   "Hunter": {
+    "lvl": 29,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 42,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 35,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 45,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Dwarf Cannon": "done",
+   "Lair of Tarn Razorlor": "done",
+   "In Aid of the Myreque": "started",
+   "Cabin Fever": "done",
+   "Ghosts Ahoy": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Morytania",
+  "tier": "Hard",
+  "skills": {
+   "Agility": {
+    "lvl": 71,
+    "boost": true
+   },
+   "Construction": {
+    "lvl": 50,
+    "boost": true
+   },
+   "Defence": {
+    "lvl": 70,
+    "boost": false
+   },
+   "Farming": {
+    "lvl": 53,
+    "boost": true
+   },
+   "Firemaking": {
+    "lvl": 50,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 66,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 55,
+    "boost": true
+   },
+   "Prayer": {
+    "lvl": 70,
+    "boost": false
+   },
+   "Slayer": {
+    "lvl": 58,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 50,
+    "boost": true
+   }
+  },
+  "quests": {
+   "The Great Brain Robbery": "done",
+   "Nature Spirit": "done",
+   "King's Ransom": "done",
+   "Cabin Fever": "done",
+   "Haunted Mine": "done",
+   "Desert Treasure I": "done",
+   "KNIGHT_WAVES_TRAINING_GROUNDS": "done",
+   "In Aid of the Myreque": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Morytania",
+  "tier": "Elite",
+  "skills": {
+   "Attack": {
+    "lvl": 70,
+    "boost": false
+   },
+   "Ranged": {
+    "lvl": 70,
+    "boost": false
+   },
+   "Crafting": {
+    "lvl": 84,
+    "boost": true
+   },
+   "Defence": {
+    "lvl": 70,
+    "boost": false
+   },
+   "Firemaking": {
+    "lvl": 80,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 96,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 83,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 85,
+    "boost": true
+   },
+   "Strength": {
+    "lvl": 76,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Shades of Mort'ton": "done",
+   "Lunar Diplomacy": "done",
+   "In Aid of the Myreque": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Varrock",
+  "tier": "Easy",
+  "skills": {
+   "Agility": {
+    "lvl": 13,
+    "boost": true
+   },
+   "Crafting": {
+    "lvl": 8,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 20,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 15,
+    "boost": true
+   },
+   "Runecraft": {
+    "lvl": 9,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 5,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Rune Mysteries": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Varrock",
+  "tier": "Medium",
+  "skills": {
+   "Agility": {
+    "lvl": 30,
+    "boost": true
+   },
+   "Farming": {
+    "lvl": 30,
+    "boost": true
+   },
+   "Firemaking": {
+    "lvl": 40,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 25,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Gertrude's Cat": "done",
+   "The Dig Site": "done",
+   "Tree Gnome Village": "done",
+   "A Soul's Bane": "done",
+   "Enlightened Journey": "done",
+   "Garden of Tranquillity": "done"
+  },
+  "combat": 40,
+  "qp": 32
+ },
+ {
+  "region": "Varrock",
+  "tier": "Hard",
+  "skills": {
+   "Agility": {
+    "lvl": 51,
+    "boost": true
+   },
+   "Construction": {
+    "lvl": 50,
+    "boost": false
+   },
+   "Farming": {
+    "lvl": 68,
+    "boost": true
+   },
+   "Firemaking": {
+    "lvl": 60,
+    "boost": true
+   },
+   "Hunter": {
+    "lvl": 66,
+    "boost": false
+   },
+   "Magic": {
+    "lvl": 54,
+    "boost": true
+   },
+   "Prayer": {
+    "lvl": 52,
+    "boost": false
+   },
+   "Woodcutting": {
+    "lvl": 60,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Desert Treasure I": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Varrock",
+  "tier": "Elite",
+  "skills": {
+   "Cooking": {
+    "lvl": 95,
+    "boost": true
+   },
+   "Fletching": {
+    "lvl": 81,
+    "boost": true
+   },
+   "Herblore": {
+    "lvl": 90,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 86,
+    "boost": true
+   },
+   "Runecraft": {
+    "lvl": 78,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 89,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Dream Mentor": "done",
+   "Rune Mysteries": "done",
+   "The Tourist Trap": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Wilderness",
+  "tier": "Easy",
+  "skills": {
+   "Agility": {
+    "lvl": 15,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 21,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 15,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Enter the Abyss": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Wilderness",
+  "tier": "Medium",
+  "skills": {
+   "Agility": {
+    "lvl": 60,
+    "boost": false
+   },
+   "Magic": {
+    "lvl": 60,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 55,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 50,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 50,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 61,
+    "boost": false
+   },
+   "Strength": {
+    "lvl": 60,
+    "boost": false
+   }
+  },
+  "quests": {
+   "Between a Rock...": "started"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Wilderness",
+  "tier": "Hard",
+  "skills": {
+   "Agility": {
+    "lvl": 64,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 53,
+    "boost": true
+   },
+   "Hunter": {
+    "lvl": 67,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 66,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 68,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 75,
+    "boost": true
+   },
+   "Strength": {
+    "lvl": 60,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Death Plateau": "started",
+   "Mage Arena I": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ },
+ {
+  "region": "Wilderness",
+  "tier": "Elite",
+  "skills": {
+   "Cooking": {
+    "lvl": 90,
+    "boost": true
+   },
+   "Firemaking": {
+    "lvl": 75,
+    "boost": true
+   },
+   "Fishing": {
+    "lvl": 85,
+    "boost": true
+   },
+   "Magic": {
+    "lvl": 96,
+    "boost": true
+   },
+   "Mining": {
+    "lvl": 85,
+    "boost": true
+   },
+   "Slayer": {
+    "lvl": 83,
+    "boost": true
+   },
+   "Smithing": {
+    "lvl": 90,
+    "boost": true
+   },
+   "Thieving": {
+    "lvl": 84,
+    "boost": true
+   },
+   "Woodcutting": {
+    "lvl": 75,
+    "boost": true
+   }
+  },
+  "quests": {
+   "Desert Treasure I": "done"
+  },
+  "combat": 0,
+  "qp": 0
+ }
+]

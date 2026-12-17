@@ -1,0 +1,8223 @@
+{
+ "Below Ice Mountain": {
+  "key": "BELOW_ICE_MOUNTAIN",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 16,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Mining",
+    1200
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Black Knights' Fortress": {
+  "key": "BLACK_KNIGHTS_FORTRESS",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 12,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "1,000 XP Combat Lamp",
+    "2"
+   ]
+  ],
+  "qpReward": 3,
+  "or": false
+ },
+ "Cook's Assistant": {
+  "key": "COOKS_ASSISTANT",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Cooking",
+    300
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Corsair Curse": {
+  "key": "THE_CORSAIR_CURSE",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Firemaking",
+    1200
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Demon Slayer": {
+  "key": "DEMON_SLAYER",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "1,000 XP Combat Lamp claimable from Aris",
+    "2"
+   ]
+  ],
+  "qpReward": 3,
+  "or": false
+ },
+ "Doric's Quest": {
+  "key": "DORICS_QUEST",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Mining",
+    1300
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Dragon Slayer I": {
+  "key": "DRAGON_SLAYER_I",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 32,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Strength",
+    18650
+   ],
+   [
+    "Defence",
+    18650
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Ernest the Chicken": {
+  "key": "ERNEST_THE_CHICKEN",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "500 XP Lamp",
+    "1"
+   ]
+  ],
+  "qpReward": 4,
+  "or": false
+ },
+ "Goblin Diplomacy": {
+  "key": "GOBLIN_DIPLOMACY",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    200
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 5,
+  "or": false
+ },
+ "Imp Catcher": {
+  "key": "IMP_CATCHER",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Magic",
+    875
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Ides of Milk": {
+  "key": "THE_IDES_OF_MILK",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Knight's Sword": {
+  "key": "THE_KNIGHTS_SWORD",
+  "type": "F2P",
+  "skills_qh": [
+   [
+    "Mining",
+    10,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Smithing",
+    12725
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Misthalin Mystery": {
+  "key": "MISTHALIN_MYSTERY",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    600
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Pirate's Treasure": {
+  "key": "PIRATES_TREASURE",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Cooking",
+    800
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Prince Ali Rescue": {
+  "key": "PRINCE_ALI_RESCUE",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Smithing",
+    500
+   ],
+   [
+    "Crafting",
+    500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 3,
+  "or": false
+ },
+ "The Restless Ghost": {
+  "key": "THE_RESTLESS_GHOST",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Prayer",
+    1125
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Romeo & Juliet": {
+  "key": "ROMEO__JULIET",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "500 XP Lamp",
+    "1"
+   ]
+  ],
+  "qpReward": 5,
+  "or": false
+ },
+ "Rune Mysteries": {
+  "key": "RUNE_MYSTERIES",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Runecraft",
+    500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Sheep Shearer": {
+  "key": "SHEEP_SHEARER",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    150
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Shield of Arrav - Phoenix Gang": {
+  "key": "SHIELD_OF_ARRAV_PHOENIX_GANG",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "500 XP Lamp",
+    "1"
+   ]
+  ],
+  "qpReward": 1,
+  "or": false
+ },
+ "Shield of Arrav - Black Arm Gang": {
+  "key": "SHIELD_OF_ARRAV_BLACK_ARM_GANG",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "500 XP Lamp",
+    "1"
+   ]
+  ],
+  "qpReward": 1,
+  "or": false
+ },
+ "Vampyre Slayer": {
+  "key": "VAMPYRE_SLAYER",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Attack",
+    4825
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 3,
+  "or": false
+ },
+ "Witch's Potion": {
+  "key": "WITCHS_POTION",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Magic",
+    325
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "X Marks the Spot": {
+  "key": "X_MARKS_THE_SPOT",
+  "type": "F2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "300 Exp. Lamp (Any Skill)",
+    "1"
+   ]
+  ],
+  "qpReward": 1,
+  "or": false
+ },
+ "Animal Magnetism": {
+  "key": "ANIMAL_MAGNETISM",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Slayer",
+    18,
+    false
+   ],
+   [
+    "Crafting",
+    19,
+    false
+   ],
+   [
+    "Ranged",
+    30,
+    false
+   ],
+   [
+    "Woodcutting",
+    35,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "The Restless Ghost",
+    "FINISHED"
+   ],
+   [
+    "Ernest the Chicken",
+    "FINISHED"
+   ],
+   [
+    "Priest in Peril",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    1000
+   ],
+   [
+    "Fletching",
+    1000
+   ],
+   [
+    "Slayer",
+    1000
+   ],
+   [
+    "Woodcutting",
+    2500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Another Slice of H.A.M.": {
+  "key": "ANOTHER_SLICE_OF_HAM",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Attack",
+    15,
+    false
+   ],
+   [
+    "Prayer",
+    25,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Death to the Dorgeshuun",
+    "FINISHED"
+   ],
+   [
+    "The Giant Dwarf",
+    "FINISHED"
+   ],
+   [
+    "The Dig Site",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Mining",
+    3000
+   ],
+   [
+    "Prayer",
+    3000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Beneath Cursed Sands": {
+  "key": "BENEATH_CURSED_SANDS",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    62,
+    false
+   ],
+   [
+    "Crafting",
+    55,
+    false
+   ],
+   [
+    "Firemaking",
+    55,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Contact!",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Agility",
+    50000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Between a Rock...": {
+  "key": "BETWEEN_A_ROCK",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Defence",
+    30,
+    false
+   ],
+   [
+    "Mining",
+    40,
+    true
+   ],
+   [
+    "Smithing",
+    50,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Dwarf Cannon",
+    "FINISHED"
+   ],
+   [
+    "Fishing Contest",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Defence",
+    5000
+   ],
+   [
+    "Mining",
+    5000
+   ],
+   [
+    "Smithing",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Big Chompy Bird Hunting": {
+  "key": "BIG_CHOMPY_BIRD_HUNTING",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Ranged",
+    30,
+    false
+   ],
+   [
+    "Cooking",
+    30,
+    true
+   ],
+   [
+    "Fletching",
+    5,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Fletching",
+    262
+   ],
+   [
+    "Cooking",
+    1470
+   ],
+   [
+    "Ranged",
+    735
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Biohazard": {
+  "key": "BIOHAZARD",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Plague City",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    1250
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 3,
+  "or": false
+ },
+ "Cabin Fever": {
+  "key": "CABIN_FEVER",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    42,
+    false
+   ],
+   [
+    "Crafting",
+    45,
+    false
+   ],
+   [
+    "Smithing",
+    50,
+    false
+   ],
+   [
+    "Ranged",
+    40,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Pirate's Treasure",
+    "FINISHED"
+   ],
+   [
+    "Rum Deal",
+    "FINISHED"
+   ],
+   [
+    "Priest in Peril",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Smithing",
+    7000
+   ],
+   [
+    "Crafting",
+    7000
+   ],
+   [
+    "Agility",
+    7000
+   ]
+  ],
+  "lamps": [
+   [
+    "The Book o' Piracy",
+    "1"
+   ]
+  ],
+  "qpReward": 2,
+  "or": false
+ },
+ "Clock Tower": {
+  "key": "CLOCK_TOWER",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Firemaking",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Cold War": {
+  "key": "COLD_WAR",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Hunter",
+    10,
+    false
+   ],
+   [
+    "Agility",
+    30,
+    false
+   ],
+   [
+    "Crafting",
+    30,
+    false
+   ],
+   [
+    "Construction",
+    34,
+    false
+   ],
+   [
+    "Thieving",
+    15,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    2000
+   ],
+   [
+    "Agility",
+    5000
+   ],
+   [
+    "Construction",
+    1500
+   ],
+   [
+    "Attack",
+    40
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Contact!": {
+  "key": "CONTACT",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Prince Ali Rescue",
+    "FINISHED"
+   ],
+   [
+    "Icthlarin's Little Helper",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    7000
+   ]
+  ],
+  "lamps": [
+   [
+    "7,000 Experience Lamps (Combat Skills)",
+    "2"
+   ]
+  ],
+  "qpReward": 1,
+  "or": false
+ },
+ "Crab Quest": {
+  "key": "CRAB_QUEST",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Sailing",
+    40,
+    false
+   ],
+   [
+    "Fishing",
+    30,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Sailing",
+    10000
+   ],
+   [
+    "Fishing",
+    3000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Creature of Fenkenstrain": {
+  "key": "CREATURE_OF_FENKENSTRAIN",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    20,
+    true
+   ],
+   [
+    "Thieving",
+    25,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Priest in Peril",
+    "FINISHED"
+   ],
+   [
+    "The Restless Ghost",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Darkness of Hallowvale": {
+  "key": "DARKNESS_OF_HALLOWVALE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Construction",
+    5,
+    false
+   ],
+   [
+    "Mining",
+    20,
+    false
+   ],
+   [
+    "Thieving",
+    22,
+    false
+   ],
+   [
+    "Agility",
+    26,
+    false
+   ],
+   [
+    "Crafting",
+    32,
+    false
+   ],
+   [
+    "Magic",
+    33,
+    false
+   ],
+   [
+    "Strength",
+    40,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "In Aid of the Myreque",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Agility",
+    7000
+   ],
+   [
+    "Thieving",
+    6000
+   ],
+   [
+    "Construction",
+    2000
+   ]
+  ],
+  "lamps": [
+   [
+    "2,000 Experience Tomes (Any skill over level 30).",
+    "3"
+   ]
+  ],
+  "qpReward": 2,
+  "or": false
+ },
+ "Death Plateau": {
+  "key": "DEATH_PLATEAU",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Attack",
+    3000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Death to the Dorgeshuun": {
+  "key": "DEATH_TO_THE_DORGESHUUN",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    23,
+    true
+   ],
+   [
+    "Thieving",
+    23,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "The Lost Tribe",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    2000
+   ],
+   [
+    "Ranged",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Depths of Despair": {
+  "key": "THE_DEPTHS_OF_DESPAIR",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    18,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Client of Kourend",
+    "FINISHED"
+   ],
+   [
+    "X Marks the Spot",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Agility",
+    1500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Desert Treasure I": {
+  "key": "DESERT_TREASURE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Thieving",
+    53,
+    false
+   ],
+   [
+    "Magic",
+    50,
+    false
+   ],
+   [
+    "Firemaking",
+    50,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "The Dig Site",
+    "FINISHED"
+   ],
+   [
+    "Temple of Ikov",
+    "FINISHED"
+   ],
+   [
+    "The Tourist Trap",
+    "FINISHED"
+   ],
+   [
+    "Troll Stronghold",
+    "FINISHED"
+   ],
+   [
+    "Priest in Peril",
+    "FINISHED"
+   ],
+   [
+    "Waterfall Quest",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Magic",
+    20000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 3,
+  "or": true
+ },
+ "Desert Treasure II - The Fallen Empire": {
+  "key": "DESERT_TREASURE_II",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Magic",
+    75,
+    false
+   ],
+   [
+    "Firemaking",
+    75,
+    false
+   ],
+   [
+    "Thieving",
+    70,
+    false
+   ],
+   [
+    "Herblore",
+    62,
+    false
+   ],
+   [
+    "Runecraft",
+    60,
+    false
+   ],
+   [
+    "Construction",
+    60,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Desert Treasure I",
+    "FINISHED"
+   ],
+   [
+    "Secrets of the North",
+    "FINISHED"
+   ],
+   [
+    "Enakhra's Lament",
+    "FINISHED"
+   ],
+   [
+    "Temple of the Eye",
+    "FINISHED"
+   ],
+   [
+    "The Garden of Death",
+    "FINISHED"
+   ],
+   [
+    "Below Ice Mountain",
+    "FINISHED"
+   ],
+   [
+    "His Faithful Servants",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "Ancient Lamp (100k exp in a combat skill)",
+    "3"
+   ]
+  ],
+  "qpReward": 5,
+  "or": false
+ },
+ "Devious Minds": {
+  "key": "DEVIOUS_MINDS",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Smithing",
+    65,
+    true
+   ],
+   [
+    "Runecraft",
+    50,
+    false
+   ],
+   [
+    "Fletching",
+    50,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Wanted!",
+    "FINISHED"
+   ],
+   [
+    "Troll Stronghold",
+    "FINISHED"
+   ],
+   [
+    "Doric's Quest",
+    "FINISHED"
+   ],
+   [
+    "Enter the Abyss",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Fletching",
+    5000
+   ],
+   [
+    "Runecraft",
+    5000
+   ],
+   [
+    "Smithing",
+    6500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Dig Site": {
+  "key": "THE_DIG_SITE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    10,
+    true
+   ],
+   [
+    "Herblore",
+    10,
+    true
+   ],
+   [
+    "Thieving",
+    25,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Mining",
+    15300
+   ],
+   [
+    "Herblore",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Dragon Slayer II": {
+  "key": "DRAGON_SLAYER_II",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Magic",
+    75,
+    false
+   ],
+   [
+    "Smithing",
+    70,
+    false
+   ],
+   [
+    "Mining",
+    68,
+    false
+   ],
+   [
+    "Crafting",
+    62,
+    false
+   ],
+   [
+    "Agility",
+    60,
+    false
+   ],
+   [
+    "Thieving",
+    60,
+    false
+   ],
+   [
+    "Construction",
+    50,
+    false
+   ],
+   [
+    "Hitpoints",
+    50,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Legends' Quest",
+    "FINISHED"
+   ],
+   [
+    "Dream Mentor",
+    "FINISHED"
+   ],
+   [
+    "A Tail of Two Cats",
+    "FINISHED"
+   ],
+   [
+    "Animal Magnetism",
+    "FINISHED"
+   ],
+   [
+    "Ghosts Ahoy",
+    "FINISHED"
+   ],
+   [
+    "Bone Voyage",
+    "FINISHED"
+   ],
+   [
+    "Client of Kourend",
+    "FINISHED"
+   ]
+  ],
+  "qp": 200,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Smithing",
+    80000
+   ],
+   [
+    "Mining",
+    60000
+   ],
+   [
+    "Agility",
+    50000
+   ],
+   [
+    "Thieving",
+    50000
+   ]
+  ],
+  "lamps": [
+   [
+    "25,000 Experience Tome (Any Combat Skill).",
+    "4"
+   ]
+  ],
+  "qpReward": 5,
+  "or": false
+ },
+ "Dream Mentor": {
+  "key": "DREAM_MENTOR",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Lunar Diplomacy",
+    "FINISHED"
+   ],
+   [
+    "Eadgar's Ruse",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 85,
+  "varb": [],
+  "xp": [
+   [
+    "Hitpoints",
+    15000
+   ],
+   [
+    "Magic",
+    10000
+   ]
+  ],
+  "lamps": [
+   [
+    "15,000 Experience Lamp (Combat, No Prayer or Attack)",
+    "1"
+   ]
+  ],
+  "qpReward": 2,
+  "or": false
+ },
+ "Druidic Ritual": {
+  "key": "DRUIDIC_RITUAL",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Herblore",
+    250
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 4,
+  "or": false
+ },
+ "Dwarf Cannon": {
+  "key": "DWARF_CANNON",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    750
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Eadgar's Ruse": {
+  "key": "EADGARS_RUSE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Herblore",
+    31,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Druidic Ritual",
+    "FINISHED"
+   ],
+   [
+    "Troll Stronghold",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Herblore",
+    11000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Eagles' Peak": {
+  "key": "EAGLES_PEAK",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Hunter",
+    27,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Hunter",
+    2500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Elemental Workshop I": {
+  "key": "ELEMENTAL_WORKSHOP_I",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Mining",
+    20,
+    false
+   ],
+   [
+    "Smithing",
+    20,
+    false
+   ],
+   [
+    "Crafting",
+    20,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    5000
+   ],
+   [
+    "Smithing",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Elemental Workshop II": {
+  "key": "ELEMENTAL_WORKSHOP_II",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Magic",
+    20,
+    true
+   ],
+   [
+    "Smithing",
+    30,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Elemental Workshop I",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    7500
+   ],
+   [
+    "Smithing",
+    7500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Enakhra's Lament": {
+  "key": "ENAKHRAS_LAMENT",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    50,
+    false
+   ],
+   [
+    "Firemaking",
+    45,
+    true
+   ],
+   [
+    "Prayer",
+    43,
+    false
+   ],
+   [
+    "Magic",
+    39,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    7000
+   ],
+   [
+    "Mining",
+    7000
+   ],
+   [
+    "Firemaking",
+    7000
+   ],
+   [
+    "Magic",
+    7000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Enlightened Journey": {
+  "key": "ENLIGHTENED_JOURNEY",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Firemaking",
+    20,
+    false
+   ],
+   [
+    "Farming",
+    30,
+    true
+   ],
+   [
+    "Crafting",
+    36,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 20,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    2000
+   ],
+   [
+    "Farming",
+    3000
+   ],
+   [
+    "Woodcutting",
+    1500
+   ],
+   [
+    "Firemaking",
+    4000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Eyes of Glouphrie": {
+  "key": "THE_EYES_OF_GLOUPHRIE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Construction",
+    5,
+    false
+   ],
+   [
+    "Magic",
+    46,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "The Grand Tree",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Magic",
+    12000
+   ],
+   [
+    "Woodcutting",
+    2500
+   ],
+   [
+    "Runecraft",
+    6000
+   ],
+   [
+    "Construction",
+    250
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "The Path of Glouphrie": {
+  "key": "THE_PATH_OF_GLOUPHRIE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Strength",
+    60,
+    false
+   ],
+   [
+    "Slayer",
+    56,
+    false
+   ],
+   [
+    "Thieving",
+    56,
+    false
+   ],
+   [
+    "Ranged",
+    47,
+    false
+   ],
+   [
+    "Agility",
+    45,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "The Eyes of Glouphrie",
+    "FINISHED"
+   ],
+   [
+    "Waterfall Quest",
+    "FINISHED"
+   ],
+   [
+    "Tree Gnome Village",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Strength",
+    30000
+   ],
+   [
+    "Slayer",
+    20000
+   ],
+   [
+    "Thieving",
+    5000
+   ],
+   [
+    "Magic",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Fairytale I - Growing Pains": {
+  "key": "FAIRYTALE_I__GROWING_PAINS",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Lost City",
+    "FINISHED"
+   ],
+   [
+    "Nature Spirit",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Farming",
+    3500
+   ],
+   [
+    "Attack",
+    2000
+   ],
+   [
+    "Magic",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Fairytale II - Cure a Queen": {
+  "key": "FAIRYTALE_II__CURE_A_QUEEN",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Thieving",
+    40,
+    false
+   ],
+   [
+    "Farming",
+    49,
+    true
+   ],
+   [
+    "Herblore",
+    57,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Fairytale I - Growing Pains",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Herblore",
+    3500
+   ],
+   [
+    "Thieving",
+    2500
+   ]
+  ],
+  "lamps": [
+   [
+    "2,500 Experience Lamp (Any skill over level 30.)",
+    "1"
+   ]
+  ],
+  "qpReward": 2,
+  "or": false
+ },
+ "Family Crest": {
+  "key": "FAMILY_CREST",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Mining",
+    40,
+    true
+   ],
+   [
+    "Smithing",
+    40,
+    true
+   ],
+   [
+    "Magic",
+    59,
+    true
+   ],
+   [
+    "Crafting",
+    40,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Mining",
+    2000
+   ],
+   [
+    "Smithing",
+    2000
+   ],
+   [
+    "Crafting",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Feud": {
+  "key": "THE_FEUD",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Thieving",
+    30,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    15000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Fight Arena": {
+  "key": "FIGHT_ARENA",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Attack",
+    12175
+   ],
+   [
+    "Thieving",
+    2175
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Fishing Contest": {
+  "key": "FISHING_CONTEST",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Fishing",
+    10,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Fishing",
+    2437
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Forgettable Tale...": {
+  "key": "FORGETTABLE_TALE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Cooking",
+    22,
+    true
+   ],
+   [
+    "Farming",
+    17,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "The Giant Dwarf",
+    "FINISHED"
+   ],
+   [
+    "Fishing Contest",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Cooking",
+    5000
+   ],
+   [
+    "Farming",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Bone Voyage": {
+  "key": "BONE_VOYAGE",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "The Dig Site",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Fremennik Isles": {
+  "key": "THE_FREMENNIK_ISLES",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    40,
+    true
+   ],
+   [
+    "Construction",
+    20,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "The Fremennik Trials",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Construction",
+    5000
+   ],
+   [
+    "Crafting",
+    5000
+   ],
+   [
+    "Woodcutting",
+    10000
+   ]
+  ],
+  "lamps": [
+   [
+    "10,000 Exp. Lamp (Combat)",
+    "2"
+   ]
+  ],
+  "qpReward": 1,
+  "or": true
+ },
+ "The Fremennik Trials": {
+  "key": "THE_FREMENNIK_TRIALS",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Fletching",
+    25,
+    true
+   ],
+   [
+    "Woodcutting",
+    40,
+    true
+   ],
+   [
+    "Crafting",
+    40,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Agility",
+    2812
+   ],
+   [
+    "Attack",
+    2812
+   ],
+   [
+    "Crafting",
+    2812
+   ],
+   [
+    "Defence",
+    2812
+   ],
+   [
+    "Fishing",
+    2812
+   ],
+   [
+    "Fletching",
+    2812
+   ],
+   [
+    "Hitpoints",
+    2812
+   ],
+   [
+    "Strength",
+    2812
+   ],
+   [
+    "Thieving",
+    2812
+   ],
+   [
+    "Woodcutting",
+    2812
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 3,
+  "or": false
+ },
+ "Garden of Tranquillity": {
+  "key": "GARDEN_OF_TRANQUILLITY",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Farming",
+    25,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Creature of Fenkenstrain",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Farming",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Gertrude's Cat": {
+  "key": "GERTRUDES_CAT",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Cooking",
+    1525
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Ghosts Ahoy": {
+  "key": "GHOSTS_AHOY",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    25,
+    true
+   ],
+   [
+    "Cooking",
+    20,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Priest in Peril",
+    "FINISHED"
+   ],
+   [
+    "The Restless Ghost",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Prayer",
+    2400
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "The Giant Dwarf": {
+  "key": "THE_GIANT_DWARF",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    12,
+    false
+   ],
+   [
+    "Firemaking",
+    16,
+    false
+   ],
+   [
+    "Magic",
+    33,
+    true
+   ],
+   [
+    "Thieving",
+    14,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Mining",
+    2500
+   ],
+   [
+    "Smithing",
+    2500
+   ],
+   [
+    "Crafting",
+    2500
+   ],
+   [
+    "Magic",
+    1500
+   ],
+   [
+    "Thieving",
+    1500
+   ],
+   [
+    "Firemaking",
+    1500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "The Golem": {
+  "key": "THE_GOLEM",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    20,
+    false
+   ],
+   [
+    "Thieving",
+    25,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    1000
+   ],
+   [
+    "Crafting",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Grand Tree": {
+  "key": "THE_GRAND_TREE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    25,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Attack",
+    18400
+   ],
+   [
+    "Agility",
+    7900
+   ],
+   [
+    "Magic",
+    2150
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 5,
+  "or": false
+ },
+ "The Great Brain Robbery": {
+  "key": "THE_GREAT_BRAIN_ROBBERY",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    16,
+    false
+   ],
+   [
+    "Construction",
+    30,
+    false
+   ],
+   [
+    "Prayer",
+    50,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Creature of Fenkenstrain",
+    "FINISHED"
+   ],
+   [
+    "Rum Deal",
+    "FINISHED"
+   ],
+   [
+    "Cabin Fever",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [
+   [
+    "RECIPE_FOR_DISASTER_PIRATE_PETE",
+    "GREATER_EQUAL",
+    "110"
+   ]
+  ],
+  "xp": [
+   [
+    "Prayer",
+    6000
+   ],
+   [
+    "Crafting",
+    3000
+   ],
+   [
+    "Construction",
+    2000
+   ]
+  ],
+  "lamps": [
+   [
+    "5,000 Experience Lamp (Any skill over level 30)",
+    "1"
+   ],
+   [
+    "Prayer book",
+    "1"
+   ]
+  ],
+  "qpReward": 2,
+  "or": false
+ },
+ "Grim Tales": {
+  "key": "GRIM_TALES",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Farming",
+    45,
+    true
+   ],
+   [
+    "Herblore",
+    52,
+    true
+   ],
+   [
+    "Thieving",
+    58,
+    true
+   ],
+   [
+    "Agility",
+    59,
+    true
+   ],
+   [
+    "Woodcutting",
+    71,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Witch's House",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Farming",
+    10000
+   ],
+   [
+    "Herblore",
+    15000
+   ],
+   [
+    "Hitpoints",
+    5000
+   ],
+   [
+    "Woodcutting",
+    60000
+   ],
+   [
+    "Agility",
+    25000
+   ],
+   [
+    "Thieving",
+    25000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Hand in the Sand": {
+  "key": "THE_HAND_IN_THE_SAND",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Thieving",
+    17,
+    false
+   ],
+   [
+    "Crafting",
+    49,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    1000
+   ],
+   [
+    "Crafting",
+    9000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Haunted Mine": {
+  "key": "HAUNTED_MINE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    35,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Priest in Peril",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Strength",
+    22000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Hazeel Cult": {
+  "key": "HAZEEL_CULT",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    1500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Heroes' Quest": {
+  "key": "HEROES_QUEST",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Cooking",
+    53,
+    true
+   ],
+   [
+    "Fishing",
+    53,
+    true
+   ],
+   [
+    "Herblore",
+    25,
+    true
+   ],
+   [
+    "Mining",
+    50,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Shield of Arrav - Black Arm Gang",
+    "FINISHED"
+   ],
+   [
+    "Lost City",
+    "FINISHED"
+   ],
+   [
+    "Merlin's Crystal",
+    "FINISHED"
+   ],
+   [
+    "Dragon Slayer I",
+    "FINISHED"
+   ]
+  ],
+  "qp": 55,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Attack",
+    3075
+   ],
+   [
+    "Defence",
+    3075
+   ],
+   [
+    "Strength",
+    3075
+   ],
+   [
+    "Ranged",
+    2075
+   ],
+   [
+    "Hitpoints",
+    3075
+   ],
+   [
+    "Fishing",
+    2725
+   ],
+   [
+    "Cooking",
+    2825
+   ],
+   [
+    "Woodcutting",
+    1575
+   ],
+   [
+    "Firemaking",
+    1575
+   ],
+   [
+    "Smithing",
+    2275
+   ],
+   [
+    "Mining",
+    2575
+   ],
+   [
+    "Herblore",
+    1325
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Holy Grail": {
+  "key": "HOLY_GRAIL",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Attack",
+    20,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Merlin's Crystal",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Prayer",
+    11000
+   ],
+   [
+    "Defence",
+    15300
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Horror from the Deep": {
+  "key": "HORROR_FROM_THE_DEEP",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    35,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Alfred Grimhand's Barcrawl",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Magic",
+    4662
+   ],
+   [
+    "Strength",
+    4662
+   ],
+   [
+    "Ranged",
+    4662
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Icthlarin's Little Helper": {
+  "key": "ICTHLARINS_LITTLE_HELPER",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Gertrude's Cat",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    4500
+   ],
+   [
+    "Agility",
+    4000
+   ],
+   [
+    "Woodcutting",
+    4000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "In Aid of the Myreque": {
+  "key": "IN_AID_OF_THE_MYREQUE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    25,
+    false
+   ],
+   [
+    "Mining",
+    15,
+    false
+   ],
+   [
+    "Magic",
+    7,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "In Search of the Myreque",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Attack",
+    2000
+   ],
+   [
+    "Strength",
+    2000
+   ],
+   [
+    "Crafting",
+    2000
+   ],
+   [
+    "Defence",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "In Search of the Myreque": {
+  "key": "IN_SEARCH_OF_THE_MYREQUE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    25,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Nature Spirit",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Attack",
+    600
+   ],
+   [
+    "Defence",
+    600
+   ],
+   [
+    "Strength",
+    600
+   ],
+   [
+    "Hitpoints",
+    600
+   ],
+   [
+    "Crafting",
+    600
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Jungle Potion": {
+  "key": "JUNGLE_POTION",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Herblore",
+    3,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Druidic Ritual",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Herblore",
+    775
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "King's Ransom": {
+  "key": "KINGS_RANSOM",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Magic",
+    45,
+    false
+   ],
+   [
+    "Defence",
+    65,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Black Knights' Fortress",
+    "FINISHED"
+   ],
+   [
+    "Holy Grail",
+    "FINISHED"
+   ],
+   [
+    "Murder Mystery",
+    "FINISHED"
+   ],
+   [
+    "One Small Favour",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Defence",
+    33000
+   ],
+   [
+    "Magic",
+    5000
+   ]
+  ],
+  "lamps": [
+   [
+    "5,000 Experience Lamp (any skill over 50).",
+    "1"
+   ]
+  ],
+  "qpReward": 1,
+  "or": false
+ },
+ "Land of the Goblins": {
+  "key": "LAND_OF_THE_GOBLINS",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    38,
+    false
+   ],
+   [
+    "Fishing",
+    40,
+    false
+   ],
+   [
+    "Thieving",
+    45,
+    false
+   ],
+   [
+    "Herblore",
+    48,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Another Slice of H.A.M.",
+    "FINISHED"
+   ],
+   [
+    "Fishing Contest",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Agility",
+    8000
+   ],
+   [
+    "Fishing",
+    8000
+   ],
+   [
+    "Thieving",
+    8000
+   ],
+   [
+    "Herblore",
+    8000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Legends' Quest": {
+  "key": "LEGENDS_QUEST",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    50,
+    true
+   ],
+   [
+    "Crafting",
+    50,
+    true
+   ],
+   [
+    "Herblore",
+    45,
+    true
+   ],
+   [
+    "Magic",
+    56,
+    true
+   ],
+   [
+    "Mining",
+    52,
+    true
+   ],
+   [
+    "Prayer",
+    42,
+    true
+   ],
+   [
+    "Smithing",
+    50,
+    true
+   ],
+   [
+    "Strength",
+    50,
+    true
+   ],
+   [
+    "Thieving",
+    50,
+    true
+   ],
+   [
+    "Woodcutting",
+    50,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Family Crest",
+    "FINISHED"
+   ],
+   [
+    "Heroes' Quest",
+    "FINISHED"
+   ],
+   [
+    "Shilo Village",
+    "FINISHED"
+   ],
+   [
+    "Underground Pass",
+    "FINISHED"
+   ],
+   [
+    "Waterfall Quest",
+    "FINISHED"
+   ]
+  ],
+  "qp": 107,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "30,000 experience in four skills of your choice (limited to Attack, Defence, Strength, Hitpoints, Prayer, Magic, Woodcutting, Crafting, Smithing, Herblore, Agility or Thieving",
+    "4"
+   ]
+  ],
+  "qpReward": 4,
+  "or": false
+ },
+ "Lost City": {
+  "key": "LOST_CITY",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    31,
+    true
+   ],
+   [
+    "Woodcutting",
+    36,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Woodcutting",
+    1500
+   ],
+   [
+    "Crafting",
+    1500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 3,
+  "or": false
+ },
+ "The Lost Tribe": {
+  "key": "THE_LOST_TRIBE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    13,
+    true
+   ],
+   [
+    "Thieving",
+    13,
+    true
+   ],
+   [
+    "Mining",
+    17,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Goblin Diplomacy",
+    "FINISHED"
+   ],
+   [
+    "Rune Mysteries",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Mining",
+    3000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Lunar Diplomacy": {
+  "key": "LUNAR_DIPLOMACY",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Herblore",
+    5,
+    false
+   ],
+   [
+    "Crafting",
+    61,
+    false
+   ],
+   [
+    "Defence",
+    40,
+    false
+   ],
+   [
+    "Firemaking",
+    49,
+    false
+   ],
+   [
+    "Magic",
+    65,
+    false
+   ],
+   [
+    "Mining",
+    60,
+    false
+   ],
+   [
+    "Woodcutting",
+    55,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "The Fremennik Trials",
+    "FINISHED"
+   ],
+   [
+    "Lost City",
+    "FINISHED"
+   ],
+   [
+    "Rune Mysteries",
+    "FINISHED"
+   ],
+   [
+    "Shilo Village",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Magic",
+    5000
+   ],
+   [
+    "Runecraft",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Making Friends with My Arm": {
+  "key": "MAKING_FRIENDS_WITH_MY_ARM",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Firemaking",
+    66,
+    false
+   ],
+   [
+    "Mining",
+    72,
+    true
+   ],
+   [
+    "Construction",
+    35,
+    true
+   ],
+   [
+    "Agility",
+    68,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "My Arm's Big Adventure",
+    "FINISHED"
+   ],
+   [
+    "Swan Song",
+    "FINISHED"
+   ],
+   [
+    "Cold War",
+    "FINISHED"
+   ],
+   [
+    "Romeo & Juliet",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Construction",
+    10000
+   ],
+   [
+    "Firemaking",
+    40000
+   ],
+   [
+    "Mining",
+    50000
+   ],
+   [
+    "Agility",
+    50000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Making History": {
+  "key": "MAKING_HISTORY",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Priest in Peril",
+    "FINISHED"
+   ],
+   [
+    "The Restless Ghost",
+    "IN_PROGRESS"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    1000
+   ],
+   [
+    "Prayer",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 3,
+  "or": false
+ },
+ "Merlin's Crystal": {
+  "key": "MERLINS_CRYSTAL",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Firemaking",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 6,
+  "or": false
+ },
+ "Monkey Madness I": {
+  "key": "MONKEY_MADNESS_I",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "The Grand Tree",
+    "FINISHED"
+   ],
+   [
+    "Tree Gnome Village",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 3,
+  "or": false
+ },
+ "Monkey Madness II": {
+  "key": "MONKEY_MADNESS_II",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Slayer",
+    69,
+    false
+   ],
+   [
+    "Crafting",
+    70,
+    false
+   ],
+   [
+    "Hunter",
+    60,
+    false
+   ],
+   [
+    "Agility",
+    55,
+    false
+   ],
+   [
+    "Thieving",
+    55,
+    false
+   ],
+   [
+    "Firemaking",
+    60,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Enlightened Journey",
+    "FINISHED"
+   ],
+   [
+    "The Eyes of Glouphrie",
+    "FINISHED"
+   ],
+   [
+    "Troll Stronghold",
+    "FINISHED"
+   ],
+   [
+    "Watchtower",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [
+   [
+    "RECIPE_FOR_DISASTER_MONKEY_AMBASSADOR",
+    "GREATER_EQUAL",
+    "50"
+   ]
+  ],
+  "xp": [
+   [
+    "Slayer",
+    80000
+   ],
+   [
+    "Agility",
+    60000
+   ],
+   [
+    "Thieving",
+    50000
+   ],
+   [
+    "Hunter",
+    50000
+   ]
+  ],
+  "lamps": [
+   [
+    "50,000 Experience Lamps (Any Combat Skill)",
+    "2"
+   ]
+  ],
+  "qpReward": 4,
+  "or": false
+ },
+ "Monk's Friend": {
+  "key": "MONKS_FRIEND",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Woodcutting",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Mountain Daughter": {
+  "key": "MOUNTAIN_DAUGHTER",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    20,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Attack",
+    1000
+   ],
+   [
+    "Prayer",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Mourning's End Part I": {
+  "key": "MOURNINGS_END_PART_I",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Ranged",
+    60,
+    false
+   ],
+   [
+    "Thieving",
+    50,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Roving Elves",
+    "FINISHED"
+   ],
+   [
+    "Big Chompy Bird Hunting",
+    "FINISHED"
+   ],
+   [
+    "Sheep Herder",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    40000
+   ],
+   [
+    "Hitpoints",
+    25000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Mourning's End Part II": {
+  "key": "MOURNINGS_END_PART_II",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Mourning's End Part I",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Agility",
+    60000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Murder Mystery": {
+  "key": "MURDER_MYSTERY",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    1406
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 3,
+  "or": false
+ },
+ "My Arm's Big Adventure": {
+  "key": "MY_ARMS_BIG_ADVENTURE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Woodcutting",
+    10,
+    false
+   ],
+   [
+    "Farming",
+    29,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Eadgar's Ruse",
+    "FINISHED"
+   ],
+   [
+    "The Feud",
+    "FINISHED"
+   ],
+   [
+    "Jungle Potion",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Herblore",
+    10000
+   ],
+   [
+    "Farming",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Nature Spirit": {
+  "key": "NATURE_SPIRIT",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "The Restless Ghost",
+    "FINISHED"
+   ],
+   [
+    "Priest in Peril",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    3000
+   ],
+   [
+    "Defence",
+    2000
+   ],
+   [
+    "Hitpoints",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Observatory Quest": {
+  "key": "OBSERVATORY_QUEST",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    2250
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Olaf's Quest": {
+  "key": "OLAFS_QUEST",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Firemaking",
+    40,
+    true
+   ],
+   [
+    "Woodcutting",
+    50,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "The Fremennik Trials",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Defence",
+    12000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "One Small Favour": {
+  "key": "ONE_SMALL_FAVOUR",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    36,
+    true
+   ],
+   [
+    "Crafting",
+    25,
+    true
+   ],
+   [
+    "Herblore",
+    18,
+    true
+   ],
+   [
+    "Smithing",
+    30,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Rune Mysteries",
+    "FINISHED"
+   ],
+   [
+    "Druidic Ritual",
+    "FINISHED"
+   ],
+   [
+    "Shilo Village",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "10,000 Experience Lamps (Any skill over level 30)",
+    "2"
+   ]
+  ],
+  "qpReward": 2,
+  "or": false
+ },
+ "Plague City": {
+  "key": "PLAGUE_CITY",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Mining",
+    2425
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Priest in Peril": {
+  "key": "PRIEST_IN_PERIL",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Prayer",
+    1406
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Queen of Thieves": {
+  "key": "THE_QUEEN_OF_THIEVES",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Thieving",
+    20,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Client of Kourend",
+    "FINISHED"
+   ],
+   [
+    "X Marks the Spot",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Rag and Bone Man I": {
+  "key": "RAG_AND_BONE_MAN_I",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Cooking",
+    500
+   ],
+   [
+    "Prayer",
+    500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Rag and Bone Man II": {
+  "key": "RAG_AND_BONE_MAN_II",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Slayer",
+    40,
+    true
+   ],
+   [
+    "Defence",
+    20,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Rag and Bone Man I",
+    "FINISHED"
+   ],
+   [
+    "Skippy and the Mogres",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [
+   [
+    "ZOGRE_FLESH_EATERS",
+    "GREATER_EQUAL",
+    "3"
+   ]
+  ],
+  "xp": [
+   [
+    "Prayer",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": true
+ },
+ "Ratcatchers": {
+  "key": "RATCATCHERS",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Icthlarin's Little Helper",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [
+   [
+    "THE_GIANT_DWARF",
+    "GREATER_EQUAL",
+    "1"
+   ]
+  ],
+  "xp": [
+   [
+    "Thieving",
+    4500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Recipe for Disaster - Another Cook's Quest": {
+  "key": "RECIPE_FOR_DISASTER_START",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Cooking",
+    10,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Cook's Assistant",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Recipe for Disaster - Freeing the Mountain Dwarf": {
+  "key": "RECIPE_FOR_DISASTER_DWARF",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Fishing Contest",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [
+   [
+    "RECIPE_FOR_DISASTER",
+    "GREATER_EQUAL",
+    "3"
+   ]
+  ],
+  "xp": [
+   [
+    "Cooking",
+    1000
+   ],
+   [
+    "Slayer",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Recipe for Disaster - Freeing the Goblin generals": {
+  "key": "RECIPE_FOR_DISASTER_WARTFACE_AND_BENTNOZE",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Goblin Diplomacy",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [
+   [
+    "RECIPE_FOR_DISASTER",
+    "GREATER_EQUAL",
+    "3"
+   ]
+  ],
+  "xp": [
+   [
+    "Cooking",
+    1000
+   ],
+   [
+    "Farming",
+    1000
+   ],
+   [
+    "Crafting",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Recipe for Disaster - Freeing Pirate Pete": {
+  "key": "RECIPE_FOR_DISASTER_PIRATE_PETE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Cooking",
+    31,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Cooking",
+    1000
+   ],
+   [
+    "Crafting",
+    1000
+   ],
+   [
+    "Fishing",
+    1000
+   ],
+   [
+    "Smithing",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": true
+ },
+ "Recipe for Disaster - Freeing the Lumbridge Guide": {
+  "key": "RECIPE_FOR_DISASTER_LUMBRIDGE_GUIDE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Cooking",
+    40,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Big Chompy Bird Hunting",
+    "FINISHED"
+   ],
+   [
+    "Biohazard",
+    "FINISHED"
+   ],
+   [
+    "Demon Slayer",
+    "FINISHED"
+   ],
+   [
+    "Murder Mystery",
+    "FINISHED"
+   ],
+   [
+    "Nature Spirit",
+    "FINISHED"
+   ],
+   [
+    "Witch's House",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Cooking",
+    2500
+   ],
+   [
+    "Magic",
+    2500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Recipe for Disaster - Freeing Evil Dave": {
+  "key": "RECIPE_FOR_DISASTER_EVIL_DAVE",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Gertrude's Cat",
+    "FINISHED"
+   ],
+   [
+    "Shadow of the Storm",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [
+   [
+    "RECIPE_FOR_DISASTER",
+    "GREATER_EQUAL",
+    "3"
+   ]
+  ],
+  "xp": [
+   [
+    "Cooking",
+    7000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Recipe for Disaster - Freeing King Awowogei": {
+  "key": "RECIPE_FOR_DISASTER_MONKEY_AMBASSADOR",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    48,
+    false
+   ],
+   [
+    "Cooking",
+    70,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Monkey Madness I",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [
+   [
+    "RECIPE_FOR_DISASTER",
+    "GREATER_EQUAL",
+    "3"
+   ]
+  ],
+  "xp": [
+   [
+    "Cooking",
+    10000
+   ],
+   [
+    "Agility",
+    10000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Recipe for Disaster - Freeing Sir Amik Varze": {
+  "key": "RECIPE_FOR_DISASTER_SIR_AMIK_VARZE",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Family Crest",
+    "FINISHED"
+   ],
+   [
+    "Heroes' Quest",
+    "FINISHED"
+   ],
+   [
+    "Shilo Village",
+    "FINISHED"
+   ],
+   [
+    "Underground Pass",
+    "FINISHED"
+   ],
+   [
+    "Waterfall Quest",
+    "FINISHED"
+   ]
+  ],
+  "qp": 107,
+  "combat": 0,
+  "varb": [
+   [
+    "LEGENDS_QUEST",
+    "1",
+    "GREATER_EQUAL"
+   ]
+  ],
+  "xp": [
+   [
+    "Cooking",
+    4000
+   ],
+   [
+    "Hitpoints",
+    4000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Recipe for Disaster - Freeing Skrach Uglogwee": {
+  "key": "RECIPE_FOR_DISASTER_SKRACH_UGLOGWEE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Cooking",
+    41,
+    true
+   ],
+   [
+    "Firemaking",
+    20,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Big Chompy Bird Hunting",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Woodcutting",
+    1500
+   ],
+   [
+    "Cooking",
+    1500
+   ],
+   [
+    "Crafting",
+    1500
+   ],
+   [
+    "Ranged",
+    1500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Recipe for Disaster - Defeating the Culinaromancer": {
+  "key": "RECIPE_FOR_DISASTER_FINALE",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Desert Treasure I",
+    "FINISHED"
+   ],
+   [
+    "Horror from the Deep",
+    "FINISHED"
+   ]
+  ],
+  "qp": 175,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "20,000 Experience Lamp (Any skill over level 50)",
+    "1"
+   ]
+  ],
+  "qpReward": 1,
+  "or": false
+ },
+ "Recruitment Drive": {
+  "key": "RECRUITMENT_DRIVE",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Black Knights' Fortress",
+    "FINISHED"
+   ],
+   [
+    "Druidic Ritual",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Prayer",
+    1000
+   ],
+   [
+    "Agility",
+    1000
+   ],
+   [
+    "Herblore",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Regicide": {
+  "key": "REGICIDE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    10,
+    false
+   ],
+   [
+    "Agility",
+    56,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Underground Pass",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Agility",
+    13750
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 3,
+  "or": false
+ },
+ "Roving Elves": {
+  "key": "ROVING_ELVES",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    56,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Regicide",
+    "FINISHED"
+   ],
+   [
+    "Waterfall Quest",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Strength",
+    10000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Royal Trouble": {
+  "key": "ROYAL_TROUBLE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    40,
+    true
+   ],
+   [
+    "Slayer",
+    40,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Throne of Miscellania",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Agility",
+    5000
+   ],
+   [
+    "Slayer",
+    5000
+   ],
+   [
+    "Hitpoints",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Rum Deal": {
+  "key": "RUM_DEAL",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    42,
+    true
+   ],
+   [
+    "Fishing",
+    50,
+    true
+   ],
+   [
+    "Farming",
+    40,
+    true
+   ],
+   [
+    "Prayer",
+    47,
+    true
+   ],
+   [
+    "Slayer",
+    42,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Zogre Flesh Eaters",
+    "FINISHED"
+   ],
+   [
+    "Priest in Peril",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Fishing",
+    7000
+   ],
+   [
+    "Prayer",
+    7000
+   ],
+   [
+    "Farming",
+    7000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Scorpion Catcher": {
+  "key": "SCORPION_CATCHER",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Prayer",
+    31,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Alfred Grimhand's Barcrawl",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Strength",
+    6625
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Sea Slug": {
+  "key": "SEA_SLUG",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Firemaking",
+    30,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Fishing",
+    7175
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Shades of Mort'ton": {
+  "key": "SHADES_OF_MORTTON",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    20,
+    false
+   ],
+   [
+    "Herblore",
+    15,
+    true
+   ],
+   [
+    "Firemaking",
+    5,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Priest in Peril",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    2000
+   ],
+   [
+    "Herblore",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 3,
+  "or": false
+ },
+ "Shadow of the Storm": {
+  "key": "SHADOW_OF_THE_STORM",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    30,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "The Golem",
+    "FINISHED"
+   ],
+   [
+    "Demon Slayer",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "10,000 Experience Lamp (Any combat skill except Prayer)",
+    "1"
+   ]
+  ],
+  "qpReward": 1,
+  "or": false
+ },
+ "Sheep Herder": {
+  "key": "SHEEP_HERDER",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Hunter",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 4,
+  "or": false
+ },
+ "Shilo Village": {
+  "key": "SHILO_VILLAGE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    20,
+    false
+   ],
+   [
+    "Agility",
+    32,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Jungle Potion",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    3875
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Sleeping Giants": {
+  "key": "SLEEPING_GIANTS",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Smithing",
+    15,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Smithing",
+    6000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Slug Menace": {
+  "key": "THE_SLUG_MENACE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    30,
+    false
+   ],
+   [
+    "Runecraft",
+    30,
+    false
+   ],
+   [
+    "Slayer",
+    30,
+    false
+   ],
+   [
+    "Thieving",
+    30,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Wanted!",
+    "FINISHED"
+   ],
+   [
+    "Sea Slug",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Runecraft",
+    3500
+   ],
+   [
+    "Crafting",
+    3500
+   ],
+   [
+    "Thieving",
+    3500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "A Soul's Bane": {
+  "key": "A_SOULS_BANE",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Defence",
+    500
+   ],
+   [
+    "Hitpoints",
+    500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Spirits of the Elid": {
+  "key": "SPIRITS_OF_THE_ELID",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Magic",
+    33,
+    true
+   ],
+   [
+    "Ranged",
+    37,
+    true
+   ],
+   [
+    "Mining",
+    37,
+    true
+   ],
+   [
+    "Thieving",
+    37,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Prayer",
+    8000
+   ],
+   [
+    "Thieving",
+    1000
+   ],
+   [
+    "Magic",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Swan Song": {
+  "key": "SWAN_SONG",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Magic",
+    66,
+    true
+   ],
+   [
+    "Cooking",
+    62,
+    true
+   ],
+   [
+    "Fishing",
+    62,
+    true
+   ],
+   [
+    "Smithing",
+    45,
+    true
+   ],
+   [
+    "Crafting",
+    40,
+    true
+   ],
+   [
+    "Firemaking",
+    42,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "One Small Favour",
+    "FINISHED"
+   ],
+   [
+    "Garden of Tranquillity",
+    "FINISHED"
+   ]
+  ],
+  "qp": 100,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Magic",
+    15000
+   ],
+   [
+    "Prayer",
+    10000
+   ],
+   [
+    "Fishing",
+    50000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Tai Bwo Wannai Trio": {
+  "key": "TAI_BWO_WANNAI_TRIO",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Firemaking",
+    30,
+    false
+   ],
+   [
+    "Agility",
+    15,
+    false
+   ],
+   [
+    "Cooking",
+    30,
+    false
+   ],
+   [
+    "Fishing",
+    5,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Jungle Potion",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Cooking",
+    5000
+   ],
+   [
+    "Fishing",
+    5000
+   ],
+   [
+    "Attack",
+    2500
+   ],
+   [
+    "Strength",
+    2500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "A Tail of Two Cats": {
+  "key": "A_TAIL_OF_TWO_CATS",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Icthlarin's Little Helper",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "2,500 Experience Lamps (Any skill over level 30).",
+    "2"
+   ]
+  ],
+  "qpReward": 2,
+  "or": false
+ },
+ "Tale of the Righteous": {
+  "key": "TALE_OF_THE_RIGHTEOUS",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Strength",
+    16,
+    false
+   ],
+   [
+    "Mining",
+    10,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "X Marks the Spot",
+    "FINISHED"
+   ],
+   [
+    "Client of Kourend",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Mining",
+    1500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "A Taste of Hope": {
+  "key": "A_TASTE_OF_HOPE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    48,
+    false
+   ],
+   [
+    "Agility",
+    45,
+    false
+   ],
+   [
+    "Attack",
+    40,
+    false
+   ],
+   [
+    "Herblore",
+    40,
+    false
+   ],
+   [
+    "Slayer",
+    38,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Darkness of Hallowvale",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "2,500 Experience Tomes (Any skill over level 35).",
+    "3"
+   ]
+  ],
+  "qpReward": 1,
+  "or": false
+ },
+ "Tears of Guthix": {
+  "key": "TEARS_OF_GUTHIX",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Firemaking",
+    49,
+    true
+   ],
+   [
+    "Crafting",
+    20,
+    false
+   ],
+   [
+    "Mining",
+    20,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 43,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Temple of Ikov": {
+  "key": "TEMPLE_OF_IKOV",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Thieving",
+    42,
+    true
+   ],
+   [
+    "Ranged",
+    40,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Ranged",
+    10500
+   ],
+   [
+    "Fletching",
+    8000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Temple of the Eye": {
+  "key": "TEMPLE_OF_THE_EYE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Runecraft",
+    10,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Enter the Abyss",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Runecraft",
+    9210
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Throne of Miscellania": {
+  "key": "THRONE_OF_MISCELLANIA",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Woodcutting",
+    45,
+    false
+   ],
+   [
+    "Farming",
+    10,
+    false
+   ],
+   [
+    "Mining",
+    30,
+    false
+   ],
+   [
+    "Smithing",
+    35,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Heroes' Quest",
+    "FINISHED"
+   ],
+   [
+    "The Fremennik Trials",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Woodcutting",
+    1000
+   ],
+   [
+    "Mining",
+    1000
+   ],
+   [
+    "Fishing",
+    1000
+   ],
+   [
+    "Farming",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Tourist Trap": {
+  "key": "THE_TOURIST_TRAP",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Fletching",
+    10,
+    true
+   ],
+   [
+    "Smithing",
+    20,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "4,650 Exp. Lamps (Agility, Fletching, Smithing or Thieving)",
+    "2"
+   ]
+  ],
+  "qpReward": 2,
+  "or": false
+ },
+ "Tower of Life": {
+  "key": "TOWER_OF_LIFE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Construction",
+    10,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Construction",
+    1000
+   ],
+   [
+    "Crafting",
+    500
+   ],
+   [
+    "Thieving",
+    500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Tree Gnome Village": {
+  "key": "TREE_GNOME_VILLAGE",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Attack",
+    11450
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Tribal Totem": {
+  "key": "TRIBAL_TOTEM",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Thieving",
+    21,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    1775
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Troll Romance": {
+  "key": "TROLL_ROMANCE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    28,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Troll Stronghold",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Agility",
+    8000
+   ],
+   [
+    "Strength",
+    4000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Troll Stronghold": {
+  "key": "TROLL_STRONGHOLD",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    15,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Death Plateau",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Agility",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Underground Pass": {
+  "key": "UNDERGROUND_PASS",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Ranged",
+    25,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Biohazard",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Agility",
+    3000
+   ],
+   [
+    "Attack",
+    3000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 5,
+  "or": false
+ },
+ "Client of Kourend": {
+  "key": "CLIENT_OF_KOUREND",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "X Marks the Spot",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "500 Experience Lamps (Any Skill)",
+    "2"
+   ]
+  ],
+  "qpReward": 1,
+  "or": false
+ },
+ "Wanted!": {
+  "key": "WANTED",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Enter the Abyss",
+    "FINISHED"
+   ],
+   [
+    "Recruitment Drive",
+    "FINISHED"
+   ],
+   [
+    "The Lost Tribe",
+    "FINISHED"
+   ],
+   [
+    "Priest in Peril",
+    "FINISHED"
+   ]
+  ],
+  "qp": 32,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Slayer",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Watchtower": {
+  "key": "WATCHTOWER",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Magic",
+    15,
+    false
+   ],
+   [
+    "Thieving",
+    15,
+    false
+   ],
+   [
+    "Agility",
+    25,
+    true
+   ],
+   [
+    "Herblore",
+    14,
+    true
+   ],
+   [
+    "Mining",
+    40,
+    true
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Magic",
+    15250
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 4,
+  "or": false
+ },
+ "Waterfall Quest": {
+  "key": "WATERFALL_QUEST",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Strength",
+    13750
+   ],
+   [
+    "Attack",
+    13750
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "What Lies Below": {
+  "key": "WHAT_LIES_BELOW",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Runecraft",
+    35,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Rune Mysteries",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Runecraft",
+    8000
+   ],
+   [
+    "Defence",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Witch's House": {
+  "key": "WITCHS_HOUSE",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Hitpoints",
+    6325
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 4,
+  "or": false
+ },
+ "Zogre Flesh Eaters": {
+  "key": "ZOGRE_FLESH_EATERS",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Smithing",
+    4,
+    false
+   ],
+   [
+    "Herblore",
+    8,
+    false
+   ],
+   [
+    "Ranged",
+    30,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Big Chompy Bird Hunting",
+    "FINISHED"
+   ],
+   [
+    "Jungle Potion",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Fletching",
+    2000
+   ],
+   [
+    "Ranged",
+    2000
+   ],
+   [
+    "Herblore",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Ascent of Arceuus": {
+  "key": "THE_ASCENT_OF_ARCEUUS",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Hunter",
+    12,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "X Marks the Spot",
+    "FINISHED"
+   ],
+   [
+    "Client of Kourend",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Hunter",
+    1500
+   ],
+   [
+    "Runecraft",
+    500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Forsaken Tower": {
+  "key": "THE_FORSAKEN_TOWER",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "X Marks the Spot",
+    "FINISHED"
+   ],
+   [
+    "Client of Kourend",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Mining",
+    500
+   ],
+   [
+    "Smithing",
+    500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Song of the Elves": {
+  "key": "SONG_OF_THE_ELVES",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    70,
+    false
+   ],
+   [
+    "Construction",
+    70,
+    false
+   ],
+   [
+    "Farming",
+    70,
+    false
+   ],
+   [
+    "Herblore",
+    70,
+    false
+   ],
+   [
+    "Hunter",
+    70,
+    false
+   ],
+   [
+    "Mining",
+    70,
+    false
+   ],
+   [
+    "Smithing",
+    70,
+    false
+   ],
+   [
+    "Woodcutting",
+    70,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Mourning's End Part II",
+    "FINISHED"
+   ],
+   [
+    "Making History",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Agility",
+    40000
+   ],
+   [
+    "Construction",
+    40000
+   ],
+   [
+    "Farming",
+    40000
+   ],
+   [
+    "Herblore",
+    40000
+   ],
+   [
+    "Hunter",
+    40000
+   ],
+   [
+    "Mining",
+    40000
+   ],
+   [
+    "Smithing",
+    40000
+   ],
+   [
+    "Woodcutting",
+    40000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 4,
+  "or": false
+ },
+ "The Fremennik Exiles": {
+  "key": "THE_FREMENNIK_EXILES",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    65,
+    false
+   ],
+   [
+    "Slayer",
+    60,
+    false
+   ],
+   [
+    "Smithing",
+    60,
+    false
+   ],
+   [
+    "Fishing",
+    60,
+    false
+   ],
+   [
+    "Mining",
+    60,
+    false
+   ],
+   [
+    "Runecraft",
+    55,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "The Fremennik Isles",
+    "FINISHED"
+   ],
+   [
+    "Lunar Diplomacy",
+    "FINISHED"
+   ],
+   [
+    "Mountain Daughter",
+    "FINISHED"
+   ],
+   [
+    "Heroes' Quest",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Slayer",
+    50000
+   ],
+   [
+    "Crafting",
+    50000
+   ],
+   [
+    "Runecraft",
+    30000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Sins of the Father": {
+  "key": "SINS_OF_THE_FATHER",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Woodcutting",
+    62,
+    false
+   ],
+   [
+    "Fletching",
+    60,
+    false
+   ],
+   [
+    "Crafting",
+    56,
+    false
+   ],
+   [
+    "Agility",
+    52,
+    false
+   ],
+   [
+    "Attack",
+    50,
+    false
+   ],
+   [
+    "Slayer",
+    50,
+    false
+   ],
+   [
+    "Magic",
+    49,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Vampyre Slayer",
+    "FINISHED"
+   ],
+   [
+    "A Taste of Hope",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "15,000 Experience Tomes (Any skill above 60)",
+    "6"
+   ]
+  ],
+  "qpReward": 2,
+  "or": false
+ },
+ "Getting Ahead": {
+  "key": "GETTING_AHEAD",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    30,
+    false
+   ],
+   [
+    "Construction",
+    26,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    4000
+   ],
+   [
+    "Construction",
+    3200
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "A Porcine of Interest": {
+  "key": "A_PORCINE_OF_INTEREST",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Slayer",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "A Kingdom Divided": {
+  "key": "A_KINGDOM_DIVIDED",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    54,
+    false
+   ],
+   [
+    "Thieving",
+    52,
+    false
+   ],
+   [
+    "Woodcutting",
+    52,
+    false
+   ],
+   [
+    "Herblore",
+    50,
+    false
+   ],
+   [
+    "Mining",
+    42,
+    false
+   ],
+   [
+    "Crafting",
+    38,
+    false
+   ],
+   [
+    "Magic",
+    35,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "X Marks the Spot",
+    "FINISHED"
+   ],
+   [
+    "The Queen of Thieves",
+    "FINISHED"
+   ],
+   [
+    "The Depths of Despair",
+    "FINISHED"
+   ],
+   [
+    "The Ascent of Arceuus",
+    "FINISHED"
+   ],
+   [
+    "The Forsaken Tower",
+    "FINISHED"
+   ],
+   [
+    "Tale of the Righteous",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "The book of the dead",
+    "1"
+   ],
+   [
+    "Antique Lamp (10,000 Exp. Any Skill level 40 or above.",
+    "1"
+   ]
+  ],
+  "qpReward": 2,
+  "or": false
+ },
+ "A Night at the Theatre": {
+  "key": "A_NIGHT_AT_THE_THEATRE",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "A Taste of Hope",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "Antique Lamp (20,000 Exp. Any Combat Skill, excluding prayer)",
+    "4"
+   ]
+  ],
+  "qpReward": 2,
+  "or": false
+ },
+ "A Ruff Situation": {
+  "key": "A_RUFF_SITUATION",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Crafting",
+    15,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "A Shell of a Friend": {
+  "key": "A_SHELL_OF_A_FRIEND",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Herblore",
+    16,
+    false
+   ],
+   [
+    "Construction",
+    15,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Priest in Peril",
+    "FINISHED"
+   ],
+   [
+    "Druidic Ritual",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Herblore",
+    2500
+   ],
+   [
+    "Construction",
+    2500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "The Garden of Death": {
+  "key": "THE_GARDEN_OF_DEATH",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Farming",
+    20,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Farming",
+    10000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Secrets of the North": {
+  "key": "SECRETS_OF_THE_NORTH",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    69,
+    false
+   ],
+   [
+    "Thieving",
+    64,
+    false
+   ],
+   [
+    "Hunter",
+    56,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Making Friends with My Arm",
+    "FINISHED"
+   ],
+   [
+    "The General's Shadow",
+    "FINISHED"
+   ],
+   [
+    "Devious Minds",
+    "FINISHED"
+   ],
+   [
+    "Hazeel Cult",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Agility",
+    60000
+   ],
+   [
+    "Thieving",
+    50000
+   ],
+   [
+    "Hunter",
+    40000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Children of the Sun": {
+  "key": "CHILDREN_OF_THE_SUN",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Defender of Varrock": {
+  "key": "DEFENDER_OF_VARROCK",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Smithing",
+    55,
+    false
+   ],
+   [
+    "Hunter",
+    52,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Shield of Arrav - Black Arm Gang",
+    "FINISHED"
+   ],
+   [
+    "Temple of Ikov",
+    "FINISHED"
+   ],
+   [
+    "Below Ice Mountain",
+    "FINISHED"
+   ],
+   [
+    "Family Crest",
+    "FINISHED"
+   ],
+   [
+    "Garden of Tranquillity",
+    "FINISHED"
+   ],
+   [
+    "What Lies Below",
+    "FINISHED"
+   ],
+   [
+    "Romeo & Juliet",
+    "FINISHED"
+   ],
+   [
+    "Demon Slayer",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Smithing",
+    15000
+   ],
+   [
+    "Hunter",
+    15000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "At First Light": {
+  "key": "AT_FIRST_LIGHT",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Hunter",
+    46,
+    false
+   ],
+   [
+    "Herblore",
+    30,
+    false
+   ],
+   [
+    "Construction",
+    27,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Children of the Sun",
+    "FINISHED"
+   ],
+   [
+    "Eagles' Peak",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Hunter",
+    4500
+   ],
+   [
+    "Construction",
+    800
+   ],
+   [
+    "Herblore",
+    500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Perilous Moons": {
+  "key": "PERILOUS_MOON",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Slayer",
+    48,
+    false
+   ],
+   [
+    "Hunter",
+    20,
+    false
+   ],
+   [
+    "Fishing",
+    20,
+    false
+   ],
+   [
+    "Runecraft",
+    20,
+    false
+   ],
+   [
+    "Construction",
+    10,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Twilight's Promise",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Slayer",
+    40000
+   ],
+   [
+    "Runecraft",
+    5000
+   ],
+   [
+    "Hunter",
+    5000
+   ],
+   [
+    "Fishing",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "The Ribbiting Tale of a Lily Pad Labour Dispute": {
+  "key": "THE_RIBBITING_TALE_OF_A_LILY_PAD_LABOUR_DISPUTE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Woodcutting",
+    15,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Children of the Sun",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Woodcutting",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Twilight's Promise": {
+  "key": "TWILIGHTS_PROMISE",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Children of the Sun",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    3000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "While Guthix Sleeps": {
+  "key": "WHILE_GUTHIX_SLEEPS",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Thieving",
+    72,
+    false
+   ],
+   [
+    "Magic",
+    67,
+    false
+   ],
+   [
+    "Agility",
+    66,
+    false
+   ],
+   [
+    "Herblore",
+    65,
+    false
+   ],
+   [
+    "Farming",
+    65,
+    false
+   ],
+   [
+    "Hunter",
+    62,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Defender of Varrock",
+    "FINISHED"
+   ],
+   [
+    "The Path of Glouphrie",
+    "FINISHED"
+   ],
+   [
+    "Fight Arena",
+    "FINISHED"
+   ],
+   [
+    "Dream Mentor",
+    "FINISHED"
+   ],
+   [
+    "The Hand in the Sand",
+    "FINISHED"
+   ],
+   [
+    "Wanted!",
+    "FINISHED"
+   ],
+   [
+    "Temple of the Eye",
+    "FINISHED"
+   ],
+   [
+    "A Tail of Two Cats",
+    "FINISHED"
+   ],
+   [
+    "Tears of Guthix",
+    "FINISHED"
+   ],
+   [
+    "Nature Spirit",
+    "FINISHED"
+   ]
+  ],
+  "qp": 180,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    80000
+   ],
+   [
+    "Farming",
+    75000
+   ],
+   [
+    "Herblore",
+    75000
+   ],
+   [
+    "Hunter",
+    50000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 5,
+  "or": false
+ },
+ "Ethically Acquired Antiquities": {
+  "key": "ETHICALLY_ACQUIRED_ANTIQUITIES",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Thieving",
+    25,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Children of the Sun",
+    "FINISHED"
+   ],
+   [
+    "Shield of Arrav - Black Arm Gang",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    6000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Death on the Isle": {
+  "key": "DEATH_ON_THE_ISLE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Thieving",
+    34,
+    false
+   ],
+   [
+    "Agility",
+    32,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Children of the Sun",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    10000
+   ],
+   [
+    "Agility",
+    7500
+   ],
+   [
+    "Crafting",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Meat and Greet": {
+  "key": "MEAT_AND_GREET",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Children of the Sun",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Cooking",
+    8000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Heart of Darkness": {
+  "key": "THE_HEART_OF_DARKNESS",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Mining",
+    55,
+    false
+   ],
+   [
+    "Thieving",
+    48,
+    false
+   ],
+   [
+    "Slayer",
+    48,
+    false
+   ],
+   [
+    "Agility",
+    46,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Twilight's Promise",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Mining",
+    8000
+   ],
+   [
+    "Thieving",
+    8000
+   ],
+   [
+    "Slayer",
+    8000
+   ],
+   [
+    "Agility",
+    8000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "The Curse of Arrav": {
+  "key": "THE_CURSE_OF_ARRAV",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Mining",
+    64,
+    false
+   ],
+   [
+    "Ranged",
+    62,
+    false
+   ],
+   [
+    "Thieving",
+    62,
+    false
+   ],
+   [
+    "Agility",
+    61,
+    false
+   ],
+   [
+    "Strength",
+    58,
+    false
+   ],
+   [
+    "Slayer",
+    37,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Defender of Varrock",
+    "FINISHED"
+   ],
+   [
+    "Troll Romance",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Mining",
+    40000
+   ],
+   [
+    "Thieving",
+    40000
+   ],
+   [
+    "Agility",
+    40000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "The Final Dawn": {
+  "key": "THE_FINAL_DAWN",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Thieving",
+    66,
+    false
+   ],
+   [
+    "Fletching",
+    52,
+    false
+   ],
+   [
+    "Runecraft",
+    52,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "The Heart of Darkness",
+    "FINISHED"
+   ],
+   [
+    "Perilous Moons",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Thieving",
+    55000
+   ],
+   [
+    "Fletching",
+    25000
+   ],
+   [
+    "Runecraft",
+    25000
+   ]
+  ],
+  "lamps": [
+   [
+    "55,000 Experience Lamps (Combat Skills)",
+    "1"
+   ]
+  ],
+  "qpReward": 3,
+  "or": false
+ },
+ "The Birds and the Wasps": {
+  "key": "THE_BIRDS_AND_THE_WASPS",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Hunter",
+    1000
+   ],
+   [
+    "Fletching",
+    250
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Shadows of Custodia": {
+  "key": "SHADOWS_OF_CUSTODIA",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Slayer",
+    54,
+    false
+   ],
+   [
+    "Fishing",
+    45,
+    false
+   ],
+   [
+    "Construction",
+    41,
+    false
+   ],
+   [
+    "Hunter",
+    36,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Children of the Sun",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Slayer",
+    10000
+   ],
+   [
+    "Hunter",
+    4000
+   ],
+   [
+    "Fishing",
+    3000
+   ],
+   [
+    "Construction",
+    3000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "Scrambled!": {
+  "key": "SCRAMBLED",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Construction",
+    38,
+    false
+   ],
+   [
+    "Cooking",
+    36,
+    false
+   ],
+   [
+    "Smithing",
+    35,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Children of the Sun",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Construction",
+    5000
+   ],
+   [
+    "Cooking",
+    5000
+   ],
+   [
+    "Smithing",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Pandemonium": {
+  "key": "PANDEMONIUM",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Sailing",
+    300
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Prying Times": {
+  "key": "PRYING_TIMES",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Sailing",
+    12,
+    false
+   ],
+   [
+    "Smithing",
+    30,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Pandemonium",
+    "FINISHED"
+   ],
+   [
+    "The Knight's Sword",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Sailing",
+    800
+   ],
+   [
+    "Smithing",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Current Affairs": {
+  "key": "CURRENT_AFFAIRS",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Sailing",
+    22,
+    false
+   ],
+   [
+    "Fishing",
+    10,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Pandemonium",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Sailing",
+    1400
+   ],
+   [
+    "Fishing",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Troubled Tortugans": {
+  "key": "TROUBLED_TORTUGANS",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Sailing",
+    45,
+    false
+   ],
+   [
+    "Slayer",
+    51,
+    false
+   ],
+   [
+    "Hunter",
+    45,
+    false
+   ],
+   [
+    "Construction",
+    48,
+    false
+   ],
+   [
+    "Woodcutting",
+    40,
+    true
+   ],
+   [
+    "Crafting",
+    34,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Pandemonium",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Sailing",
+    10000
+   ],
+   [
+    "Slayer",
+    8000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "The Red Reef": {
+  "key": "THE_RED_REEF",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Sailing",
+    52,
+    false
+   ],
+   [
+    "Smithing",
+    48,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Troubled Tortugans",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Sailing",
+    15000
+   ],
+   [
+    "Smithing",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "The Blood Moon Rises": {
+  "key": "THE_BLOOD_MOON_RISES",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Slayer",
+    74,
+    false
+   ],
+   [
+    "Woodcutting",
+    74,
+    false
+   ],
+   [
+    "Smithing",
+    72,
+    false
+   ],
+   [
+    "Cooking",
+    72,
+    false
+   ],
+   [
+    "Fletching",
+    70,
+    false
+   ],
+   [
+    "Mining",
+    66,
+    false
+   ],
+   [
+    "Hunter",
+    65,
+    false
+   ],
+   [
+    "Crafting",
+    64,
+    false
+   ],
+   [
+    "Herblore",
+    64,
+    false
+   ],
+   [
+    "Magic",
+    57,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "A Night at the Theatre",
+    "FINISHED"
+   ],
+   [
+    "Sins of the Father",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "30,000 Experience Tomes (Any skill above 70)",
+    "6"
+   ]
+  ],
+  "qpReward": 4,
+  "or": false
+ },
+ "Fallen From Grace": {
+  "key": "FALLEN_FROM_GRACE",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Sailing",
+    62,
+    false
+   ],
+   [
+    "Crafting",
+    60,
+    false
+   ],
+   [
+    "Runecraft",
+    47,
+    false
+   ],
+   [
+    "Mining",
+    53,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Pandemonium",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Crafting",
+    10000
+   ],
+   [
+    "Sailing",
+    12500
+   ],
+   [
+    "Mining",
+    5000
+   ],
+   [
+    "Runecraft",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 2,
+  "or": false
+ },
+ "The Writing's on the Wall": {
+  "key": "THE_WRITINGS_ON_THE_WALL",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Agility",
+    22,
+    false
+   ],
+   [
+    "Thieving",
+    20,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Agility",
+    2500
+   ],
+   [
+    "Thieving",
+    2500
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "A New Leaf": {
+  "key": "A_NEW_LEAF",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Farming",
+    45,
+    false
+   ],
+   [
+    "Cooking",
+    35,
+    false
+   ],
+   [
+    "Herblore",
+    32,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Priest in Peril",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Farming",
+    10000
+   ],
+   [
+    "Cooking",
+    2000
+   ],
+   [
+    "Herblore",
+    2000
+   ]
+  ],
+  "lamps": [
+   [
+    "Antique lamp (2,500 XP in a combat skill)",
+    ""
+   ]
+  ],
+  "qpReward": 2,
+  "or": false
+ },
+ "Daddy's Home": {
+  "key": "DADDYS_HOME",
+  "type": "P2P",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Construction",
+    400
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 1,
+  "or": false
+ },
+ "Rag and Bone Man III": {
+  "key": "RAG_AND_BONE_MAN_III",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Slayer",
+    58,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Rag and Bone Man II",
+    "FINISHED"
+   ],
+   [
+    "Dragon Slayer I",
+    "FINISHED"
+   ],
+   [
+    "The Great Brain Robbery",
+    "FINISHED"
+   ],
+   [
+    "Defender of Varrock",
+    "FINISHED"
+   ],
+   [
+    "Tower of Life",
+    "FINISHED"
+   ],
+   [
+    "A Soul's Bane",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Prayer",
+    10000
+   ],
+   [
+    "Slayer",
+    10000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 3,
+  "or": false
+ },
+ "The Graveyard": {
+  "key": "THE_GRAVEYARD",
+  "type": "P2P",
+  "skills_qh": [
+   [
+    "Sailing",
+    65,
+    false
+   ],
+   [
+    "Agility",
+    65,
+    false
+   ],
+   [
+    "Woodcutting",
+    56,
+    false
+   ],
+   [
+    "Fletching",
+    54,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "The Fremennik Exiles",
+    "FINISHED"
+   ],
+   [
+    "Olaf's Quest",
+    "FINISHED"
+   ],
+   [
+    "Pandemonium",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Sailing",
+    35000
+   ],
+   [
+    "Agility",
+    35000
+   ],
+   [
+    "Runecraft",
+    15000
+   ],
+   [
+    "Fletching",
+    10000
+   ]
+  ],
+  "lamps": [
+   [
+    "Salt-crusted lamps granting 75,000 XP in Attack, Strength, Defence, Hitpoints, or Prayer",
+    "2"
+   ]
+  ],
+  "qpReward": 3,
+  "or": false
+ },
+ "Enter the Abyss": {
+  "key": "ENTER_THE_ABYSS",
+  "type": "MINIQUEST",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Rune Mysteries",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Runecraft",
+    1000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "Bear Your Soul": {
+  "key": "BEAR_YOUR_SOUL",
+  "type": "MINIQUEST",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "Alfred Grimhand's Barcrawl": {
+  "key": "ALFRED_GRIMHANDS_BARCRAWL",
+  "type": "MINIQUEST",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "Curse of the Empty Lord": {
+  "key": "CURSE_OF_THE_EMPTY_LORD",
+  "type": "MINIQUEST",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Desert Treasure I",
+    "IN_PROGRESS"
+   ],
+   [
+    "The Restless Ghost",
+    "IN_PROGRESS"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "10,000 Experience Lamp (Any skill over level 50).",
+    "1"
+   ]
+  ],
+  "qpReward": 0,
+  "or": false
+ },
+ "The Enchanted Key": {
+  "key": "ENCHANTED_KEY",
+  "type": "MINIQUEST",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Making History",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "The General's Shadow": {
+  "key": "THE_GENERALS_SHADOW",
+  "type": "MINIQUEST",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Curse of the Empty Lord",
+    "FINISHED"
+   ],
+   [
+    "Fight Arena",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Slayer",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "Skippy and the Mogres": {
+  "key": "SKIPPY_AND_THE_MOGRES",
+  "type": "MINIQUEST",
+  "skills_qh": [
+   [
+    "Cooking",
+    20,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "Mage Arena I": {
+  "key": "THE_MAGE_ARENA",
+  "type": "MINIQUEST",
+  "skills_qh": [
+   [
+    "Magic",
+    60,
+    false
+   ]
+  ],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "Lair of Tarn Razorlor": {
+  "key": "LAIR_OF_TARN_RAZORLOR",
+  "type": "MINIQUEST",
+  "skills_qh": [
+   [
+    "Slayer",
+    40,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Haunted Mine",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Slayer",
+    5000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "Family Pest": {
+  "key": "FAMILY_PEST",
+  "type": "MINIQUEST",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Family Crest",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "Mage Arena II": {
+  "key": "THE_MAGE_ARENA_II",
+  "type": "MINIQUEST",
+  "skills_qh": [
+   [
+    "Magic",
+    75,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Mage Arena I",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "In Search of Knowledge": {
+  "key": "IN_SEARCH_OF_KNOWLEDGE",
+  "type": "MINIQUEST",
+  "skills_qh": [],
+  "pre": [],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [
+   [
+    "10,000 Experience Lamp (any skill over level 40).",
+    "1"
+   ]
+  ],
+  "qpReward": 0,
+  "or": false
+ },
+ "Hopespear's Will": {
+  "key": "HOPESPEARS_WILL",
+  "type": "MINIQUEST",
+  "skills_qh": [
+   [
+    "Prayer",
+    50,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "The Restless Ghost",
+    "IN_PROGRESS"
+   ],
+   [
+    "Desert Treasure I",
+    "FINISHED"
+   ],
+   [
+    "Fairytale II - Cure a Queen",
+    "FINISHED"
+   ],
+   [
+    "Land of the Goblins",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Prayer",
+    38750
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "His Faithful Servants": {
+  "key": "HIS_FAITHFUL_SERVANTS",
+  "type": "MINIQUEST",
+  "skills_qh": [],
+  "pre": [
+   [
+    "Priest in Peril",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Prayer",
+    20000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "Barbarian Training": {
+  "key": "BARBARIAN_TRAINING",
+  "type": "MINIQUEST",
+  "skills_qh": [
+   [
+    "Fishing",
+    55,
+    true
+   ],
+   [
+    "Firemaking",
+    35,
+    false
+   ],
+   [
+    "Strength",
+    15,
+    false
+   ],
+   [
+    "Agility",
+    15,
+    false
+   ],
+   [
+    "Farming",
+    15,
+    true
+   ],
+   [
+    "Crafting",
+    11,
+    false
+   ],
+   [
+    "Smithing",
+    5,
+    true
+   ]
+  ],
+  "pre": [
+   [
+    "Tai Bwo Wannai Trio",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "Vale Totems": {
+  "key": "VALE_TOTEMS",
+  "type": "MINIQUEST",
+  "skills_qh": [
+   [
+    "Fletching",
+    20,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Children of the Sun",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "The Fractured Archive": {
+  "key": "THE_FRACTURED_ARCHIVE",
+  "type": "MINIQUEST",
+  "skills_qh": [],
+  "pre": [
+   [
+    "While Guthix Sleeps",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "Balloon Transport - Crafting Guild": {
+  "key": "BALLOON_TRANSPORT_CRAFTING_GUILD",
+  "type": "MINIQUEST",
+  "skills_qh": [
+   [
+    "Firemaking",
+    30,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Enlightened Journey",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Firemaking",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "Balloon Transport - Varrock": {
+  "key": "BALLOON_TRANSPORT_VARROCK",
+  "type": "MINIQUEST",
+  "skills_qh": [
+   [
+    "Firemaking",
+    40,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Enlightened Journey",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Firemaking",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "Balloon Transport - Castle Wars": {
+  "key": "BALLOON_TRANSPORT_CASTLE_WARS",
+  "type": "MINIQUEST",
+  "skills_qh": [
+   [
+    "Firemaking",
+    50,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Enlightened Journey",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Firemaking",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ },
+ "Balloon Transport - Grand Tree": {
+  "key": "BALLOON_TRANSPORT_GRAND_TREE",
+  "type": "MINIQUEST",
+  "skills_qh": [
+   [
+    "Firemaking",
+    60,
+    false
+   ]
+  ],
+  "pre": [
+   [
+    "Enlightened Journey",
+    "FINISHED"
+   ]
+  ],
+  "qp": 0,
+  "combat": 0,
+  "varb": [],
+  "xp": [
+   [
+    "Firemaking",
+    2000
+   ]
+  ],
+  "lamps": [],
+  "qpReward": 0,
+  "or": false
+ }
+}

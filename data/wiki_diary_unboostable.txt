@@ -1,0 +1,86 @@
+Construction|50|Ardougne|Hard
+Fishing|81|Ardougne|Elite
+Crafting|50|Desert|Medium
+Prayer|43|Desert|Medium
+Crafting|61|Desert|Hard
+Defence|40|Desert|Hard
+Mining|60|Desert|Hard
+Prayer|43|Desert|Hard
+Ranged|40|Desert|Hard
+Woodcutting|55|Desert|Hard
+Crafting|61|Desert|Elite
+Defence|40|Desert|Elite
+Mining|60|Desert|Elite
+Prayer|85|Desert|Elite
+Ranged|40|Desert|Elite
+Thieving|91|Desert|Elite
+Woodcutting|55|Desert|Elite
+Prayer|70|Falador|Hard
+Prayer|70|Falador|Elite
+Crafting|61|Fremennik|Hard
+Defence|40|Fremennik|Hard
+Firemaking|49|Fremennik|Hard
+Smithing|60|Fremennik|Hard
+Agility|70|Fremennik|Elite
+Defence|40|Fremennik|Elite
+Firemaking|49|Fremennik|Elite
+Hitpoints|70|Fremennik|Elite
+Ranged|70|Fremennik|Elite
+Smithing|60|Fremennik|Elite
+Strength|70|Fremennik|Elite
+Construction|50|Kandarin|Hard
+Defence|70|Kandarin|Hard
+Prayer|70|Kandarin|Hard
+Construction|50|Kandarin|Elite
+Defence|70|Kandarin|Elite
+Mining|60|Kandarin|Elite
+Prayer|70|Kandarin|Elite
+Cooking|50|Karamja|Hard
+Construction|25|Kourend & Kebos|Easy
+Crafting|61|Kourend & Kebos|Hard
+Crafting|61|Kourend & Kebos|Elite
+Ranged|50|Lumbridge & Draynor|Medium
+Prayer|52|Lumbridge & Draynor|Hard
+Ranged|50|Lumbridge & Draynor|Hard
+Agility|70|Lumbridge & Draynor|Elite
+Construction|70|Lumbridge & Draynor|Elite
+Crafting|70|Lumbridge & Draynor|Elite
+Defence|65|Lumbridge & Draynor|Elite
+Farming|70|Lumbridge & Draynor|Elite
+Firemaking|75|Lumbridge & Draynor|Elite
+Fletching|70|Lumbridge & Draynor|Elite
+Herblore|70|Lumbridge & Draynor|Elite
+Hitpoints|50|Lumbridge & Draynor|Elite
+Hunter|70|Lumbridge & Draynor|Elite
+Magic|75|Lumbridge & Draynor|Elite
+Prayer|52|Lumbridge & Draynor|Elite
+Sailing|65|Lumbridge & Draynor|Elite
+Slayer|74|Lumbridge & Draynor|Elite
+Agility|42|Morytania|Medium
+Crafting|45|Morytania|Medium
+Ranged|40|Morytania|Medium
+Slayer|42|Morytania|Medium
+Smithing|50|Morytania|Medium
+Crafting|45|Morytania|Hard
+Defence|70|Morytania|Hard
+Prayer|70|Morytania|Hard
+Ranged|40|Morytania|Hard
+Smithing|50|Morytania|Hard
+Thieving|53|Morytania|Hard
+Defence|70|Morytania|Elite
+Mining|60|Morytania|Elite
+Prayer|70|Morytania|Elite
+Ranged|40|Morytania|Elite
+Smithing|50|Morytania|Elite
+Thieving|53|Morytania|Elite
+Woodcutting|55|Morytania|Elite
+Construction|50|Varrock|Hard
+Hunter|66|Varrock|Hard
+Prayer|52|Varrock|Hard
+Ranged|30|Western Provinces|Easy
+Ranged|30|Western Provinces|Medium
+Ranged|70|Western Provinces|Hard
+Ranged|70|Western Provinces|Elite
+Slayer|93|Western Provinces|Elite
+Woodcutting|61|Wilderness|Medium
+Woodcutting|61|Wilderness|Hard

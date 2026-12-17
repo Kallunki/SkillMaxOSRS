@@ -1,0 +1,383 @@
+Agility|10|The Dig Site|Y
+Agility|13|The Lost Tribe|Y
+Agility|15|Barbarian Training|N
+Agility|15|Tai Bwo Wannai Trio|Y
+Agility|15|Troll Stronghold|Y
+Agility|18|The Depths of Despair|N
+Agility|20|Mountain Daughter|Y
+Agility|22|The Writing's on the Wall|N
+Agility|23|Death to the Dorgeshuun|Y
+Agility|25|Ghosts Ahoy|Y
+Agility|25|In Aid of the Myreque|Y
+Agility|25|In Search of the Myreque|Y
+Agility|25|The Grand Tree|Y
+Agility|25|Watchtower|Y
+Agility|26|Darkness of Hallowvale|Y
+Agility|28|Troll Romance|Y
+Agility|30|Cold War|N
+Agility|32|Death on the Isle|N
+Agility|32|Shilo Village|Y
+Agility|35|Horror from the Deep|Y
+Agility|36|One Small Favour|Y
+Agility|38|Land of the Goblins|N
+Agility|40|Royal Trouble|Y
+Agility|42|Cabin Fever|N
+Agility|45|A Taste of Hope|N
+Agility|45|The Path of Glouphrie|N
+Agility|46|The Heart of Darkness|N
+Agility|48|Recipe for Disaster - Freeing King Awowogei|N
+Agility|50|Legends' Quest|Y
+Agility|52|Sins of the Father|N
+Agility|54|A Kingdom Divided|N
+Agility|55|Monkey Madness II|N
+Agility|56|Regicide|Y
+Agility|56|Roving Elves|Y
+Agility|59|Grim Tales|Y
+Agility|60|Dragon Slayer II|N
+Agility|61|The Curse of Arrav|N
+Agility|62|Beneath Cursed Sands|N
+Agility|65|The Graveyard|-
+Agility|66|While Guthix Sleeps|N
+Agility|68|Making Friends with My Arm|Y
+Agility|69|Secrets of the North|N
+Agility|70|Song of the Elves|N
+Attack|15|Another Slice of H.A.M.|N
+Attack|20|Holy Grail|N
+Attack|40|A Taste of Hope|N
+Attack|50|Sins of the Father|N
+Construction|5|Darkness of Hallowvale|Y
+Construction|5|The Eyes of Glouphrie|N
+Construction|10|Perilous Moons|N
+Construction|10|Tower of Life|N
+Construction|15|A Shell of a Friend|-
+Construction|20|The Fremennik Isles|Y
+Construction|26|Getting Ahead|N
+Construction|27|At First Light|N
+Construction|30|The Great Brain Robbery|N
+Construction|34|Cold War|N
+Construction|35|Making Friends with My Arm|Y
+Construction|38|Scrambled!|N
+Construction|41|Shadows of Custodia|N
+Construction|48|Troubled Tortugans|N
+Construction|50|Dragon Slayer II|N
+Construction|60|Desert Treasure II - The Fallen Empire|N
+Construction|70|Song of the Elves|N
+Cooking|10|Recipe for Disaster - Another Cook's Quest|N
+Cooking|20|Ghosts Ahoy|Y
+Cooking|20|Skippy and the Mogres|Y
+Cooking|22|Forgettable Tale...|Y
+Cooking|25|Recipe for Disaster - Freeing Evil Dave|-
+Cooking|30|Big Chompy Bird Hunting|Y
+Cooking|30|Tai Bwo Wannai Trio|N
+Cooking|31|Recipe for Disaster - Freeing Pirate Pete|Y
+Cooking|35|A New Leaf|Y
+Cooking|36|Scrambled!|N
+Cooking|40|Recipe for Disaster - Freeing the Lumbridge Guide|Y
+Cooking|41|Recipe for Disaster - Freeing Skrach Uglogwee|Y
+Cooking|53|Heroes' Quest|Y
+Cooking|62|Swan Song|Y
+Cooking|70|Recipe for Disaster - Freeing King Awowogei|Y
+Cooking|72|The Blood Moon Rises|N
+Crafting|10|Regicide|N
+Crafting|11|Barbarian Training|N
+Crafting|12|The Giant Dwarf|Y
+Crafting|15|A Ruff Situation|-
+Crafting|16|The Great Brain Robbery|N
+Crafting|19|Animal Magnetism|N
+Crafting|20|Creature of Fenkenstrain|Y
+Crafting|20|Elemental Workshop I|Y
+Crafting|20|Shades of Mort'ton|Y
+Crafting|20|Shilo Village|Y
+Crafting|20|Tears of Guthix|Y
+Crafting|20|The Golem|Y
+Crafting|25|In Aid of the Myreque|N
+Crafting|25|One Small Favour|Y
+Crafting|30|Cold War|N
+Crafting|30|Getting Ahead|N
+Crafting|30|Shadow of the Storm|Y
+Crafting|30|The Slug Menace|N
+Crafting|31|Lost City|Y
+Crafting|32|Darkness of Hallowvale|N
+Crafting|34|Troubled Tortugans|N
+Crafting|35|Haunted Mine|Y
+Crafting|36|Enlightened Journey|Y
+Crafting|38|A Kingdom Divided|N
+Crafting|40|Family Crest|Y
+Crafting|40|Swan Song|Y
+Crafting|42|Rum Deal|Y
+Crafting|45|Cabin Fever|N
+Crafting|48|A Taste of Hope|N
+Crafting|49|The Hand in the Sand|N
+Crafting|50|Enakhra's Lament|N
+Crafting|50|Legends' Quest|Y
+Crafting|55|Beneath Cursed Sands|N
+Crafting|56|Sins of the Father|N
+Crafting|60|Fallen From Grace|N
+Crafting|61|Lunar Diplomacy|N
+Crafting|62|Dragon Slayer II|N
+Crafting|64|The Blood Moon Rises|N
+Crafting|65|The Fremennik Exiles|N
+Crafting|70|Monkey Madness II|N
+Defence|30|Between a Rock...|Y
+Defence|40|Lunar Diplomacy|N
+Defence|65|King's Ransom|N
+Farming|15|Barbarian Training|N
+Farming|17|Forgettable Tale...|Y
+Farming|20|The Garden of Death|N
+Farming|25|Garden of Tranquillity|N
+Farming|29|My Arm's Big Adventure|Y
+Farming|30|Enlightened Journey|Y
+Farming|40|Rum Deal|Y
+Farming|45|A New Leaf|N
+Farming|45|Grim Tales|Y
+Farming|49|Fairytale II - Cure a Queen|Y
+Farming|65|While Guthix Sleeps|N
+Farming|70|Song of the Elves|N
+Firemaking|5|Shades of Mort'ton|Y
+Firemaking|16|The Giant Dwarf|Y
+Firemaking|20|Enlightened Journey|Y
+Firemaking|20|Recipe for Disaster - Freeing Skrach Uglogwee|Y
+Firemaking|30|Sea Slug|Y
+Firemaking|35|Barbarian Training|N
+Firemaking|40|Olaf's Quest|Y
+Firemaking|42|Swan Song|Y
+Firemaking|45|Enakhra's Lament|Y
+Firemaking|49|Lunar Diplomacy|N
+Firemaking|49|Tears of Guthix|Y
+Firemaking|49|While Guthix Sleeps|-
+Firemaking|50|Desert Treasure I|Y
+Firemaking|55|Beneath Cursed Sands|N
+Firemaking|60|Monkey Madness II|N
+Firemaking|66|Making Friends with My Arm|N
+Firemaking|75|Desert Treasure II - The Fallen Empire|N
+Fishing|5|Tai Bwo Wannai Trio|Y
+Fishing|10|Current Affairs|-
+Fishing|10|Fishing Contest|N
+Fishing|20|Perilous Moons|N
+Fishing|30|Crab Quest|-
+Fishing|40|Land of the Goblins|N
+Fishing|45|Shadows of Custodia|N
+Fishing|50|Rum Deal|Y
+Fishing|53|Heroes' Quest|Y
+Fishing|55|Barbarian Training|Y
+Fishing|60|The Fremennik Exiles|N
+Fishing|62|Swan Song|Y
+Fletching|5|Big Chompy Bird Hunting|Y
+Fletching|10|The Tourist Trap|Y
+Fletching|20|Vale Totems|-
+Fletching|50|Devious Minds|Y
+Fletching|52|The Final Dawn|N
+Fletching|54|The Graveyard|-
+Fletching|60|Sins of the Father|N
+Fletching|70|The Blood Moon Rises|N
+Herblore|3|Jungle Potion|Y
+Herblore|4|Barbarian Training|N
+Herblore|5|Lunar Diplomacy|N
+Herblore|8|Zogre Flesh Eaters|Y
+Herblore|10|The Dig Site|Y
+Herblore|14|Watchtower|Y
+Herblore|15|Shades of Mort'ton|Y
+Herblore|16|A Shell of a Friend|Y
+Herblore|18|One Small Favour|Y
+Herblore|25|Heroes' Quest|Y
+Herblore|30|At First Light|N
+Herblore|31|Eadgar's Ruse|Y
+Herblore|32|A New Leaf|Y
+Herblore|40|A Taste of Hope|N
+Herblore|45|Legends' Quest|Y
+Herblore|48|Land of the Goblins|N
+Herblore|50|A Kingdom Divided|N
+Herblore|52|Grim Tales|Y
+Herblore|57|Fairytale II - Cure a Queen|Y
+Herblore|62|Desert Treasure II - The Fallen Empire|N
+Herblore|64|The Blood Moon Rises|N
+Herblore|65|While Guthix Sleeps|N
+Herblore|70|Song of the Elves|N
+Hitpoints|50|Dragon Slayer II|N
+Hunter|10|Cold War|N
+Hunter|12|The Ascent of Arceuus|N
+Hunter|20|Perilous Moons|N
+Hunter|27|Eagles' Peak|Y
+Hunter|36|Shadows of Custodia|N
+Hunter|45|Troubled Tortugans|N
+Hunter|46|At First Light|N
+Hunter|52|Defender of Varrock|N
+Hunter|56|Secrets of the North|N
+Hunter|60|Monkey Madness II|N
+Hunter|62|While Guthix Sleeps|N
+Hunter|65|The Blood Moon Rises|N
+Hunter|70|Song of the Elves|N
+Magic|7|In Aid of the Myreque|Y
+Magic|14|Watchtower|Y
+Magic|20|Elemental Workshop II|Y
+Magic|33|Darkness of Hallowvale|Y
+Magic|33|Spirits of the Elid|Y
+Magic|33|The Giant Dwarf|Y
+Magic|35|A Kingdom Divided|N
+Magic|39|Enakhra's Lament|Y
+Magic|45|King's Ransom|N
+Magic|46|The Eyes of Glouphrie|N
+Magic|49|Sins of the Father|N
+Magic|50|Desert Treasure I|N
+Magic|56|Legends' Quest|Y
+Magic|57|The Blood Moon Rises|N
+Magic|59|Family Crest|Y
+Magic|60|Mage Arena I|N
+Magic|65|Lunar Diplomacy|N
+Magic|66|Swan Song|Y
+Magic|67|While Guthix Sleeps|N
+Magic|75|Desert Treasure II - The Fallen Empire|N
+Magic|75|Dragon Slayer II|N
+Magic|75|Mage Arena II|N
+Mining|10|Tale of the Righteous|N
+Mining|10|The Knight's Sword|Y
+Mining|15|In Aid of the Myreque|N
+Mining|17|The Lost Tribe|Y
+Mining|20|Darkness of Hallowvale|N
+Mining|20|Elemental Workshop I|Y
+Mining|20|Tears of Guthix|Y
+Mining|37|Spirits of the Elid|Y
+Mining|40|Between a Rock...|Y
+Mining|40|Family Crest|Y
+Mining|40|Watchtower|Y
+Mining|42|A Kingdom Divided|N
+Mining|50|Heroes' Quest|Y
+Mining|52|Legends' Quest|Y
+Mining|53|Fallen From Grace|N
+Mining|55|The Heart of Darkness|N
+Mining|60|Lunar Diplomacy|N
+Mining|60|The Fremennik Exiles|Y
+Mining|64|The Curse of Arrav|N
+Mining|66|The Blood Moon Rises|N
+Mining|68|Dragon Slayer II|N
+Mining|70|Song of the Elves|N
+Mining|72|Making Friends with My Arm|Y
+Prayer|25|Another Slice of H.A.M.|N
+Prayer|31|Curse of the Empty Lord|N
+Prayer|31|Scorpion Catcher|N
+Prayer|42|Legends' Quest|Y
+Prayer|43|Enakhra's Lament|N
+Prayer|47|Rum Deal|Y
+Prayer|50|Hopespear's Will|N
+Prayer|50|The Great Brain Robbery|N
+Ranged|25|Underground Pass|Y
+Ranged|30|Animal Magnetism|N
+Ranged|30|Big Chompy Bird Hunting|N
+Ranged|30|Zogre Flesh Eaters|N
+Ranged|37|Spirits of the Elid|Y
+Ranged|40|Cabin Fever|N
+Ranged|40|Temple of Ikov|N
+Ranged|47|The Path of Glouphrie|N
+Ranged|60|Mourning's End Part I|N
+Ranged|62|The Curse of Arrav|N
+Runecraft|10|Temple of the Eye|N
+Runecraft|20|Perilous Moons|N
+Runecraft|30|The Slug Menace|N
+Runecraft|35|What Lies Below|N
+Runecraft|47|Fallen From Grace|N
+Runecraft|50|Devious Minds|N
+Runecraft|52|The Final Dawn|N
+Runecraft|55|The Fremennik Exiles|N
+Runecraft|60|Desert Treasure II - The Fallen Empire|N
+Sailing|12|Prying Times|N
+Sailing|22|Current Affairs|N
+Sailing|40|Crab Quest|-
+Sailing|45|Troubled Tortugans|N
+Sailing|52|The Red Reef|N
+Sailing|62|Fallen From Grace|N
+Sailing|65|The Graveyard|N
+Slayer|18|Animal Magnetism|N
+Slayer|30|The Slug Menace|N
+Slayer|37|The Curse of Arrav|-
+Slayer|38|A Taste of Hope|N
+Slayer|40|Lair of Tarn Razorlor|N
+Slayer|40|Rag and Bone Man II|Y
+Slayer|40|Royal Trouble|Y
+Slayer|42|Rum Deal|N
+Slayer|48|Perilous Moons|N
+Slayer|48|The Heart of Darkness|N
+Slayer|50|Sins of the Father|N
+Slayer|51|Troubled Tortugans|N
+Slayer|54|Shadows of Custodia|N
+Slayer|56|The Path of Glouphrie|N
+Slayer|58|Rag and Bone Man III|N
+Slayer|60|The Fremennik Exiles|N
+Slayer|69|Monkey Madness II|N
+Slayer|74|The Blood Moon Rises|N
+Smithing|4|Zogre Flesh Eaters|Y
+Smithing|5|Barbarian Training|N
+Smithing|15|Sleeping Giants|N
+Smithing|20|Elemental Workshop I|Y
+Smithing|20|The Tourist Trap|Y
+Smithing|30|Elemental Workshop II|Y
+Smithing|30|One Small Favour|Y
+Smithing|30|Prying Times|N
+Smithing|35|Scrambled!|N
+Smithing|40|Family Crest|Y
+Smithing|45|Swan Song|Y
+Smithing|48|The Red Reef|N
+Smithing|50|Between a Rock...|Y
+Smithing|50|Cabin Fever|N
+Smithing|50|Legends' Quest|Y
+Smithing|55|Defender of Varrock|N
+Smithing|60|The Fremennik Exiles|N
+Smithing|65|Devious Minds|Y
+Smithing|70|Dragon Slayer II|N
+Smithing|70|Song of the Elves|N
+Smithing|72|The Blood Moon Rises|N
+Strength|16|Tale of the Righteous|N
+Strength|35|Barbarian Training|N
+Strength|40|Darkness of Hallowvale|N
+Strength|50|Legends' Quest|Y
+Strength|58|The Curse of Arrav|N
+Strength|60|The Path of Glouphrie|N
+Thieving|13|The Lost Tribe|Y
+Thieving|14|The Giant Dwarf|Y
+Thieving|15|Cold War|N
+Thieving|15|Watchtower|Y
+Thieving|17|The Hand in the Sand|N
+Thieving|20|The Queen of Thieves|N
+Thieving|20|The Writing's on the Wall|N
+Thieving|21|Tribal Totem|Y
+Thieving|22|Darkness of Hallowvale|N
+Thieving|23|Death to the Dorgeshuun|Y
+Thieving|25|Creature of Fenkenstrain|Y
+Thieving|25|Ethically Acquired Antiquities|N
+Thieving|25|The Dig Site|Y
+Thieving|25|The Golem|Y
+Thieving|30|The Feud|N
+Thieving|30|The Slug Menace|N
+Thieving|34|Death on the Isle|N
+Thieving|37|Spirits of the Elid|Y
+Thieving|40|Fairytale II - Cure a Queen|N
+Thieving|42|Temple of Ikov|Y
+Thieving|45|Land of the Goblins|N
+Thieving|48|The Heart of Darkness|N
+Thieving|50|Legends' Quest|Y
+Thieving|50|Mourning's End Part I|N
+Thieving|52|A Kingdom Divided|N
+Thieving|53|Curse of the Empty Lord|N
+Thieving|53|Desert Treasure I|N
+Thieving|55|Monkey Madness II|N
+Thieving|56|The Path of Glouphrie|N
+Thieving|58|Grim Tales|Y
+Thieving|60|Dragon Slayer II|N
+Thieving|62|The Curse of Arrav|N
+Thieving|64|Secrets of the North|N
+Thieving|66|The Final Dawn|N
+Thieving|70|Desert Treasure II - The Fallen Empire|N
+Thieving|72|While Guthix Sleeps|N
+Woodcutting|10|My Arm's Big Adventure|N
+Woodcutting|15|The Ribbiting Tale of a Lily Pad Labour Dispute|N
+Woodcutting|35|Animal Magnetism|N
+Woodcutting|36|Lost City|Y
+Woodcutting|40|Troubled Tortugans|N
+Woodcutting|50|Legends' Quest|Y
+Woodcutting|50|Olaf's Quest|Y
+Woodcutting|52|A Kingdom Divided|N
+Woodcutting|55|Lunar Diplomacy|N
+Woodcutting|56|The Graveyard|N
+Woodcutting|62|Sins of the Father|N
+Woodcutting|70|Song of the Elves|N
+Woodcutting|71|Grim Tales|Y
+Woodcutting|74|The Blood Moon Rises|N
