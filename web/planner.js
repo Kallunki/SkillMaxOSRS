@@ -427,7 +427,9 @@
           u.pre.forEach(function (p) { (deps[p] = deps[p] || []).push(u); });
           if (u.kind === 'diary' && open.length === 1 && meets(u, lv, cmb)) diaryReady[open[0]] = true;
         });
-        var eligible = function (t) { return t.kind === 'quest' && !t.mini && t.length !== 'Very Long'; };
+        // Miniquests are included so chains see through them (Haunted Mine -> Lair of Tarn Razorlor, a miniquest);
+        // diaryWait itself stays quests-only, miniquests have their own just-in-time rule (early).
+        var eligible = function (t) { return t.kind === 'quest' && t.length !== 'Very Long'; };
         remaining.forEach(function (id) { if (eligible(tasks[id])) oneOffSet[id] = true; });
         var shrunk = true;
         while (shrunk) {
@@ -448,7 +450,7 @@
         }
       }
       var early = function (t) { return !!input.deprioritize && t.mini && needed[t.id] && !lastOpen[t.id]; };
-      var diaryWait = function (t) { return !!diaryOnly[t.id] && !diaryReady[t.id]; };
+      var diaryWait = function (t) { return !t.mini && !!diaryOnly[t.id] && !diaryReady[t.id]; };
       var oneOff = function (t) { return !!input.deprioritize && t.kind === 'quest' && t.length !== 'Very Long' && (!needed[t.id] || !!oneOffSet[t.id]); };
 
       // 1. anything doable right now: best usefulness first
