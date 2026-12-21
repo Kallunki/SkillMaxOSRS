@@ -4,46 +4,37 @@ This file only holds what is still open. File map and decisions are in CLAUDE.md
 
 ## Current state
 
-v1.9 is released (main, pushed). Recent changes, newest first; the rules themselves are in CLAUDE.md:
-- v1.9: all-quests cape tiers are recognised by what they require (`cape` in `planner.js`), so diary-only quests also wait when few quests
-  are left. Random accounts with 3 quests left (Hard) mostly keep their plan; the rest shift by up to about 2%, mostly upwards.
-- v1.8: with the deprioritize checkbox on, a one-off that saves training is no longer delayed (`savingOneOffs`).
+v1.10 is on main, not pushed yet. Recent changes, newest first; the rules themselves are in CLAUDE.md:
+- v1.10: combat level requirements are met with the cheapest combination of levels (`raiseCombat`, exact, also in the lower bound);
+  waiting lamps are used in the middle of a training step (`train`); the UI says where saved lamps come from and which step to keep them for.
+- v1.9: all-quests cape tiers are recognised by what they require (`cape`). v1.8: one-offs that save training are not delayed (`savingOneOffs`).
 - v1.7: lookahead at training picks (`lookahead`). v1.6: strict diary rule, `shortfall`, diary chains (`diaryUnit`).
 
 **Manual XP** (measured 2026-12-21; lower is better):
 
-| Plan | v1.4 | v1.6 | v1.7 | v1.9 | v1.9 above lower bound |
-|---|---|---|---|---|---|
-| mid | 11,148,968 | 11,161,968 | 11,081,968 | 11,081,968 | 231,141 |
-| mid + deprioritize | 11,276,225 | 11,273,162 | 11,135,735 | 11,089,064 | 238,237 |
-| mid + excluded lamp skills | 11,154,968 | 11,161,968 | 11,154,468 | 11,154,468 | 302,969 |
-| fresh | 13,297,155 | 13,297,155 | 13,293,521 | 13,293,521 | 191,366 |
-| fresh + hard | 19,350,417 | 19,565,926 | 19,379,087 | 19,379,087 | 189,831 |
-| fresh + hard + deprioritize | 19,553,417 | 19,811,022 | 19,797,222 | 19,448,532 | 259,276 |
-| fresh + elite | 79,581,087 | 79,689,367 | 79,502,107 | 79,502,107 | 1,070,145 |
-| Owner's account, Hard, both checkboxes | 555,886 | 533,386 | 518,386 | not measured (v1.8: 518,386) | |
-| Owner's account, Hard, no checkboxes | 540,886 | 533,386 | 518,386 | not measured (v1.8: 518,386) | |
-| Owner's account, Medium, both checkboxes | 554,533 | 547,033 | 547,033 | not measured (v1.8: 532,033) | |
-| Owner's account, Medium, no checkboxes | 554,533 | 547,033 | 532,033 | not measured (v1.8: 532,033) | |
+| Plan | v1.7 | v1.9 | v1.10 | v1.10 above lower bound |
+|---|---|---|---|---|
+| mid | 11,081,968 | 11,081,968 | 10,832,591 | 28,000 |
+| mid + deprioritize | 11,135,735 | 11,089,064 | 10,970,613 | 166,022 |
+| mid + excluded lamp skills | 11,154,468 | 11,154,468 | 11,090,091 | 284,828 |
+| fresh | 13,293,521 | 13,293,521 | 13,104,479 | 15,000 |
+| fresh + hard | 19,379,087 | 19,379,087 | 19,343,608 | 215,461 |
+| fresh + hard + deprioritize | 19,797,222 | 19,448,532 | 19,360,608 | 232,461 |
+| fresh + elite | 79,502,107 | 79,502,107 | 78,615,262 | 183,300 |
+| diaries only | 11,141,173 | 11,141,173 | 11,113,705 | 15,000 |
+| Owner's account, Hard | 518,386 | not measured (v1.8: 518,386) | not measured | |
+| Owner's account, Medium, both checkboxes | 547,033 | not measured (v1.8: 532,033) | not measured | |
+| Owner's account, Medium, no checkboxes | 532,033 | not measured (v1.8: 532,033) | not measured | |
 
-near quest cape (0) and diaries only (11,141,173): unchanged by v1.7-v1.9.
+near quest cape: 0 in every version. 140 random accounts, v1.10 against v1.9: 87 cheaper, 49 the same, 4 dearer (at most 39,521).
 
 ## Next steps
 
-**1. Use waiting lamps in the middle of a training step (cause found, not fixed).** `train()` in `planner.js` jumps straight to the target
-level and only then places waiting lamps. The Blood Moon Rises gives six 30,000 lamps with minimum level 70: in mid they wait from step 265
-to step 279, where Firemaking is trained 68 -> 75 by hand (594,167 XP). After that no goal needs them and they go "ahead" to a next diary tier.
-- Idea: when a training step passes the minimum level of a waiting lamp usable in that skill, train to that level, place lamps
-  (`settleLamps`), then train only what is still missing. `trainCost` may need to know about it too, or picks are still costed the old way.
-- Expected: up to 180,000 less in mid and 30,000 in mid + deprioritize. The other profiles have no such case;
-  mid + excluded lamp skills looks alike but is not: two lamps wait for Sailing, which is only trained 63 -> 65, below their minimum level 70.
-- Test: a lamp must not go "ahead" (`next` on the lamp) in the same step that trains, by hand, XP it could have covered. It should fail on v1.9
-  for mid (not written yet).
-- Watch: a skill can then show two train steps in a row in the UI, and `lampPriority`/`lampExclude` must still hold.
+**1. Real-account check of v1.9 and v1.10** (needs the owner's RSN): the `plan_profile.js` command below with `--vs` v1.8 and v1.9.
 
-**2. Real-account check of v1.9** (left out so far, needs the owner's RSN): the `plan_profile.js` command below with `--vs` v1.8.
-
-**3. Then** the rest of the gap, item 1 under "Later".
+**2. Decide: saved lamps are forgotten once their quest is ticked off.** The plan only knows lamps of quests still to do. If The Blood Moon
+Rises is ticked while its lamps are kept for later (as the plan says), the new plan no longer counts on them. Possible fix: a list of
+"lamps in the bank" in the UI, filled when a quest with kept lamps is ticked.
 
 **How to measure.**
 - `node scripts/test_planner.js` (invariants + manual XP per profile; `GAP=1` adds the gap to the lower bound per skill).
@@ -57,9 +48,10 @@ to step 279, where Firemaking is trained 68 -> 75 by hand (594,167 XP). After th
 ## Later
 
 **Planner quality and features**
-1. Remaining gap to the lower bound (last column of the table; the bound itself may not be reachable). The lookahead only varies
-   training picks, 3 options each: 6 or 12 options were 3-6x slower and no better overall. Letting it break the waiting ranks gave
-   fresh + hard + deprioritize another 69k, not done because of the rules. Next idea: also vary the order of doable quests, or lamp placement.
+1. Remaining gap to the lower bound (last column of the table). With no checkboxes it is mostly the waiting rule: Holy Grail, King's Ransom
+   and Knight Waves (needed only by diaries) give Attack/Strength/Defence/Hitpoints XP after the training for combat 100 (133,300 of the
+   183,300 in fresh + elite, with Grim Tales). The lookahead only varies training picks, 3 options each: 6 or 12 options were 3-6x slower
+   and no better overall. Next idea: also vary the order of doable quests, or lamp placement.
 2. Training-method lookup per skill from the wiki: fastest (often expensive) vs free.
    Lamp placement alternative (not decided): weight skills by XP/hour so lamps go to slow skills (least time instead of least XP).
 
