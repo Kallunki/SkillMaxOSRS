@@ -4,12 +4,12 @@ This file only holds what is still open. File map and decisions are in CLAUDE.md
 
 ## Current state
 
-v1.6 is released: strict diary rule, lamp deficit fix (`shortfall`) and diary chains (`diaryUnit`). After it, not released yet:
+v1.7 is released: on top of v1.6 (strict diary rule, lamp deficit fix `shortfall`, diary chains `diaryUnit`) it adds
 the lookahead at training picks (`lookahead` in `planner.js`; the UI shows the greedy plan first and swaps in the better one).
 
 **Result, manual XP** (measured 2026-12-21):
 
-| Plan | v1.4 | v1.6 | Lookahead | vs v1.6 |
+| Plan | v1.4 | v1.6 | v1.7 | vs v1.6 |
 |---|---|---|---|---|
 | mid | 11,148,968 | 11,161,968 | 11,081,968 | −80,000 |
 | mid + deprioritize | 11,276,225 | 11,273,162 | 11,135,735 | −137,427 |
@@ -23,7 +23,7 @@ the lookahead at training picks (`lookahead` in `planner.js`; the UI shows the g
 
 near quest cape and diaries only: unchanged.
 
-**Next step:** measure the owner's account (`plan_profile.js` with `--vs` the v1.6 planner), then release.
+**Next step:** measure the owner's account (`plan_profile.js` with `--vs` the v1.6 planner).
 
 **How to measure.**
 - `node scripts/test_planner.js` (invariants + manual XP per profile; `GAP=1` adds the gap to the lower bound per skill).
