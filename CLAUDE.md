@@ -42,7 +42,7 @@ as far as possible, so that manual skilling becomes minimal.
 - `scripts/fetch_wiki_diary_boosts.py` – regenerates `data/wiki_diary_unboostable.txt` (wiki diary pages).
 - `scripts/test_ui.js` – jsdom UI test (needs `npm install --no-save jsdom`).
 - `web/planner.js` – greedy planner (UMD, `Planner.plan(DATA, input)`); `scripts/test_planner.js` checks invariants (`node scripts/test_planner.js`).
-- `web/index.html`, `app.js`, `style.css` – UI (opens from disk, no server). State in localStorage key `osrs-quest-optimizer-v1`.
+- `web/index.html`, `app.js`, `style.css` – UI (opens from disk, no server). State in localStorage key `osrs-quest-optimizer-v1`. Version shown in the footer (`.version` in `index.html`); bump it on each release.
 - `plan.md` – step plan for new implementations and **all open questions, discrepancies and next steps**. Keep them there, not here.
 
 ## Algorithm idea (greedy simulation)

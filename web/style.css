@@ -113,3 +113,4 @@ footer{max-width:1700px;margin:0 auto;padding:16px 24px 28px;border-top:1px soli
 footer a{color:var(--gold)}
 footer summary{cursor:pointer}
 footer pre{white-space:pre-wrap;text-align:left;max-width:80ch;margin:8px auto 0}
+footer .version{font-size:11px;opacity:.7;margin-top:6px}
