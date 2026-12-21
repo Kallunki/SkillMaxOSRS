@@ -177,6 +177,49 @@
       });
     });
 
+    // Fixed XP per skill that only arrives once t is done: t itself and every remaining task that (transitively) needs t.
+    // That XP can never help reach t's own requirements, so the pick below must not count it as future help.
+    var descMemo = {};
+    function descendants(id) {
+      if (descMemo[id]) return descMemo[id];
+      var out = {}; out[id] = true;
+      var grew = true;
+      while (grew) {
+        grew = false;
+        Object.keys(tasks).forEach(function (j) {
+          if (out[j]) return;
+          if (tasks[j].pre.some(function (p) { return out[p]; })) { out[j] = true; grew = true; }
+        });
+      }
+      return (descMemo[id] = Object.keys(out));
+    }
+    function xpAfter(t) {
+      var res = {};
+      descendants(t.id).forEach(function (j) {
+        if (doneIds[j]) return;
+        tasks[j].xp.forEach(function (p) { res[p[0]] = (res[p[0]] || 0) + p[1]; });
+      });
+      return res;
+    }
+
+    // XP per skill the remaining tasks still need from lamps or training, given the xp in `now`: the largest shortfall over
+    // the requirements, where fixed XP that only arrives with or after a task does not count towards that task.
+    function shortfall(T, fixed, now) {
+      var d = {};
+      skills.forEach(function (s) { d[s] = Math.max(0, xpFor(T[s]) - now[s] - fixed[s]); });
+      remaining.forEach(function (id) {
+        var t = tasks[id];
+        if (!t.skills.length) return;
+        var late = xpAfter(t);
+        t.skills.forEach(function (r) {
+          if (!late[r.s]) return; // covered by T above
+          var need = r.boost ? Math.max(1, r.lvl - boostOf(r.s)) : r.lvl;
+          d[r.s] = Math.max(d[r.s], xpFor(need) - now[r.s] - (fixed[r.s] - late[r.s]));
+        });
+      });
+      return d;
+    }
+
     // Requirement scan for the remaining tasks: per-skill target level T_s, fixed xp, lamp list, max combat.
     function analyse() {
       var T = {}, fixed = {}, lamps = [], maxCombat = 0;
@@ -199,8 +242,7 @@
         Object.keys(add).forEach(function (s) { if (add[s] > T[s]) T[s] = add[s]; });
       }
       // Pooled lamp estimate (ignores minLvl/timing): biggest lamps first, to the skill with the largest deficit.
-      var deficit = {};
-      skills.forEach(function (s) { deficit[s] = Math.max(0, xpFor(T[s]) - xp[s] - fixed[s]); });
+      var deficit = shortfall(T, fixed, xp);
       var lampAlloc = {};
       skills.forEach(function (s) { lampAlloc[s] = 0; });
       lamps.slice().sort(function (a, b) { return b.amount - a.amount; }).forEach(function (l) {
@@ -302,8 +344,7 @@
     function settleLamps(a) {
       var applied = [];
       var lv = levels();
-      var deficit = {};
-      skills.forEach(function (s) { deficit[s] = Math.max(0, xpFor(a.T[s]) - xp[s] - a.fixed[s]); });
+      var deficit = shortfall(a.T, a.fixed, xp);
       var nextDeficit = function () {
         var nd = {};
         skills.forEach(function (s) { nd[s] = Math.max(0, xpFor(nextT[s]) - xp[s] - a.fixed[s]); });
@@ -371,31 +412,6 @@
       });
     }
 
-    // Fixed XP per skill that only arrives once t is done: t itself and every remaining task that (transitively) needs t.
-    // That XP can never help reach t's own requirements, so the pick below must not count it as future help.
-    var descMemo = {};
-    function descendants(id) {
-      if (descMemo[id]) return descMemo[id];
-      var out = {}; out[id] = true;
-      var grew = true;
-      while (grew) {
-        grew = false;
-        Object.keys(tasks).forEach(function (j) {
-          if (out[j]) return;
-          if (tasks[j].pre.some(function (p) { return out[p]; })) { out[j] = true; grew = true; }
-        });
-      }
-      return (descMemo[id] = Object.keys(out));
-    }
-    function xpAfter(t) {
-      var res = {};
-      descendants(t.id).forEach(function (j) {
-        if (doneIds[j]) return;
-        tasks[j].xp.forEach(function (p) { res[p[0]] = (res[p[0]] || 0) + p[1]; });
-      });
-      return res;
-    }
-
     // Main loop
     var nQuestTasks = Object.keys(tasks).filter(function (id) { return tasks[id].kind === 'quest' && !tasks[id].mini; }).length;
     var guard = 0;
@@ -448,8 +464,7 @@
       // 1. anything doable right now: best usefulness first
       var doable = ready.filter(function (t) { return meets(t, lv, cmb); });
       if (doable.length) {
-        var deficit = {};
-        skills.forEach(function (s) { deficit[s] = Math.max(0, xpFor(a.T[s]) - xp[s] - a.fixed[s]); });
+        var deficit = shortfall(a.T, a.fixed, xp);
         var bestT = null, bestScore = -1, bestRank = 0;
         doable.forEach(function (t) {
           var score = 0;
@@ -548,14 +563,12 @@
 
     // XP per skill that completing `list` now would give: fixed XP plus lamps placed as settleLamps would place them.
     function gainsOf(list, lv, a) {
-      var g = {}, now = Object.assign({}, xp), l2 = Object.assign({}, lv);
-      var deficit = function (s) { return Math.max(0, xpFor(a.T[s]) - now[s] - a.fixed[s]); };
+      var g = {}, now = Object.assign({}, xp), l2 = Object.assign({}, lv), fixed = Object.assign({}, a.fixed);
       var add = function (s, n) { g[s] = (g[s] || 0) + n; now[s] += n; l2[s] = levelOf(now[s]); };
       list.forEach(function (t) {
-        t.xp.forEach(function (p) { add(p[0], p[1]); });
+        t.xp.forEach(function (p) { add(p[0], p[1]); fixed[p[0]] -= p[1]; }); // no longer future XP
         t.lamps.slice().sort(function (x, y) { return y.amount - x.amount; }).forEach(function (l) {
-          var d = {};
-          skills.forEach(function (s) { d[s] = deficit(s); });
+          var d = shortfall(a.T, fixed, now);
           if (l.pairs) { var pr = bestPair(l, d, l2); if (pr) pr.forEach(function (s) { add(s, l.amount); }); return; }
           var s = pickLampSkill(l, d, l2);
           if (s !== null) add(s, l.amount);
