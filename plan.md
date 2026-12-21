@@ -28,10 +28,6 @@ v1.11 is on main. Recent changes, newest first; the rules themselves are in CLAU
 
 The lower bound still assumes every lamp fits somewhere, so part of the gap can't be reached. near quest cape: 0 in every version. 140 random accounts, v1.10 against v1.9: 87 cheaper, 49 the same, 4 dearer (at most 39,521).
 
-## Next steps
-
-**1. Real-account check of v1.9 to v1.11** (needs the owner's RSN): the `plan_profile.js` command below with `--vs` v1.8.
-
 **How to measure.**
 - `node scripts/test_planner.js` (invariants + manual XP per profile; `GAP=1` adds the gap to the lower bound per skill).
 - `node scripts/plan_profile.js <rsn> --targets Hard --dep --short --find "Spirits of the Elid,Desert Easy" --vs <old planner>`
