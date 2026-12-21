@@ -198,6 +198,17 @@ for (const [name, input] of Object.entries(profiles)) {
   check(b.unresolved.length === 0, 'diary-only deprioritized plan complete');
   check(b.totalManualXp <= a.totalManualXp, 'diary-only deprioritize must not add manual XP: ' + a.totalManualXp + ' -> ' + b.totalManualXp);
 }
+// deprioritize: a doable diary-only quest whose XP no upcoming training needs waits past that training
+{
+  const left = new Set(['Spirits of the Elid', 'Enakhra\'s Lament', 'Desert Treasure I', 'Legends\' Quest', 'Dragon Slayer II', 'Song of the Elves', 'Monkey Madness II']);
+  const lv = {}; Object.keys(D.boosts).forEach(s => { lv[s] = ['Magic', 'Thieving', 'Prayer', 'Mining', 'Ranged'].includes(s) ? 75 : 45; });
+  const base = { xp: xpAtLevels(lv, 45), doneQuests: allQuests.filter(n => !left.has(n)), doneDiaries: [],
+    diaryTargets: Object.fromEntries(regions.map(r => [r, r === 'Desert' ? 'Medium' : 'None'])), boosts: D.boosts };
+  const a = P.plan(D, base), b = P.plan(D, Object.assign({}, base, { deprioritize: true }));
+  const firstTrain = r => r.steps.findIndex(s => s.type === 'train'), at = r => r.steps.findIndex(s => s.name === 'Spirits of the Elid');
+  check(at(b) > firstTrain(b), 'Spirits of the Elid should wait past unrelated training: step ' + at(b) + ', first train ' + firstTrain(b));
+  check(b.totalManualXp === a.totalManualXp && b.unresolved.length === 0, 'waiting must not change manual XP: ' + a.totalManualXp + ' -> ' + b.totalManualXp);
+}
 // diary boost flags: the wiki/QH exceptions are never boosted, the rest are
 const flag = (r, t, s) => D.diaries.find(d => d.region === r && d.tier === t).skills.find(x => x.s === s).boost;
 [['Ardougne', 'Elite', 'Fishing'], ['Desert', 'Elite', 'Thieving'], ['Western Provinces', 'Elite', 'Slayer'], ['Varrock', 'Hard', 'Construction'],

@@ -465,15 +465,36 @@
           var rank = (oneOff(t) ? 10 : early(t) || diaryWait(t) ? 5 : 0) + (input.shortFirst ? lengthRank(t) : 0);
           if (bestT === null || rank < bestRank || (rank === bestRank && score > bestScore)) { bestScore = score; bestRank = rank; bestT = t; }
         });
+        // A diary-only quest also waits past training for another task, as long as no doable task's XP or lamps
+        // would help that training (so manual XP stays the same).
+        if (diaryWait(bestT)) {
+          var others = ready.filter(function (t) { return doable.indexOf(t) < 0; });
+          var alt = bestTraining(others, lv, a);
+          var helps = alt && doable.some(function (t) {
+            return t.xp.some(function (p) { return alt.tg[p[0]] != null; }) ||
+              t.lamps.some(function (l) { return l.skills.some(function (s) { return alt.tg[s] != null; }); });
+          });
+          if (alt && !helps) { train(alt.tg); complete(alt.t, levels()); continue; }
+        }
         complete(bestT, lv);
         continue;
       }
 
       // 2. nothing doable: pick the task whose missing requirements cost the least extra manual XP
+      var pick = bestTraining(ready, lv, a);
+      if (!pick) {
+        remaining.forEach(function (id) { unresolved.push(tasks[id].name); });
+        break;
+      }
+      train(pick.tg);
+      complete(pick.t, levels());
+    }
+
+    function bestTraining(cands, lv, a) {
       var fut = {};
       skills.forEach(function (s) { fut[s] = a.fixed[s] + a.lampAlloc[s]; });
       var pick = null;
-      ready.forEach(function (t) {
+      cands.forEach(function (t) {
         if (qp < t.qp) return; // QP cannot be trained
         var tg = trainTargets(t, lv);
         var after = Object.assign({}, lv);
@@ -494,12 +515,7 @@
             (cand.extra === pick.extra && (cand.reward > pick.reward ||
               (cand.reward === pick.reward && cand.raw < pick.raw)))) pick = cand;
       });
-      if (!pick) {
-        remaining.forEach(function (id) { unresolved.push(tasks[id].name); });
-        break;
-      }
-      train(pick.tg);
-      complete(pick.t, levels());
+      return pick;
     }
 
     var totalManual = 0, minManual = 0;
