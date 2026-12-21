@@ -352,10 +352,12 @@
     }
 
     // Try to place pending lamps; returns applied [{skill, amount, from, minLvl, pair|next}] and drops lamps nobody can use.
-    function settleLamps(a) {
+    // goal ({skill: level}, optional): levels being trained right now, which later quest XP comes too late for.
+    function settleLamps(a, goal) {
       var applied = [];
       var lv = levels();
       var deficit = shortfall(a.T, a.fixed, xp);
+      Object.keys(goal || {}).forEach(function (s) { deficit[s] = Math.max(deficit[s], xpFor(goal[s]) - xp[s]); });
       var nextDeficit = function () {
         var nd = {};
         skills.forEach(function (s) { nd[s] = Math.max(0, xpFor(nextT[s]) - xp[s] - a.fixed[s]); });
@@ -412,14 +414,24 @@
       });
     }
 
+    // Trains to the levels in tg. A waiting lamp that becomes usable in the skill on the way (minLvl) is placed there, so
+    // only what it does not cover is trained by hand; the training then shows as two steps with the lamp in between.
     function train(tg) {
       Object.keys(tg).sort(function (a, b) { return skills.indexOf(a) - skills.indexOf(b); }).forEach(function (s) {
-        var need = xpFor(tg[s]) - xp[s];
-        if (need <= 0) return;
-        var fromLevel = levelOf(xp[s]);
-        xp[s] += need; manual[s] += need;
-        var applied = settleLamps(analyse());
-        logStep({ type: 'train', skill: s, fromLevel: fromLevel, toLevel: tg[s], xpNeeded: need, gains: [{ skill: s, xp: need }], lamps: applied });
+        var goal = xpFor(tg[s]), step = null;
+        while (xp[s] < goal) {
+          var lv = levelOf(xp[s]), stop = tg[s];
+          pending.forEach(function (l) {
+            var usable = l.pairs ? l.pairs.some(function (pr) { return pr.indexOf(s) >= 0; }) : l.skills.indexOf(s) >= 0;
+            if (usable && l.minLvl > lv && l.minLvl < stop) stop = l.minLvl;
+          });
+          var need = xpFor(stop) - xp[s];
+          xp[s] += need; manual[s] += need;
+          var applied = settleLamps(analyse(), tg);
+          if (step) { step.toLevel = stop; step.xpNeeded += need; step.gains[0].xp += need; step.lamps = applied; }
+          else step = { type: 'train', skill: s, fromLevel: lv, toLevel: stop, xpNeeded: need, gains: [{ skill: s, xp: need }], lamps: applied };
+          if (applied.length || xp[s] >= goal) { logStep(step); step = null; } // a stop that placed no lamp is not shown
+        }
       });
     }
 

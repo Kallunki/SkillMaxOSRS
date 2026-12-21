@@ -156,6 +156,21 @@ function run(name, input) {
     res.steps.slice(i + 1).filter(s => s.type === 'train' && allowed.includes(s.skill)).forEach(s => check(false, 'ahead lamp at #' + st.n + ' but ' + s.skill + ' is trained later'));
   }));
 
+  // ... and not in the step that trains, by hand, XP in one of its skills above its minimum level
+  const cur = Object.assign({}, res.startXp);
+  res.steps.forEach(st => {
+    const before = cur[st.skill];
+    st.gains.forEach(g => { cur[g.skill] += g.xp; });
+    if (st.type === 'train') st.lamps.filter(l => l.next && !l.pair).forEach(l => {
+      const src = (D.quests[l.from] ? D.quests[l.from].lamps : D.diaries.filter(x => x.region + ' ' + x.tier === l.from).map(x => x.lamp))
+        .find(x => x.amount === l.amount && x.minLvl === l.minLvl && x.skills.includes(l.skill));
+      const could = src.skills.includes(st.skill) && !D.combatSkills.includes(st.skill) && !(input.lampExclude || []).includes(st.skill);
+      const wasted = cur[st.skill] - Math.max(before, P.xpFor(src.minLvl));
+      check(!could || wasted <= 0, 'ahead lamp from ' + l.from + ' at #' + st.n + ' could have covered ' + wasted + ' XP of training ' + st.skill);
+    });
+    st.lamps.forEach(l => { cur[l.skill] += l.amount; });
+  });
+
   // every lamp is either applied or listed as unassigned, exactly once
   let lampTotal = 0, lampSeen = 0;
   res.steps.forEach(st => { if (st.type !== 'train') {
