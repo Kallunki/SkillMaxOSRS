@@ -219,6 +219,41 @@ for (const [name, input] of Object.entries(profiles)) {
     check(b.unresolved.length === 0, 'diary-only wait plan complete');
   });
 }
+// a diary-only quest never goes early alone: while other quests are left, only diary-only quests and miniquests may stand
+// between it and the next diary (a chain that ends in its diary)
+function earlyAlone(r) {
+  const done = r.steps.filter(s => s.type !== 'train');
+  const id = s => (s.type === 'diary' ? 'd:' + s.region + '|' + s.tier : 'q:' + s.name);
+  const pre = {};
+  done.forEach(s => {
+    if (s.type === 'quest') { pre[id(s)] = D.quests[s.name].pre.map(p => 'q:' + p); return; }
+    const d = D.diaries.find(x => x.region === s.region && x.tier === s.tier), ti = TIERS.indexOf(s.tier);
+    pre[id(s)] = d.quests.length > 100 ? [] : d.quests.map(p => 'q:' + p); // the all-quests cape tiers need everything
+    if (ti > 0) pre[id(s)].push('d:' + s.region + '|' + TIERS[ti - 1]);
+  });
+  const bad = [];
+  r.steps.forEach((st, k) => {
+    if (st.type !== 'quest' || st.mini) return;
+    const rem = r.steps.slice(k).filter(s => s.type !== 'train').map(id), deps = {};
+    rem.forEach(u => pre[u].forEach(p => (deps[p] = deps[p] || []).push(u)));
+    const only = new Set(rem.filter(u => u[0] === 'q' && deps[u] && D.quests[u.slice(2)].length !== 'Very Long'));
+    let shrunk = true;
+    while (shrunk) { shrunk = false; only.forEach(u => { if (deps[u].some(x => x[0] === 'q' && !only.has(x))) { only.delete(u); shrunk = true; } }); }
+    const chain = s => s.type === 'quest' && (s.mini || only.has(id(s)));
+    if (!chain(st) || !r.steps.slice(k + 1).some(s => s.type === 'quest' && !chain(s))) return;
+    if (r.steps.slice(k + 1).find(s => !chain(s)).type !== 'diary') bad.push(st.name + ' #' + st.n);
+  });
+  return bad;
+}
+['mid', 'fresh + hard diaries', 'fresh + elite diaries'].forEach(n => {
+  const bad = earlyAlone(P.plan(D, profiles[n]));
+  check(bad.length === 0, n + ': diary-only quest goes early without its diary: ' + bad.join(', '));
+});
+// a chain (Fairytale I + II) comes early with its diaries when their lamps save training for Desert Treasure II
+{
+  const names = P.plan(D, profiles.mid).steps.map(s => s.name);
+  check(names.indexOf('Lumbridge & Draynor Medium') < names.indexOf('Desert Treasure II - The Fallen Empire'), 'Fairytale II chain + Lumbridge Medium should come before Desert Treasure II');
+}
 // diary boost flags: the wiki/QH exceptions are never boosted, the rest are
 const flag = (r, t, s) => D.diaries.find(d => d.region === r && d.tier === t).skills.find(x => x.s === s).boost;
 [['Ardougne', 'Elite', 'Fishing'], ['Desert', 'Elite', 'Thieving'], ['Western Provinces', 'Elite', 'Slayer'], ['Varrock', 'Hard', 'Construction'],

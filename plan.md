@@ -13,12 +13,9 @@ Desert Treasure II is trained before the last diaries are done, so their lamps m
 In mid all 7 late diaries have their skill levels and only wait for 2–4 open diary-only quests each (Fairytale I + II etc.).
 
 **Steps.**
-1. Allow chains (decided by the user): several doable diary-only quests may come early together with their doable diary (Fairytale I + II +
-   Lumbridge & Draynor Medium) when that lowers the next training; still never without the diary. Extend the unit in `bestSaver`, which only
-   tries one quest + its diary. Not prototyped, saving unknown. Update the diary rule in CLAUDE.md with the code.
-2. Re-measure strict vs v1.4 on the test profiles and the owner's account (Hard and Medium, both checkboxes). Whatever cost remains is accepted:
+1. Re-measure strict vs v1.4 on the test profiles and the owner's account (Hard and Medium, both checkboxes). Whatever cost remains is accepted:
    the strict rule is a user decision, not an optimization.
-3. Release: bump to v1.6, update CLAUDE.md if decisions changed, merge to main, ask before pushing.
+2. Release: bump to v1.6, update CLAUDE.md if decisions changed, merge to main, ask before pushing.
 
 **How to measure.**
 - `node scripts/test_planner.js` (invariants + manual XP per profile; `GAP=1` adds the gap to the lower bound per skill).

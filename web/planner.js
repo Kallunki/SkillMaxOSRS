@@ -483,9 +483,9 @@
           var rank = baseRank(t) + (input.shortFirst ? lengthRank(t) : 0);
           if (bestT === null || rank < bestRank || (rank === bestRank && score > bestScore)) { bestScore = score; bestRank = rank; bestT = t; }
         });
-        // Diaries and diary-only quests also wait past training for a higher-priority task. A diary-only quest only
-        // comes first together with its diary (when that diary is then doable and its XP/lamps lower the manual XP of
-        // the training). Otherwise: train for the next diary or task, and the diary-only quest waits.
+        // Diaries and diary-only quests also wait past training for a higher-priority task. Diary-only quests only
+        // come first as a chain that ends in their diary (all doable now, and its XP/lamps lower the manual XP of the
+        // training). Otherwise: train for the next diary or task, and the diary-only quest waits.
         if (bestT.kind === 'diary' || diaryWait(bestT)) {
           var br = baseRank(bestT);
           var others = ready.filter(function (t) { return doable.indexOf(t) < 0 && (baseRank(t) < br || (diaryWait(bestT) && t.kind === 'diary')); });
@@ -494,7 +494,7 @@
           var altAll = alt && alt.extra > 0.5 ? preferNonDiary(ready.filter(function (t) { return doable.indexOf(t) < 0; }), lv, a) : null;
           if (altAll && altAll.extra < alt.extra - 0.5) alt = altAll;
           if (alt) {
-            var unit = bestSaver(doable, alt, lv, a, deps);
+            var unit = bestSaver(alt, lv, a);
             if (unit) { unit.forEach(function (t) { complete(t, levels()); }); continue; }
             train(alt.tg); complete(alt.t, levels()); continue;
           }
@@ -509,7 +509,7 @@
       }
 
       // 2. nothing doable: pick the task whose missing requirements cost the least extra manual XP.
-      // Diaries and diary-only quests win only when strictly cheaper than everything else.
+      // Diaries win only when strictly cheaper, diary-only quests only when nothing else is left (preferNonDiary).
       var pick = preferNonDiary(ready, lv, a);
       if (!pick) {
         remaining.forEach(function (id) { unresolved.push(tasks[id].name); });
@@ -541,11 +541,14 @@
       return pick;
     }
 
-    // bestTraining, but a diary or diary-only quest only wins when strictly cheaper than every other candidate.
+    // bestTraining, but a diary only wins when strictly cheaper than every quest, and a diary-only quest (which would then
+    // go without its diary) only when there is nothing else to train for.
     function preferNonDiary(cands, lv, a) {
-      var nd = bestTraining(cands.filter(function (t) { return t.kind !== 'diary' && !(diaryOnly[t.id] && !t.mini); }), lv, a);
-      var all = bestTraining(cands, lv, a);
-      return !nd || (all && all.extra < nd.extra - 0.5) ? all : nd;
+      var rest = cands.filter(function (t) { return !diaryOnly[t.id] || t.mini; });
+      var nd = bestTraining(rest.filter(function (t) { return t.kind !== 'diary'; }), lv, a);
+      var all = bestTraining(rest, lv, a);
+      if (!all) return bestTraining(cands, lv, a);
+      return !nd || all.extra < nd.extra - 0.5 ? all : nd;
     }
 
     // Manual XP of training to tg from xpNow: raw = the training itself, extra = what it adds to the unavoidable
@@ -577,27 +580,32 @@
       return g;
     }
 
-    // The doable diary or diary-only quest (with its diary, when that diary is then doable) that saves the most manual
-    // XP on the training alt is about to do, as the list of tasks to complete; null when none saves anything.
-    function bestSaver(doable, alt, lv, a, deps) {
-      var best = null, bestSave = 0.5;
-      doable.forEach(function (t) {
-        var unit;
-        if (t.kind === 'diary') unit = [t];
-        else if (diaryOnly[t.id]) {
-          var withDiary = null;
-          (deps[t.id] || []).some(function (d) {
-            if (d.kind !== 'diary' || doneIds[d.id] || !meets(d, lv, combatLevel(lv))) return false;
-            if (d.pre.some(function (p) { return p !== t.id && !doneIds[p]; })) return false;
-            withDiary = d; return true;
-          });
-          if (!withDiary) return; // a diary-only quest never goes alone
-          unit = [t, withDiary];
-        } else return;
+    // A diary with everything still open before it (lower tiers, diary-only quests, miniquests), in order, when all of it
+    // is doable at the current levels; otherwise null. Diary-only quests thus never come early without their diary.
+    function diaryUnit(d, lv, cmb) {
+      var unit = [], seen = {};
+      function visit(id) {
+        if (doneIds[id] || seen[id]) return true;
+        seen[id] = true;
+        var t = tasks[id];
+        if (!t || !(t.kind === 'diary' || t.mini || diaryOnly[id]) || !meets(t, lv, cmb) || !t.pre.every(visit)) return false;
+        unit.push(t);
+        return true;
+      }
+      return visit(d.id) ? unit : null;
+    }
+
+    // The diary (as its unit, see diaryUnit) that saves the most manual XP on the training alt is about to do; the
+    // shortest unit on a tie, null when none saves anything.
+    function bestSaver(alt, lv, a) {
+      var best = null, bestSave = 0, cmb = combatLevel(lv);
+      remaining.forEach(function (id) {
+        var unit = tasks[id].kind === 'diary' ? diaryUnit(tasks[id], lv, cmb) : null;
+        if (!unit) return;
         var g = gainsOf(unit, lv, a), now = Object.assign({}, xp), fut = Object.assign({}, alt.fut);
         Object.keys(g).forEach(function (s) { now[s] += g[s]; fut[s] = Math.max(0, fut[s] - g[s]); });
         var save = alt.extra - trainCost(alt.tg, now, fut, alt.late, a).extra;
-        if (save > bestSave) { bestSave = save; best = unit; }
+        if (save > bestSave + 0.5 || (best && save > bestSave - 0.5 && unit.length < best.length)) { bestSave = save; best = unit; }
       });
       return best;
     }
