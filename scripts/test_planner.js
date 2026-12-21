@@ -182,6 +182,7 @@ for (const [name, input] of Object.entries(profiles)) job(name, () => {
   console.log('  plain greedy=' + Math.round(greedy.totalManualXp) + '  saved by lookahead=' + Math.round(greedy.totalManualXp - res.totalManualXp));
   check(res.totalManualXp <= greedy.totalManualXp + 0.5, 'lookahead costs more than plain greedy: ' + res.totalManualXp + ' > ' + greedy.totalManualXp);
   if (name === 'mid') check(res.totalManualXp < 11100000, 'lookahead should bring mid below 11.1M manual XP');
+  if (name === 'mid + deprioritize one-offs') check(res.totalManualXp < 11100000, 'one-offs that save training should bring mid + deprioritize below 11.1M manual XP');
   const ahead = res.steps.reduce((a, s) => a.concat(s.lamps.filter(l => l.next)), []);
   console.log('  ahead lamps=' + ahead.length);
   (input.lampExclude || []).forEach(x => check(!res.steps.some(s => s.lamps.some(l => l.skill === x)), 'lamp on excluded skill ' + x));
@@ -198,6 +199,22 @@ job('one-offs move later', () => {
   check(b.steps.length > 0 && b.unresolved.length === 0, 'deprioritized plan complete');
   // just-in-time miniquests: His Faithful Servants only matters for Desert Treasure II, so it must not come early
   check(pos(b, 'His Faithful Servants') > pos(a, 'His Faithful Servants'), 'His Faithful Servants should move later: ' + pos(a, 'His Faithful Servants') + ' -> ' + pos(b, 'His Faithful Servants'));
+});
+// a one-off that needs training itself comes before a quest whose training its XP covers, and brings its doable
+// prerequisite along (Olaf's Quest, which would wait as diary-only: The Graveyard gives 15,000 Runecraft)
+job('one-off that saves training is not delayed', () => {
+  const left = new Set(['Olaf\'s Quest', 'The Graveyard', 'Desert Treasure II - The Fallen Empire',
+    // fillers: with few quests left the planner takes a diary for an all-quests cape tier (nQuestTasks)
+    'Sheep Shearer', 'Witch\'s Potion', 'Imp Catcher', 'Doric\'s Quest', 'Misthalin Mystery', 'Monk\'s Friend', 'Hazeel Cult', 'Clock Tower']);
+  const lv = { Runecraft: 58, Sailing: 64, Hunter: 20 }; // Hunter: Fremennik Medium is not doable yet, so Olaf's Quest waits
+  const inp = { xp: xpAtLevels(lv, 80), doneQuests: allQuests.concat(closure(allQuests)).filter(n => !left.has(n)), doneDiaries: [],
+    diaryTargets: Object.fromEntries(regions.map(r => [r, r === 'Fremennik' ? 'Medium' : 'None'])), boosts: D.boosts };
+  const off = P.plan(D, inp), on = P.plan(D, Object.assign({}, inp, { deprioritize: true }));
+  const at = n => on.steps.findIndex(s => s.name === n);
+  console.log('  manual XP: checkbox off ' + off.totalManualXp + ', on ' + on.totalManualXp + '; ' + on.steps.map(s => s.name || 'train ' + s.skill).join(' > '));
+  check(on.unresolved.length === 0, 'plan complete');
+  check(at('The Graveyard') < at('Desert Treasure II - The Fallen Empire'), 'The Graveyard should come before Desert Treasure II');
+  check(on.totalManualXp <= off.totalManualXp + 0.5, 'the checkbox should cost nothing here: ' + on.totalManualXp + ' > ' + off.totalManualXp);
 });
 // diaries and quests needed only by diaries wait by default (quest cape first)
 job('diaries wait', () => {

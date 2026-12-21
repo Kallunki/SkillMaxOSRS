@@ -14,6 +14,7 @@
   var TIERS = ['Easy', 'Medium', 'Hard', 'Elite'];
   var MAX_LEVEL = 99;
   var LOOKAHEAD = 3; // wider (6, 12) was much slower and no better
+  var ONE_OFF = 10;  // rank of one-off quests with the deprioritize checkbox
 
   // ---- XP table --------------------------------------------------------------------------------------------------
   var XP_AT = [0, 0];
@@ -449,7 +450,7 @@
         });
         // One-offs are transitive: a quest whose remaining dependents are all one-off quests is a one-off too.
         // Diary-only quests: every remaining dependent is a diary (not a cape tier), another diary-only quest or
-        // (checkbox on) a one-off. They always wait (rank 5), like the diaries themselves (rank 20).
+        // (checkbox on) a one-off. They always wait (rank 15), like the diaries themselves (rank 20).
         // Miniquests are included so chains see through them (Haunted Mine -> Lair of Tarn Razorlor, a miniquest);
         // diaryWait itself stays quests-only, miniquests have their own just-in-time rule (early).
         diaryOnly = {};
@@ -476,7 +477,7 @@
         var early = function (t) { return !!input.deprioritize && t.mini && needed[t.id] && !lastOpen[t.id]; };
         var diaryWait = function (t) { return !t.mini && !!diaryOnly[t.id]; };
         var oneOff = function (t) { return !!input.deprioritize && t.kind === 'quest' && t.length !== 'Very Long' && (!needed[t.id] || !!oneOffSet[t.id]); };
-        var baseRank = function (t) { return t.kind === 'diary' ? 20 : diaryWait(t) ? 15 : oneOff(t) ? 10 : early(t) ? 5 : 0; };
+        var baseRank = function (t) { return t.kind === 'diary' ? 20 : diaryWait(t) ? 15 : oneOff(t) ? ONE_OFF : early(t) ? 5 : 0; };
 
         // 1. anything doable right now: best usefulness first
         var doable = ready.filter(function (t) { return meets(t, lv, cmb); });
@@ -533,17 +534,21 @@
     }
     run();
 
-    // Train for the pick and do it; with saver, a diary unit that lowers that training goes first instead (then pick again).
+    // Train for the pick and do it; with saver, a diary unit that lowers that training goes first instead (then pick again;
+    // a one-off from savingOneOffs still follows, a new pick would skip it).
     function doPick(c, lv, a, saver) {
       var unit = saver ? bestSaver(c, lv, a) : null;
-      if (unit) { unit.forEach(function (t) { complete(t, levels()); }); return; }
-      train(c.tg);
+      if (unit) unit.forEach(function (t) { complete(t, levels()); });
+      if (unit && !c.before) return;
+      (c.before || []).forEach(function (t) { if (!doneIds[t.id]) complete(t, levels()); });
+      train(c.before ? trainTargets(c.t, levels()) : c.tg);
       complete(c.t, levels());
     }
 
     // Simulates the rest of the plan (greedy) for the greedy pick and the next cheapest ones, and returns the pick with the
     // least total manual XP; the greedy one on a tie, so a plan never costs more than the plain greedy one. Alternatives
-    // never rank below the greedy pick (the waiting rules for diaries, diary-only quests and one-offs still hold).
+    // never rank below the greedy pick (the waiting rules for diaries, diary-only quests and one-offs still hold), except
+    // one one-off that gives XP in a skill the pick trains (savingOneOffs).
     function lookahead(pick, ready, rankOf, lv, a, saver) {
       if (rolling || width < 2) return pick;
       var others = [];
@@ -552,17 +557,38 @@
         var c = bestTraining([t], lv, a);
         if (c && Object.keys(c.tg).length) others.push(c);
       });
+      var cheapest = function (x, y) { return x.extra - y.extra || y.reward - x.reward || x.raw - y.raw; };
+      others = others.sort(cheapest).slice(0, width - 1).concat(rankOf(pick.t) < ONE_OFF ? savingOneOffs(pick, rankOf, lv, a).sort(cheapest).slice(0, 1) : []);
       if (!others.length) return pick;
-      others.sort(function (x, y) { return x.extra - y.extra || y.reward - x.reward || x.raw - y.raw; });
       if (expected === null) expected = simulate(pick, lv, a, saver);
       var best = pick;
-      others.slice(0, width - 1).forEach(function (c) {
+      others.forEach(function (c) {
         limit = expected - 0.5;
         var m = simulate(c, lv, a, saver);
         if (m < limit) { expected = m; best = c; }
       });
       limit = Infinity;
       return best;
+    }
+
+    // One-offs that wait only because of the checkbox but give XP in a skill the pick is about to train, each with its open
+    // prerequisites (before) when those are doable now: such a prerequisite may itself wait as a diary-only quest.
+    function savingOneOffs(pick, rankOf, lv, a) {
+      var res = [], cmb = combatLevel(lv);
+      remaining.forEach(function (id) {
+        var t = tasks[id], before = [], seen = {};
+        if (rankOf(t) !== ONE_OFF || !givesAny(t, pick.tg)) return;
+        function visit(p) {
+          if (doneIds[p] || seen[p]) return true;
+          seen[p] = true;
+          if (!tasks[p] || !meets(tasks[p], lv, cmb) || !tasks[p].pre.every(visit)) return false;
+          before.push(tasks[p]);
+          return true;
+        }
+        var c = t.pre.every(visit) ? bestTraining([t], lv, a) : null;
+        if (c) { c.before = before; res.push(c); }
+      });
+      return res;
     }
 
     function manualTotal() { return skills.reduce(function (n, s) { return n + manual[s]; }, 0); }

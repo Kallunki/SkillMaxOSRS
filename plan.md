@@ -4,12 +4,13 @@ This file only holds what is still open. File map and decisions are in CLAUDE.md
 
 ## Current state
 
-v1.7 is released: on top of v1.6 (strict diary rule, lamp deficit fix `shortfall`, diary chains `diaryUnit`) it adds
+v1.8 is released: with "Deprioritize one-off quests" on, a one-off that saves training is no longer delayed (`savingOneOffs`).
+v1.7: on top of v1.6 (strict diary rule, lamp deficit fix `shortfall`, diary chains `diaryUnit`) it adds
 the lookahead at training picks (`lookahead` in `planner.js`; the UI shows the greedy plan first and swaps in the better one).
 
 **Result, manual XP** (measured 2026-12-21):
 
-| Plan | v1.4 | v1.6 | v1.7 | vs v1.6 |
+| Plan | v1.4 | v1.6 | v1.7 | v1.7 vs v1.6 |
 |---|---|---|---|---|
 | mid | 11,148,968 | 11,161,968 | 11,081,968 | −80,000 |
 | mid + deprioritize | 11,276,225 | 11,273,162 | 11,135,735 | −137,427 |
@@ -25,8 +26,8 @@ the lookahead at training picks (`lookahead` in `planner.js`; the UI shows the g
 
 near quest cape and diaries only: unchanged.
 
-Owner's account, Medium: "Deprioritize one-off quests" costs 15,000 Runecraft XP ("Short quests first" costs nothing). The Graveyard is a
-one-off, so it lands after the Runecraft training for Desert Treasure II that its 15,000 Runecraft XP would have covered.
+v1.8 changes only plans with the deprioritize checkbox on: mid 11,089,064 (−46,671 vs v1.7), fresh + hard 19,448,532 (−348,690),
+owner's account Medium 532,033 (−15,000, so the checkboxes now cost nothing there). Owner's None, Hard and Elite: unchanged.
 
 **Next step:** not chosen; candidates are under "Later" (item 1 first).
 
@@ -34,9 +35,13 @@ one-off, so it lands after the Runecraft training for Desert Treasure II that it
 - `node scripts/test_planner.js` (invariants + manual XP per profile; `GAP=1` adds the gap to the lower bound per skill).
 - `node scripts/plan_profile.js <rsn> --targets Hard --dep --short --find "Spirits of the Elid,Desert Easy" --vs <old planner>`
   plans a real account from RuneProfile and prints manual XP, lower bound, XP gained above targets, lamp XP, and per-skill shifts.
-- Old planners: `git show 0f6cd0b:web/planner.js` (v1.4), `git show e325936:web/planner.js` (v1.5), `git show b415cf3:web/planner.js` (v1.6), saved outside the repo.
+- Old planners: `git show 0f6cd0b:web/planner.js` (v1.4), `git show e325936:web/planner.js` (v1.5), `git show b415cf3:web/planner.js` (v1.6),
+  `git show 01cc41d:web/planner.js` (v1.7), saved outside the repo.
 - When lamp XP per skill shifts, check whether the lamps arrive after the training they could have covered (real cost of the order) or were
   just placed elsewhere (drift). Owner's account lower bounds: Hard 338,386, Medium 352,033 (higher than before the deficit fix: tighter bound).
+
+**Discrepancy:** all-quests cape tiers are recognised by quest count >= quests left at the start (`nQuestTasks` in `planner.js`), so with only
+a few quests left an ordinary diary (Fremennik Medium: 5 quests) is taken for one and its quests don't wait for it.
 
 ## Later
 

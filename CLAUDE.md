@@ -72,6 +72,8 @@ as far as possible, so that manual skilling becomes minimal.
 - "Deprioritize one-off quests" checkbox (`input.deprioritize`):
   - Puts one-offs last among the doable quests. One-off = nothing else needs it (no quest prereq, no selected diary). Transitive: needed only by
     one-offs counts too. The all-quests cape tiers are ignored; Very Long quests are exempt.
+  - Exception: a one-off that gives XP in a skill about to be trained comes first, with its doable prerequisites (even diary-only ones), when
+    that lowers the plan's total manual XP (`savingOneOffs` in `planner.js`).
   - Delays required miniquests until they are the last open prereq of some task (doing this for all quests made prereq gaps worse).
 - Lamp priority (UI list, `lampPriority`): single-skill lamps fill the listed skills in order until their target level is met, then the biggest deficit. Pair lamps ignore it.
 - Combat skills (Att/Str/Def/HP/Ranged/Magic/Prayer) are never planned for lamps: combat-only lamps go straight to "your choice"; mixed lamps are planned on their non-combat skills only (`planLamps` in `planner.js`).
