@@ -11,20 +11,27 @@ The branch reverts v1.5 to v1.4 (no interleaved plan, no "phase" saving, no summ
 **Problem.** `node scripts/test_planner.js` fails 15 checks, all `ahead lamp at #N but Sailing is trained later`.
 Planner manual XP vs v1.4: mid +145k, fresh+hard +330k, fresh+hard+deprioritize +694k; owner's account (both checkboxes, Hard) +8.5k.
 
-**Diagnosis.** This is not a real cost of the rule. Lamp XP totals are identical; only where lamps land changes:
-mid: Firemaking −55k lamp XP and +55k training; fresh+hard+deprioritize: Firemaking −405k lamp / +405k training,
-XP gained above targets 0.99M → 1.81M. Same mechanism as Spirits of the Elid at step 1 vs 20 (Runecraft 23k vs 62k lamp XP, Smithing 153k vs 99k, same 511k total).
-The ahead-lamp check catches exactly this bug: do not relax it.
+**Diagnosis (verified by tracing).** Two separate causes:
+1. *Lamp bug, all 15 failures.* `settleLamps` takes the deficit as `T − xp − fixed`, and `fixed` includes XP a task only gives after its own
+   requirement. The Graveyard needs Sailing 65 and gives 35k Sailing XP, so Sailing looks covered (−6,576), The Blood Moon Rises' lamps go ahead,
+   and 28,424 Sailing XP is then trained for The Graveyard. The ahead-lamp check is right: do not relax it.
+2. *Lamps too late, most of the extra manual XP: a real cost of the strict rule, not lamp drift.* Firemaking 75 for Desert Treasure II is
+   trained before the last diaries are done, so their lamps miss it: mid 55k lamp XP (= the +55k training), fresh+hard+deprioritize 412k
+   (v1.4: 0). In mid all 7 late diaries have their skill levels and only wait for 2–4 open diary-only quests each (Fairytale I + II etc.);
+   `bestSaver` only tries one diary-only quest + its diary.
 
 **Steps.**
-1. Find why `settleLamps` sends a lamp ahead (no deficit for the goals: `T − xp − fixed`) while its skill is still trained later.
-   Hypothesis, not verified: `fixed` counts remaining quest XP that only arrives after the requirement it is meant to cover.
-2. Make lamp placement independent of quest order (e.g. no ahead lamp while any remaining requirement in that skill comes before the XP
-   that covers it; or settle lamps against the final deficit). Done when `test_planner.js` passes unchanged and lamp XP per skill
-   barely moves between two orders of the same tasks (check with `--vs`).
-3. Re-measure strict vs v1.4 on the test profiles and the owner's account (Hard and Medium, both checkboxes). Whatever cost remains is accepted:
+1. Fix the deficit in `settleLamps`: per skill the largest shortfall over the remaining requirements, where a task's requirement does not count
+   XP that arrives only with or after it (`xpAfter(t)`). An in-memory prototype removed all ahead-lamp violations: mid+deprioritize
+   11,621,949 → 11,594,449, fresh+hard+deprioritize 20,247,675 → 20,225,175, the 5 other profiles compared unchanged.
+   Consider the same deficit in the doable score, `gainsOf` and `analyse` (there it also raises the lower bound, mid 10.46M → 10.85M).
+   Done when `test_planner.js` passes unchanged.
+2. Re-measure strict vs v1.4 on the test profiles and the owner's account (Hard and Medium, both checkboxes). Whatever cost remains is accepted:
    the strict rule is a user decision, not an optimization.
-4. Release: bump to v1.6, update CLAUDE.md if decisions changed, merge to main, ask before pushing.
+3. Release: bump to v1.6, update CLAUDE.md if decisions changed, merge to main, ask before pushing.
+
+**Open question (decide before step 2).** May a chain of doable diary-only quests come early together with its doable diary (Fairytale I + II +
+Lumbridge & Draynor Medium) when that lowers the next training? Today only one quest + diary may. Not prototyped, saving unknown.
 
 **How to measure.**
 - `node scripts/test_planner.js` (invariants + manual XP per profile; `GAP=1` adds the gap to the lower bound per skill).
@@ -32,7 +39,8 @@ The ahead-lamp check catches exactly this bug: do not relax it.
   plans a real account from RuneProfile and prints manual XP, lower bound, XP gained above targets, lamp XP, and per-skill shifts.
 - Old planners: `git show 0f6cd0b:web/planner.js` (v1.4), `git show e325936:web/planner.js` (v1.5), saved outside the repo.
 - Reference, owner's account (both checkboxes): v1.4 Hard 555,886 / Medium 554,533; branch Hard 564,386 (Desert Easy 54, Spirits of the Elid 60),
-  Medium 554,533 (42, 43); lower bound Hard 263,386. A totals difference only counts once lamp XP per skill is stable.
+  Medium 554,533 (42, 43); lower bound Hard 263,386. When lamp XP per skill shifts, check whether
+  the lamps arrive after the training they could have covered (real cost of the order) or were just placed elsewhere (drift).
 
 ## Later
 
