@@ -414,7 +414,32 @@
         var open = u.pre.filter(function (p) { return !doneIds[p]; });
         if (open.length === 1) lastOpen[open[0]] = true;
       });
+      // Diary-only quests: every remaining dependent is a diary (not a cape tier) or another diary-only quest.
+      // They wait (rank 5) unless they are the last open prerequisite of a diary that is otherwise doable now.
+      var diaryOnly = {}, diaryReady = {};
+      if (input.deprioritize) {
+        var deps = {};
+        remaining.forEach(function (id) {
+          var u = tasks[id];
+          if (u.kind === 'diary' && u.pre.length >= nQuestTasks) return;
+          var open = u.pre.filter(function (p) { return !doneIds[p]; });
+          u.pre.forEach(function (p) { (deps[p] = deps[p] || []).push(u); });
+          if (u.kind === 'diary' && open.length === 1 && meets(u, lv, cmb)) diaryReady[open[0]] = true;
+        });
+        remaining.forEach(function (id) {
+          var t = tasks[id];
+          if (t.kind === 'quest' && !t.mini && t.length !== 'Very Long' && deps[id]) diaryOnly[id] = true;
+        });
+        var shrunk = true;
+        while (shrunk) {
+          shrunk = false;
+          Object.keys(diaryOnly).forEach(function (id) {
+            if (deps[id].some(function (u) { return u.kind !== 'diary' && !diaryOnly[u.id]; })) { delete diaryOnly[id]; shrunk = true; }
+          });
+        }
+      }
       var early = function (t) { return !!input.deprioritize && t.mini && needed[t.id] && !lastOpen[t.id]; };
+      var diaryWait = function (t) { return !!diaryOnly[t.id] && !diaryReady[t.id]; };
       var oneOff = function (t) { return !!input.deprioritize && t.kind === 'quest' && t.length !== 'Very Long' && !needed[t.id]; };
 
       // 1. anything doable right now: best usefulness first
@@ -437,7 +462,7 @@
           });
           score = score * 1000 + t.qpReward;
           // short-first: only reorders what is doable right now; never pulls in a quest whose requirements are missing
-          var rank = (oneOff(t) ? 10 : early(t) ? 5 : 0) + (input.shortFirst ? lengthRank(t) : 0);
+          var rank = (oneOff(t) ? 10 : early(t) || diaryWait(t) ? 5 : 0) + (input.shortFirst ? lengthRank(t) : 0);
           if (bestT === null || rank < bestRank || (rank === bestRank && score > bestScore)) { bestScore = score; bestRank = rank; bestT = t; }
         });
         complete(bestT, lv);

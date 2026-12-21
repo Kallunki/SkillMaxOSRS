@@ -189,6 +189,15 @@ for (const [name, input] of Object.entries(profiles)) {
   // just-in-time miniquests: His Faithful Servants only matters for Desert Treasure II, so it must not come early
   check(pos(b, 'His Faithful Servants') > pos(a, 'His Faithful Servants'), 'His Faithful Servants should move later: ' + pos(a, 'His Faithful Servants') + ' -> ' + pos(b, 'His Faithful Servants'));
 }
+// deprioritize: quests needed only by diaries also move later, without extra manual XP
+{
+  const base = Object.assign({}, profiles['fresh + hard diaries'], { boosts: D.boosts }), dep = Object.assign({}, base, { deprioritize: true });
+  const pos = (r, n) => r.steps.filter(s => s.type !== 'train').findIndex(s => s.name === n);
+  const a = P.plan(D, base), b = P.plan(D, dep);
+  ['Dwarf Cannon', 'Haunted Mine', 'Between a Rock...'].forEach(n => check(pos(b, n) > pos(a, n), n + ' (diary-only) should move later: ' + pos(a, n) + ' -> ' + pos(b, n)));
+  check(b.unresolved.length === 0, 'diary-only deprioritized plan complete');
+  check(b.totalManualXp <= a.totalManualXp, 'diary-only deprioritize must not add manual XP: ' + a.totalManualXp + ' -> ' + b.totalManualXp);
+}
 // diary boost flags: the wiki/QH exceptions are never boosted, the rest are
 const flag = (r, t, s) => D.diaries.find(d => d.region === r && d.tier === t).skills.find(x => x.s === s).boost;
 [['Ardougne', 'Elite', 'Fishing'], ['Desert', 'Elite', 'Thieving'], ['Western Provinces', 'Elite', 'Slayer'], ['Varrock', 'Hard', 'Construction'],
