@@ -108,7 +108,20 @@
   }
 
   // ---- planner ---------------------------------------------------------------------------------------------------
+  // Two plans: diaries (and quests only they need) wait for the quest cape, or interleave with the quests (no waiting).
+  // The waiting plan is kept unless interleaving needs less manual XP (greedy order effects make either one win).
   function plan(D, input) {
+    var wait = planWith(D, input, false);
+    var mixed = planWith(D, input, true);
+    if (mixed.totalManualXp < wait.totalManualXp - 0.5) {
+      mixed.diariesInterleaved = wait.totalManualXp - mixed.totalManualXp;
+      return mixed;
+    }
+    wait.diariesInterleaved = 0;
+    return wait;
+  }
+
+  function planWith(D, input, interleave) {
     var skills = D.skills;
     var boosts = input.boosts || D.boosts || {};
     var doneQ = {}, doneD = {};
@@ -177,12 +190,14 @@
       });
     });
 
-    // Requirement scan for the remaining tasks: per-skill target level T_s, fixed xp, lamp list, max combat.
-    function analyse() {
+    // Requirement scan for the remaining tasks (only those `keep` accepts, when given): per-skill target level T_s,
+    // fixed xp, lamp list, max combat.
+    function analyse(keep) {
       var T = {}, fixed = {}, lamps = [], maxCombat = 0;
       skills.forEach(function (s) { T[s] = 1; fixed[s] = 0; });
       remaining.forEach(function (id) {
         var t = tasks[id];
+        if (keep && !keep(t)) return;
         t.skills.forEach(function (r) {
           var need = r.boost ? Math.max(1, r.lvl - boostOf(r.s)) : r.lvl;
           if (need > T[r.s]) T[r.s] = need;
@@ -430,7 +445,7 @@
           if ((deps[id] || []).some(function (u) { return !oneOffSet[u.id]; })) { delete oneOffSet[id]; shrunk = true; }
         });
       }
-      remaining.forEach(function (id) {
+      if (!interleave) remaining.forEach(function (id) {
         if (eligible(tasks[id]) && deps[id] && !oneOffSet[id]) diaryOnly[id] = true;
       });
       shrunk = true;
@@ -443,7 +458,7 @@
       var early = function (t) { return !!input.deprioritize && t.mini && needed[t.id] && !lastOpen[t.id]; };
       var diaryWait = function (t) { return !t.mini && !!diaryOnly[t.id]; };
       var oneOff = function (t) { return !!input.deprioritize && t.kind === 'quest' && t.length !== 'Very Long' && (!needed[t.id] || !!oneOffSet[t.id]); };
-      var baseRank = function (t) { return t.kind === 'diary' ? 20 : diaryWait(t) ? 15 : oneOff(t) ? 10 : early(t) ? 5 : 0; };
+      var baseRank = function (t) { return t.kind === 'diary' && !interleave ? 20 : diaryWait(t) ? 15 : oneOff(t) ? 10 : early(t) ? 5 : 0; };
 
       // 1. anything doable right now: best usefulness first
       var doable = ready.filter(function (t) { return meets(t, lv, cmb); });
@@ -471,7 +486,7 @@
         // Diaries and diary-only quests also wait past training for a higher-priority task. One comes first only
         // when its XP/lamps lower the manual XP of that training (a diary-only quest counts together with its
         // diary when that diary is then doable). Otherwise: train, do that task.
-        if (bestT.kind === 'diary' || diaryWait(bestT)) {
+        if ((bestT.kind === 'diary' && !interleave) || diaryWait(bestT)) {
           var br = baseRank(bestT);
           var others = ready.filter(function (t) { return doable.indexOf(t) < 0 && baseRank(t) < br; });
           var alt = bestTraining(others, lv, a);
@@ -523,6 +538,7 @@
 
     // bestTraining, but a diary or diary-only quest only wins when strictly cheaper than every other candidate.
     function preferNonDiary(cands, lv, a) {
+      if (interleave) return bestTraining(cands, lv, a);
       var nd = bestTraining(cands.filter(function (t) { return t.kind !== 'diary' && !(diaryOnly[t.id] && !t.mini); }), lv, a);
       var all = bestTraining(cands, lv, a);
       return !nd || (all && all.extra < nd.extra - 0.5) ? all : nd;
@@ -560,9 +576,13 @@
     }
 
     // The doable diary or diary-only quest (with its diary, when that diary is then doable) that saves the most manual
-    // XP on the training alt is about to do, as the list of tasks to complete; null when none saves anything.
+    // XP, as the list of tasks to complete; null when none saves anything. Savings are the larger of:
+    // - next: the training alt is about to do gets cheaper;
+    // - phase: the estimated manual XP of the whole quest phase (everything that does not wait) gets lower. Late, its
+    //   XP only counts where the diaries' own targets still need it: max(mQ, mAll) vs early max(mQ - gain, mAll).
     function bestSaver(doable, alt, lv, a, deps) {
       var best = null, bestSave = 0.5;
+      var mQ = analyse(function (t) { return t.kind !== 'diary' && !(diaryOnly[t.id] && !t.mini); }).minManual;
       doable.forEach(function (t) {
         var unit;
         if (t.kind === 'diary') unit = [t];
@@ -576,7 +596,11 @@
         } else return;
         var g = gainsOf(unit, lv, a), now = Object.assign({}, xp), fut = Object.assign({}, alt.fut);
         Object.keys(g).forEach(function (s) { now[s] += g[s]; fut[s] = Math.max(0, fut[s] - g[s]); });
-        var save = alt.extra - trainCost(alt.tg, now, fut, alt.late, a).extra;
+        var save = alt.extra - trainCost(alt.tg, now, fut, alt.late, a).extra, phase = 0;
+        Object.keys(g).forEach(function (s) {
+          phase += Math.max(mQ[s], a.minManual[s]) - Math.max(mQ[s] - g[s], a.minManual[s]);
+        });
+        if (phase > save) save = phase;
         if (save > bestSave) { bestSave = save; best = unit; }
       });
       return best;
@@ -614,5 +638,5 @@
     };
   }
 
-  return { plan: plan, xpFor: xpFor, levelOf: levelOf, combatLevel: combatLevel };
+  return { plan: plan, _planWith: planWith, xpFor: xpFor, levelOf: levelOf, combatLevel: combatLevel };
 });
