@@ -140,19 +140,21 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   $(d, 'setall').value = 'Medium'; change(d, $(d, 'setall'));
 
-  console.log('9b. saved lamps');
-  // at level 50 the 30,000 lamps of The Blood Moon Rises (skill >= 70) wait for a later step, which must name their source
+  console.log('9b. lamps are used at once');
+  // level 50 everywhere: v1.10 kept the 30,000 lamps of The Blood Moon Rises (skill >= 70) for a later step
   const lampStore = { 'osrs-quest-optimizer-v1': JSON.stringify(Object.assign(state(store), { doneQuests: {}, doneDiaries: {}, manual: {}, rp: null,
     xp: Object.fromEntries(Object.keys(state(store).xp).map(s => [s, 101333])) })) };
   const dl = await open(lampStore, fetchOk);
-  $(dl, 'setall').value = 'Hard'; change(dl, $(dl, 'setall'));
-  const li = [...$(dl, 'plan').children], lines = x => [...x.querySelectorAll('.lampline')].map(e => e.textContent);
-  const title = x => x.querySelector('.t').textContent;
-  const at = li.findIndex(x => lines(x).some(t => t.startsWith('saved from The Blood Moon Rises: ')));
-  const src = li.find(x => title(x) === 'The Blood Moon Rises');
-  check(at >= 0, 'a later step names the source of the saved lamps: ' + (at >= 0 ? title(li[at]) + ': ' + lines(li[at]).join(' | ') : 'none'));
-  check(at >= 0 && lines(src).some(t => new RegExp('^keep (\\d × )?lamp 30,000 for step ' + (at + 1) + '$').test(t)), 'the quest says which step to keep them for: ' + lines(src).join(' | '));
-  check(li.every(x => new Set(lines(x)).size === lines(x).length), 'equal lamps are shown on one line');
+  const lines = x => [...x.querySelectorAll('.lampline')].map(e => e.textContent);
+  const steps = () => [...$(dl, 'plan').children], moon = () => steps().find(x => x.querySelector('.t').textContent === 'The Blood Moon Rises');
+  const count = x => lines(x).filter(t => /lamp 30,000/.test(t)).reduce((n, t) => n + (+(/^(\d+) × /.exec(t) || [0, 1])[1]), 0);
+  ['Hard', 'None'].forEach(goal => {
+    $(dl, 'setall').value = goal; change(dl, $(dl, 'setall'));
+    check(count(moon()) === 6, goal + ': all six lamps are shown at their own quest: ' + lines(moon()).join(' | '));
+    check(!/saved from|keep /.test(steps().map(x => lines(x).join()).join()), goal + ': nothing is saved for later');
+    check(steps().every(x => new Set(lines(x)).size === lines(x).length), goal + ': equal lamps are shown on one line');
+  });
+  check(lines(moon()).some(t => /your choice \(skill ≥ 70\)/.test(t)), 'lamps without a planned use say "your choice" at the quest');
   dl.window.close();
 
   console.log('10. boost edit');

@@ -135,6 +135,7 @@ function run(name, input) {
     }
     // lamps applied in this step (after the step's own xp)
     st.lamps.forEach(l => {
+      check(l.from === st.name, where + ' uses a lamp kept from ' + l.from); // lamps are never saved
       if (l.pair && l.skill === l.pair[1]) { xp[l.skill] += l.amount; return; } // second half of a pair lamp (checked with the first)
       const src = D.quests[l.from] ? D.quests[l.from].lamps : D.diaries.filter(d => d.region + ' ' + d.tier === l.from).map(d => d.lamp);
       const used = (lampUsed[l.from] = lampUsed[l.from] || []);
@@ -147,29 +148,14 @@ function run(name, input) {
     D.skills.forEach(s => check(st.levelsAfter[s] === P.levelOf(xp[s]), where + ' levelsAfter mismatch ' + s + ' ' + st.levelsAfter[s] + ' vs ' + P.levelOf(xp[s])));
   });
 
-  // "ahead" lamps: only for the tier above the goal, and never while the goals still need manual XP in that lamp's skills
+  // "ahead" lamps: only for the tier above the goal, and never while the goals still need manual XP in a skill the lamp can be used on now
   res.steps.forEach((st, i) => st.lamps.filter(l => l.next).forEach(l => {
     const d = D.diaries.find(x => x.region + ' ' + x.tier === l.next);
     check(d && TIERS.indexOf(d.tier) > TIERS.indexOf(input.diaryTargets[d.region]) && input.diaryTargets[d.region] !== 'None', 'ahead lamp for wrong tier ' + l.next);
     const src = D.quests[l.from] ? D.quests[l.from].lamps : D.diaries.filter(x => x.region + ' ' + x.tier === l.from).map(x => x.lamp);
     const allowed = src.filter(x => x.amount === l.amount && x.skills.includes(l.skill))[0].skills.filter(s => !D.combatSkills.includes(s) && !(input.lampExclude || []).includes(s));
-    res.steps.slice(i + 1).filter(s => s.type === 'train' && allowed.includes(s.skill)).forEach(s => check(false, 'ahead lamp at #' + st.n + ' but ' + s.skill + ' is trained later'));
+    res.steps.slice(i + 1).filter(s => s.type === 'train' && allowed.includes(s.skill) && st.levelsAfter[s.skill] >= l.minLvl).forEach(s => check(false, 'ahead lamp at #' + st.n + ' but ' + s.skill + ' is trained later'));
   }));
-
-  // ... and not in the step that trains, by hand, XP in one of its skills above its minimum level
-  const cur = Object.assign({}, res.startXp);
-  res.steps.forEach(st => {
-    const before = cur[st.skill];
-    st.gains.forEach(g => { cur[g.skill] += g.xp; });
-    if (st.type === 'train') st.lamps.filter(l => l.next && !l.pair).forEach(l => {
-      const src = (D.quests[l.from] ? D.quests[l.from].lamps : D.diaries.filter(x => x.region + ' ' + x.tier === l.from).map(x => x.lamp))
-        .find(x => x.amount === l.amount && x.minLvl === l.minLvl && x.skills.includes(l.skill));
-      const could = src.skills.includes(st.skill) && !D.combatSkills.includes(st.skill) && !(input.lampExclude || []).includes(st.skill);
-      const wasted = cur[st.skill] - Math.max(before, P.xpFor(src.minLvl));
-      check(!could || wasted <= 0, 'ahead lamp from ' + l.from + ' at #' + st.n + ' could have covered ' + wasted + ' XP of training ' + st.skill);
-    });
-    st.lamps.forEach(l => { cur[l.skill] += l.amount; });
-  });
 
   // every lamp is either applied or listed as unassigned, exactly once
   let lampTotal = 0, lampSeen = 0;

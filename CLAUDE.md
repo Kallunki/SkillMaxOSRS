@@ -60,7 +60,7 @@ as far as possible, so that manual skilling becomes minimal.
    manual XP beyond M_s (tie-break: most XP reward). Add "train" steps, then do the quest.
    Lookahead: the 3 cheapest picks are each simulated to the end of the plan and the one with the least total manual XP wins
    (`lookahead` in `planner.js`; `input.lookahead` 0 = plain greedy, which the UI shows first).
-4. Lamps: apply to the allowed skill with the largest remaining deficit, taking the minimum level into account.
+4. Lamps: use at once, on the allowed skill with the largest remaining deficit whose level already meets the lamp's minimum.
 5. Track the QP total for QP requirements.
 
 ## Decisions (planner/UI)
@@ -75,10 +75,11 @@ as far as possible, so that manual skilling becomes minimal.
   - Exception: a one-off that gives XP in a skill about to be trained comes first, with its doable prerequisites (even diary-only ones), when
     that lowers the plan's total manual XP (`savingOneOffs` in `planner.js`).
   - Delays required miniquests until they are the last open prereq of some task (doing this for all quests made prereq gaps worse).
+- Lamps and other rewards are never saved for later, even when that costs some manual XP (`useLamps` in `planner.js`).
 - Lamp priority (UI list, `lampPriority`): single-skill lamps fill the listed skills in order until their target level is met, then the biggest deficit. Pair lamps ignore it.
 - Combat skills (Att/Str/Def/HP/Ranged/Magic/Prayer) are never planned for lamps: combat-only lamps go straight to "your choice"; mixed lamps are planned on their non-combat skills only (`planLamps` in `planner.js`).
 - Lamp exclusion (UI list, `lampExclude`): these skills never get lamps, including "ahead" lamps; it overrides `lampPriority`.
-- Lamps the selected goals don't need go towards the next undone diary tier per region (`next` on the lamp; regions set to None excluded; the tier itself isn't planned). The rest stays unassigned ("your choice"). Diary lamps count. Diary target tier is set per region.
+- Lamps the selected goals don't need (or can't take yet: minimum level) go towards the next undone diary tier per region (`next` on the lamp; regions set to None excluded; the tier itself isn't planned). The rest stays unassigned ("your choice"). Diary lamps count. Diary target tier is set per region.
 - Miniquests are planned only when required; XP-giving ones are shown as optional. "Started" prereqs count as finished.
 
 ## Pitfalls

@@ -253,32 +253,20 @@
   $('qsearch').oninput = renderQuests; $('qtype').onchange = renderQuests;
 
   // ---- plan view -------------------------------------------------------------------------------------------
-  // [{lamp, n}]: equal lamps (same source, amount, skill and purpose) together, in their first order
-  function groupLamps(lamps) {
-    var by = {}, out = [];
-    lamps.forEach(function (l) {
-      var k = [l.from, l.amount, l.skill, l.minLvl, l.next || ''].join('|');
-      if (by[k]) by[k].n++; else out.push(by[k] = { lamp: l, n: 1 });
+  // Lamps this step gives, all used right away; equal ones on one line. free: the plan's unassigned lamps ("your choice").
+  function lampLines(s, free) {
+    var count = {}, out = [];
+    var add = function (amount, text) {
+      var line = 'lamp ' + fmt(amount) + ' → ' + text;
+      if (count[line]) count[line]++; else { count[line] = 1; out.push(line); }
+    };
+    (s.lamps || []).forEach(function (l) {
+      add(l.amount, l.skill + (l.minLvl > 1 ? ' (requires ' + l.skill + ' ≥ ' + l.minLvl + ')' : ' ') + (l.next ? ' – ahead for ' + l.next : ''));
     });
-    return out;
-  }
-  function times(n, amount) { return (n > 1 ? n + ' × ' : '') + 'lamp ' + fmt(amount); }
-  // Lamps used at this step. Those from an earlier quest or diary (kept until a skill reached their minimum level) say so.
-  function lampLines(s) {
-    return groupLamps(s.lamps || []).map(function (g) {
-      var l = g.lamp;
-      return '<div class="lampline">' + (l.from === s.name ? '' : 'saved from ' + esc(l.from) + ': ') + times(g.n, l.amount) + ' → ' + l.skill +
-        (l.minLvl > 1 ? ' (requires ' + l.skill + ' ≥ ' + l.minLvl + ')' : ' ') + (l.next ? ' – ahead for ' + esc(l.next) : '') + '</div>';
-    }).join('');
-  }
-  // Lamps this step gives that a later step uses: tell the user to keep them.
-  function keepLines(s, steps) {
-    if (s.type === 'train') return '';
-    return steps.slice(s.n).map(function (u) {
-      return groupLamps((u.lamps || []).filter(function (l) { return l.from === s.name && !(l.pair && l.skill === l.pair[1]); })).map(function (g) {
-        return '<div class="lampline keep">keep ' + times(g.n, g.lamp.amount) + ' for step ' + u.n + '</div>';
-      }).join('');
-    }).join('');
+    if (s.type !== 'train') free.filter(function (l) { return l.from === s.name; }).forEach(function (l) {
+      add(l.amount, 'your choice' + (l.minLvl > 1 ? ' (skill ≥ ' + l.minLvl + ')' : ''));
+    });
+    return out.map(function (line) { return '<div class="lampline">' + (count[line] > 1 ? count[line] + ' × ' : '') + esc(line) + '</div>'; }).join('');
   }
   function gainText(gs) { return gs.map(function (g) { return '+' + fmt(g.xp) + ' ' + g.skill; }).join(', '); }
   // The plain greedy plan shows at once; the planner's lookahead takes a second or more, so it runs after a short pause
@@ -326,7 +314,7 @@
         if (s.boosts && s.boosts.length) body += '<div class="s">boosts: ' + esc(s.boosts.map(function (b) { return b.skill + ' ' + b.level + ' (+' + b.boost + ')'; }).join(', ')) + '</div>';
         chip = s.type === 'diary' ? 'd' : 'q';
       }
-      body += lampLines(s) + keepLines(s, r.steps);
+      body += lampLines(s, r.unassignedLamps);
       li.innerHTML = '<div>' + body + '</div><span class="chip ' + chip + '">' + (chip === 't' ? 'train' : s.type) + '</span>';
       if (s.type !== 'train') {
         var dn = el('input', { type: 'checkbox', title: 'Mark as done' }); dn.className = 'dn';

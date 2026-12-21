@@ -367,7 +367,6 @@
     var steps = [];
     var manual = {};
     skills.forEach(function (s) { manual[s] = 0; });
-    var pending = [];     // lamps waiting for a skill that reaches minLvl
     var unassigned = [];
     var unresolved = [];
 
@@ -379,51 +378,31 @@
       steps.push(step);
     }
 
-    // Try to place pending lamps; returns applied [{skill, amount, from, minLvl, pair|next}] and drops lamps nobody can use.
-    // goal ({skill: level}, optional): levels being trained right now, which later quest XP comes too late for.
-    function settleLamps(a, goal) {
+    // Uses the lamps of t right away: lamps are never kept for later (user's rule), even when that costs some manual XP.
+    // In order: a skill the goals still need, the next diary tier (next), otherwise unassigned ("your choice").
+    // Returns the applied ones: [{skill, amount, from, minLvl, pair|next}].
+    function useLamps(t, a) {
       var applied = [];
       var lv = levels();
       var deficit = shortfall(a.T, a.fixed, xp);
-      Object.keys(goal || {}).forEach(function (s) { deficit[s] = Math.max(deficit[s], xpFor(goal[s]) - xp[s]); });
-      var nextDeficit = function () {
-        var nd = {};
-        skills.forEach(function (s) { nd[s] = Math.max(0, xpFor(nextT[s]) - xp[s] - a.fixed[s]); });
-        return nd;
+      var give = function (l, s, extra) {
+        applied.push(Object.assign({ skill: s, amount: l.amount, from: t.name, minLvl: l.minLvl }, extra));
+        xp[s] += l.amount;
+        deficit[s] = Math.max(0, deficit[s] - l.amount);
+        lv[s] = levelOf(xp[s]);
       };
-      pending.sort(function (x, y) { return y.amount - x.amount; });
-      var keep = [];
-      pending.forEach(function (l) {
-        if (l.pairs) {
-          var pr = bestPair(l, deficit, lv);
-          if (pr) {
-            pr.forEach(function (s) {
-              applied.push({ skill: s, amount: l.amount, from: l.from, minLvl: l.minLvl, pair: pr });
-              xp[s] += l.amount;
-              deficit[s] = Math.max(0, deficit[s] - l.amount);
-            });
-            pr.forEach(function (s) { lv[s] = levelOf(xp[s]); });
-          } else if (bestPair(l, deficit, null)) keep.push(l);
-          else unassigned.push({ from: l.from, amount: l.amount, skills: l.skills, minLvl: l.minLvl, pairs: l.pairs });
-          return;
+      t.lamps.slice().sort(function (x, y) { return y.amount - x.amount; }).forEach(function (l) {
+        var pr = l.pairs ? bestPair(l, deficit, lv) : null, s = l.pairs ? null : pickLampSkill(l, deficit, lv);
+        if (pr) { pr.forEach(function (p) { give(l, p, { pair: pr }); }); return; }
+        if (s !== null) { give(l, s, { next: null }); return; }
+        if (!l.pairs) { // no usable skill that the selected goals need
+          var nd = {};
+          skills.forEach(function (k) { nd[k] = Math.max(0, xpFor(nextT[k]) - xp[k] - a.fixed[k]); });
+          s = pickLampSkill(l, nd, lv);
+          if (s !== null) { give(l, s, { next: nextFor[s] }); return; }
         }
-        var anyDeficit = l.skills.some(function (s) { return deficit[s] > 0; });
-        var best = pickLampSkill(l, deficit, lv), next = null;
-        if (!anyDeficit) { // the selected goals do not need this lamp
-          var nd = nextDeficit();
-          best = pickLampSkill(l, nd, lv);
-          if (best !== null) next = nextFor[best];
-          else anyDeficit = pickLampSkill(l, nd, null) !== null; // keep it until a skill reaches minLvl
-        }
-        if (best !== null) {
-          applied.push({ skill: best, amount: l.amount, from: l.from, minLvl: l.minLvl, next: next });
-          xp[best] += l.amount;
-          deficit[best] = Math.max(0, deficit[best] - l.amount);
-          lv[best] = levelOf(xp[best]);
-        } else if (anyDeficit) keep.push(l);
-        else unassigned.push({ from: l.from, amount: l.amount, skills: l.skills, minLvl: l.minLvl });
+        unassigned.push({ from: t.name, amount: l.amount, skills: l.skills, minLvl: l.minLvl, pairs: l.pairs });
       });
-      pending = keep;
       return applied;
     }
 
@@ -434,32 +413,20 @@
       qp += t.qpReward;
       doneIds[t.id] = true;
       remaining.splice(remaining.indexOf(t.id), 1);
-      t.lamps.forEach(function (l) { pending.push({ amount: l.amount, skills: l.skills, minLvl: l.minLvl, pairs: l.pairs, from: t.name }); });
-      var applied = settleLamps(analyse());
+      var applied = useLamps(t, analyse());
       logStep({
         type: t.kind, name: t.name, mini: t.mini, region: t.region, tier: t.tier,
         gains: gains, lamps: applied, boosts: used, qpReward: t.qpReward, length: t.length
       });
     }
 
-    // Trains to the levels in tg. A waiting lamp that becomes usable in the skill on the way (minLvl) is placed there, so
-    // only what it does not cover is trained by hand; the training then shows as two steps with the lamp in between.
     function train(tg) {
       Object.keys(tg).sort(function (a, b) { return skills.indexOf(a) - skills.indexOf(b); }).forEach(function (s) {
-        var goal = xpFor(tg[s]), step = null;
-        while (xp[s] < goal) {
-          var lv = levelOf(xp[s]), stop = tg[s];
-          pending.forEach(function (l) {
-            var usable = l.pairs ? l.pairs.some(function (pr) { return pr.indexOf(s) >= 0; }) : l.skills.indexOf(s) >= 0;
-            if (usable && l.minLvl > lv && l.minLvl < stop) stop = l.minLvl;
-          });
-          var need = xpFor(stop) - xp[s];
-          xp[s] += need; manual[s] += need;
-          var applied = settleLamps(analyse(), tg);
-          if (step) { step.toLevel = stop; step.xpNeeded += need; step.gains[0].xp += need; step.lamps = applied; }
-          else step = { type: 'train', skill: s, fromLevel: lv, toLevel: stop, xpNeeded: need, gains: [{ skill: s, xp: need }], lamps: applied };
-          if (applied.length || xp[s] >= goal) { logStep(step); step = null; } // a stop that placed no lamp is not shown
-        }
+        var need = xpFor(tg[s]) - xp[s];
+        if (need <= 0) return;
+        var fromLevel = levelOf(xp[s]);
+        xp[s] += need; manual[s] += need;
+        logStep({ type: 'train', skill: s, fromLevel: fromLevel, toLevel: tg[s], xpNeeded: need, gains: [{ skill: s, xp: need }], lamps: [] });
       });
     }
 
@@ -530,11 +497,11 @@
             t.xp.forEach(function (p) { score += Math.min(p[1], Math.max(0, xpFor(a.T[p[0]]) - xp[p[0]])); });
             t.lamps.forEach(function (l) {
               if (l.pairs) {
-                var bp = bestPair(l, deficit, null);
+                var bp = bestPair(l, deficit, lv);
                 if (bp) score += Math.min(l.amount, deficit[bp[0]]) + Math.min(l.amount, deficit[bp[1]]);
                 return;
               }
-              var m = 0; l.skills.forEach(function (s) { if (deficit[s] > m) m = deficit[s]; });
+              var m = 0; l.skills.forEach(function (s) { if (lv[s] >= l.minLvl && deficit[s] > m) m = deficit[s]; });
               score += Math.min(l.amount, m);
             });
             score = score * 1000 + t.qpReward;
@@ -638,14 +605,14 @@
     // the planner state is put back afterwards.
     function simulate(c, lv, a, saver) {
       var z = { xp: Object.assign({}, xp), manual: Object.assign({}, manual), doneIds: Object.assign({}, doneIds), qp: qp, diaryOnly: diaryOnly,
-        remaining: remaining.slice(), pending: pending.slice(), unassigned: unassigned.slice(), unresolved: unresolved.slice(), steps: steps.length };
+        remaining: remaining.slice(), unassigned: unassigned.slice(), unresolved: unresolved.slice(), steps: steps.length };
       rolling = true;
       doPick(c, lv, a, saver);
       run();
       rolling = false;
       var total = unresolved.length ? Infinity : manualTotal();
       xp = z.xp; manual = z.manual; doneIds = z.doneIds; qp = z.qp; diaryOnly = z.diaryOnly;
-      remaining = z.remaining; pending = z.pending; unassigned = z.unassigned; unresolved = z.unresolved; steps.length = z.steps;
+      remaining = z.remaining; unassigned = z.unassigned; unresolved = z.unresolved; steps.length = z.steps;
       return total;
     }
 
@@ -694,7 +661,7 @@
       return { raw: raw, extra: extra };
     }
 
-    // XP per skill that completing `list` now would give: fixed XP plus lamps placed as settleLamps would place them.
+    // XP per skill that completing `list` now would give: fixed XP plus lamps placed as useLamps would place them.
     function gainsOf(list, lv, a) {
       var g = {}, now = Object.assign({}, xp), l2 = Object.assign({}, lv), fixed = Object.assign({}, a.fixed);
       var add = function (s, n) { g[s] = (g[s] || 0) + n; now[s] += n; l2[s] = levelOf(now[s]); };
@@ -757,7 +724,6 @@
 
     var totalManual = 0, minManual = 0;
     skills.forEach(function (s) { totalManual += manual[s]; minManual += initial.minManual[s]; });
-    pending.forEach(function (l) { unassigned.push({ from: l.from, amount: l.amount, skills: l.skills, minLvl: l.minLvl, pairs: l.pairs }); });
 
     // XP-giving miniquests that were not needed: optional suggestions
     var optional = [];
