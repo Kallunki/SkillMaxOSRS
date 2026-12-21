@@ -26,8 +26,7 @@ as far as possible, so that manual skilling becomes minimal.
 - Skill requirements + boostability for quests: OSRS Wiki "Quests/Skill_requirements" → `data/wiki_quest_skill_reqs.txt`
   (format `Skill|Level|Quest|B`, B = Y boostable, N explicitly not, - unmarked = treat as not boostable).
   The wiki is the source of truth; Quest Helper sometimes lists recommended levels as requirements.
-- Quest lengths (Very Short…Very Long): `data/wiki_quest_lengths.txt` from `scripts/fetch_wiki_lengths.py` (quest infoboxes). "Short quests first" checkbox (`input.shortFirst`) only reorders quests that are doable now. "Deprioritize one-off quests" (`input.deprioritize`) puts quests nothing else needs (no quest prereq, no selected diary; the all-quests cape tiers ignored; Very Long exempt; transitive: needed only by one-offs counts as one-off) last among those doable, and delays required miniquests until they are the last open prereq of some task (doing this for all quests made prereq gaps worse).
-- Diaries and quests needed only by diaries always wait (quest cape first; rank: quests 0, one-offs 10, diary-only quests 15, diaries 20), even past training. A diary-only quest never goes alone: it comes early only in a chain of doable quests that ends in its doable diary, when that lowers the next training (`bestSaver`/`diaryUnit` in `planner.js`); otherwise a doable diary goes first, and it waits until nothing else is left to do or train.
+- Quest lengths (Very Short…Very Long): `data/wiki_quest_lengths.txt` from `scripts/fetch_wiki_lengths.py` (quest infoboxes).
 - Choosable lamps/tomes: `data/wiki_choice_rewards.txt`.
 - Diaries: `data/diaries.json` (from Quest Helper). Not-boostable levels: `data/wiki_diary_unboostable.txt` (`Skill|Level|Region|Tier`) + Quest Helper's flags; either one saying no wins.
 
@@ -38,14 +37,18 @@ as far as possible, so that manual skilling becomes minimal.
 - Both files above are a one-time Quest Helper extract and can't be regenerated from this repo; new quests and fixes go in `build_web_data.py`.
 
 - `scripts/build_web_data.py` – bundles `data/` into `web/data.js` (`window.DATA`; rerun after data changes). Also holds the default boost table.
-- `scripts/fetch_wiki_reqs.py` – regenerates `data/wiki_quest_skill_reqs.txt` (wiki table + quest infoboxes).
+- `scripts/fetch_wiki_reqs.py` – regenerates `data/wiki_quest_skill_reqs.txt` (wiki table + quest infoboxes, because the table is incomplete). Boost flag conflicts are set to N.
 - `scripts/fetch_wiki_diary_boosts.py` – regenerates `data/wiki_diary_unboostable.txt` (wiki diary pages).
 - `scripts/test_ui.js` – jsdom UI test (needs `npm install --no-save jsdom`).
 - `web/planner.js` – greedy planner (UMD, `Planner.plan(DATA, input)`); `scripts/test_planner.js` checks invariants (`node scripts/test_planner.js`).
 - `scripts/plan_profile.js` – plans a real account from RuneProfile with diagnostics; `--vs <file>` compares with another planner file.
 - `scripts/check_private.py` – looks for personal data in all tracked files; run before every push (extra terms in git-ignored `scratch/private_terms.txt`).
 - `web/index.html`, `app.js`, `style.css` – UI (opens from disk, no server). State in localStorage key `osrs-quest-optimizer-v1`. Version shown in the footer (`.version` in `index.html`); bump it on each release.
-- `plan.md` – step plan for new implementations and **all open questions, discrepancies and next steps**. Keep them there, not here.
+- `plan.md` – step plan for new implementations, open questions, discrepancies and next steps.
+
+## Verify
+- After code changes: `node scripts/test_planner.js` and `node scripts/test_ui.js`.
+- After planner changes, also compare with the previous planner: `node scripts/plan_profile.js <rsn> --vs <old planner.js>`.
 
 ## Algorithm idea (greedy simulation)
 1. Target per skill T_s = max(highest non-boostable requirement, highest boostable requirement − boost_s), over quests + diaries.
@@ -59,6 +62,15 @@ as far as possible, so that manual skilling becomes minimal.
 5. Track the QP total for QP requirements.
 
 ## Decisions (planner/UI)
+- Diaries and quests needed only by diaries always wait, even past training (quest cape first; rank: quests 0, one-offs 10, diary-only quests 15, diaries 20).
+  - A diary-only quest never goes alone. It comes early only in a chain of doable quests that ends in its doable diary, when that lowers the
+    next training (`bestSaver`/`diaryUnit` in `planner.js`).
+  - Otherwise a doable diary goes first, and the diary-only quest waits until nothing else is left to do or train.
+- "Short quests first" checkbox (`input.shortFirst`) only reorders quests that are doable now.
+- "Deprioritize one-off quests" checkbox (`input.deprioritize`):
+  - Puts one-offs last among the doable quests. One-off = nothing else needs it (no quest prereq, no selected diary). Transitive: needed only by
+    one-offs counts too. The all-quests cape tiers are ignored; Very Long quests are exempt.
+  - Delays required miniquests until they are the last open prereq of some task (doing this for all quests made prereq gaps worse).
 - Lamp priority (UI list, `lampPriority`): single-skill lamps fill the listed skills in order until their target level is met, then the biggest deficit. Pair lamps ignore it.
 - Combat skills (Att/Str/Def/HP/Ranged/Magic/Prayer) are never planned for lamps: combat-only lamps go straight to "your choice"; mixed lamps are planned on their non-combat skills only (`planLamps` in `planner.js`).
 - Lamp exclusion (UI list, `lampExclude`): these skills never get lamps, including "ahead" lamps; it overrides `lampPriority`.
@@ -70,9 +82,7 @@ as far as possible, so that manual skilling becomes minimal.
 - Diary done-keys are `Region|Tier`; unticking a quest unticks its dependents.
 - RuneProfile data is only as fresh as the plugin's last sync (`updatedAt`, UTC without zone). It returns Recipe for Disaster as one quest (ticks all parts) and diaries as task counts (tier done when completed = total). Hitpoints is floored at level 10.
 - Opening via file:// means no `fetch` of local files; data must go through `data.js`.
-- Git on Windows warns about LF→CRLF; harmless.
 - Quest Helper splits some quests into variants done only once in game (Shield of Arrav gangs): merge them via `QUEST_MERGE` in `build_web_data.py`.
-- `wiki_quest_skill_reqs.txt` is generated by `scripts/fetch_wiki_reqs.py` (wiki table + quest infoboxes, because the table is incomplete). Boost flag conflicts are set to N.
 - Diary requirements Quest Helper lacks live in `DIARY_EXTRA` in `build_web_data.py`.
 - Quests without wiki rows fall back to Quest Helper, which may list recommended levels: add those to `QH_FALLBACK_NONE`.
 - Before trusting a difference between two plans, check lamp XP per skill (`scripts/plan_profile.js --vs`): lamps placed in another skill are
