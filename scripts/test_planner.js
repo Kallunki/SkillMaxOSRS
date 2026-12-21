@@ -203,9 +203,7 @@ job('one-offs move later', () => {
 // a one-off that needs training itself comes before a quest whose training its XP covers, and brings its doable
 // prerequisite along (Olaf's Quest, which would wait as diary-only: The Graveyard gives 15,000 Runecraft)
 job('one-off that saves training is not delayed', () => {
-  const left = new Set(['Olaf\'s Quest', 'The Graveyard', 'Desert Treasure II - The Fallen Empire',
-    // fillers: with few quests left the planner takes a diary for an all-quests cape tier (nQuestTasks)
-    'Sheep Shearer', 'Witch\'s Potion', 'Imp Catcher', 'Doric\'s Quest', 'Misthalin Mystery', 'Monk\'s Friend', 'Hazeel Cult', 'Clock Tower']);
+  const left = new Set(['Olaf\'s Quest', 'The Graveyard', 'Desert Treasure II - The Fallen Empire']);
   const lv = { Runecraft: 58, Sailing: 64, Hunter: 20 }; // Hunter: Fremennik Medium is not doable yet, so Olaf's Quest waits
   const inp = { xp: xpAtLevels(lv, 80), doneQuests: allQuests.concat(closure(allQuests)).filter(n => !left.has(n)), doneDiaries: [],
     diaryTargets: Object.fromEntries(regions.map(r => [r, r === 'Fremennik' ? 'Medium' : 'None'])), boosts: D.boosts };
@@ -245,6 +243,15 @@ job('diary-only quest waits past unrelated training', () => {
     check(at > firstTrain, 'Spirits of the Elid should wait past unrelated training: step ' + at + ', first train ' + firstTrain);
     check(b.unresolved.length === 0, 'diary-only wait plan complete');
   });
+});
+// with few quests left an ordinary diary (Fremennik Medium: 5 quests) is not an all-quests cape tier: its quests still wait
+job('diary-only quest waits with few quests left', () => {
+  const left = new Set(['Olaf\'s Quest', 'Desert Treasure II - The Fallen Empire']);
+  const r = P.plan(D, { xp: xpAtLevels({ Runecraft: 58, Hunter: 20 }, 80), doneQuests: closure(allQuests).filter(n => !left.has(n)), doneDiaries: [],
+    diaryTargets: Object.fromEntries(regions.map(x => [x, x === 'Fremennik' ? 'Medium' : 'None'])), boosts: D.boosts });
+  const at = n => r.steps.findIndex(s => s.name === n);
+  check(r.unresolved.length === 0, 'plan complete');
+  check(at('Olaf\'s Quest') > at('Desert Treasure II - The Fallen Empire'), 'Olaf\'s Quest (diary-only) should wait for Desert Treasure II: ' + r.steps.map(s => s.name || 'train ' + s.skill).join(' > '));
 });
 // a diary-only quest never goes early alone: while other quests are left, only diary-only quests and miniquests may stand
 // between it and the next diary (a chain that ends in its diary)

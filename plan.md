@@ -4,7 +4,10 @@ This file only holds what is still open. File map and decisions are in CLAUDE.md
 
 ## Current state
 
-v1.8 is released: with "Deprioritize one-off quests" on, a one-off that saves training is no longer delayed (`savingOneOffs`).
+v1.9: all-quests cape tiers are recognised by what they require, not by how many quests are left (`cape` in `planner.js`). Only changes
+plans with a few quests left: diary-only quests now wait there too. The profiles in the table are unchanged; random accounts with 3 quests
+left (Hard) mostly stay the same, the rest shift by up to about 2% manual XP, mostly upwards (the price of the waiting rule).
+v1.8: with "Deprioritize one-off quests" on, a one-off that saves training is no longer delayed (`savingOneOffs`).
 v1.7: on top of v1.6 (strict diary rule, lamp deficit fix `shortfall`, diary chains `diaryUnit`) it adds
 the lookahead at training picks (`lookahead` in `planner.js`; the UI shows the greedy plan first and swaps in the better one).
 
@@ -39,9 +42,6 @@ owner's account Medium 532,033 (−15,000, so the checkboxes now cost nothing th
   `git show 01cc41d:web/planner.js` (v1.7), saved outside the repo.
 - When lamp XP per skill shifts, check whether the lamps arrive after the training they could have covered (real cost of the order) or were
   just placed elsewhere (drift). Owner's account lower bounds: Hard 338,386, Medium 352,033 (higher than before the deficit fix: tighter bound).
-
-**Discrepancy:** all-quests cape tiers are recognised by quest count >= quests left at the start (`nQuestTasks` in `planner.js`), so with only
-a few quests left an ordinary diary (Fremennik Medium: 5 quests) is taken for one and its quests don't wait for it.
 
 ## Later
 

@@ -89,6 +89,7 @@
     var byKey = {};
     D.diaries.forEach(function (d) { byKey[d.region + '|' + d.tier] = d; });
     var diaryTasks = [];
+    var capeQuests = Object.keys(D.quests).filter(function (n) { return D.quests[n].type !== 'MINIQUEST'; });
     D.diaries.forEach(function (d) {
       var target = (input.diaryTargets || {})[d.region] || 'None';
       var ti = TIERS.indexOf(d.tier), tg = TIERS.indexOf(target);
@@ -99,6 +100,7 @@
       var id = 'd:' + d.region + '|' + d.tier;
       var t = {
         id: id, kind: 'diary', name: d.region + ' ' + d.tier, region: d.region, tier: d.tier, mini: false, pre: [],
+        cape: capeQuests.every(function (n) { return (d.quests || []).indexOf(n) >= 0; }), // needs all quests (quest cape emote)
         skills: d.skills,
         qp: d.qp || 0, combat: d.combat || 0, xp: [], lamps: planLamps(d.lamp ? [d.lamp] : [], input.lampExclude), qpReward: 0
       };
@@ -422,7 +424,6 @@
     }
 
     // Main loop
-    var nQuestTasks = Object.keys(tasks).filter(function (id) { return tasks[id].kind === 'quest' && !tasks[id].mini; }).length;
     var width = input.lookahead === undefined ? LOOKAHEAD : input.lookahead;
     var limit = Infinity; // a simulation stops once its manual XP reaches this (it can no longer win)
     var givesMemo = {};   // see givesAny
@@ -443,7 +444,7 @@
         var needed = {}, lastOpen = {}, deps = {};
         remaining.forEach(function (id) {
           var u = tasks[id];
-          if (u.kind === 'diary' && u.pre.length >= nQuestTasks) return;
+          if (u.cape) return;
           var open = u.pre.filter(function (p) { return !doneIds[p]; });
           u.pre.forEach(function (p) { needed[p] = true; (deps[p] = deps[p] || []).push(u); });
           if (open.length === 1) lastOpen[open[0]] = true;
