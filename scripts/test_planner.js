@@ -65,8 +65,7 @@ function run(name, input) {
   const trains = res.steps.filter(s => s.type === 'train').length;
   console.log('  steps=' + res.steps.length + ' (train ' + trains + ')  manualXP=' + Math.round(res.totalManualXp) +
     '  lowerBound=' + Math.round(res.totalMinManualXp) + '  unassignedLamps=' + res.unassignedLamps.length +
-    '  unresolved=' + res.unresolved.length + '  ' + ms + 'ms' +
-    (res.diariesInterleaved ? '  (diaries interleaved, saves ' + Math.round(res.diariesInterleaved) + ')' : ''));
+    '  unresolved=' + res.unresolved.length + '  ' + ms + 'ms');
 
   if (process.env.GAP) D.skills.forEach(s => { const g = Math.round(res.manualXp[s] - res.minManualXp[s]); if (g > 0) console.log('    gap ' + s + ': manual ' + Math.round(res.manualXp[s]) + ' min ' + Math.round(res.minManualXp[s]) + ' (+' + g + ')  target ' + res.targets[s] + ' overshoot ' + Math.round(res.finalXp[s] - P.xpFor(res.targets[s]))); });
   check(res.unresolved.length === 0, 'unresolved tasks: ' + res.unresolved.slice(0, 5).join(', '));
@@ -190,13 +189,11 @@ for (const [name, input] of Object.entries(profiles)) {
   // just-in-time miniquests: His Faithful Servants only matters for Desert Treasure II, so it must not come early
   check(pos(b, 'His Faithful Servants') > pos(a, 'His Faithful Servants'), 'His Faithful Servants should move later: ' + pos(a, 'His Faithful Servants') + ' -> ' + pos(b, 'His Faithful Servants'));
 }
-// waiting plan: diaries and quests needed only by diaries wait (quest cape first); plan() keeps it unless interleaving saves XP
+// diaries and quests needed only by diaries wait by default (quest cape first)
 {
   const base = Object.assign({}, profiles.fresh, { boosts: D.boosts }), dia = Object.assign({}, profiles['fresh + hard diaries'], { boosts: D.boosts });
   const qpos = (r, n) => r.steps.filter(s => s.type === 'quest').findIndex(s => s.name === n);
-  const a = P._planWith(D, base, false), b = P._planWith(D, dia, false);
-  const best = P.plan(D, dia), mixed = P._planWith(D, dia, true);
-  check(best.totalManualXp <= Math.min(b.totalManualXp, mixed.totalManualXp) + 0.5, 'plan() must keep the cheaper of waiting/interleaved');
+  const a = P.plan(D, base), b = P.plan(D, dia);
   ['Dwarf Cannon', 'Haunted Mine', 'Between a Rock...'].forEach(n => check(qpos(b, n) > qpos(a, n), n + ' (diary-only) should come later with diaries selected: ' + qpos(a, n) + ' -> ' + qpos(b, n)));
   // a diary before the last quest must have its lamp land in a skill that is still trained later (it saved training)
   const lastQ = b.steps.map(s => s.type).lastIndexOf('quest');

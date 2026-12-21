@@ -263,8 +263,7 @@
     var qxp = 0;
     r.steps.forEach(function (s) { if (s.type !== 'train') s.gains.forEach(function (g) { qxp += g.xp; }); });
     var ntask = r.steps.filter(function (s) { return s.type !== 'train'; }).length;
-    $('sum').innerHTML = '<div><b>' + ntask + '</b>quests/diaries to do</div><div><b>' + fmt(r.totalManualXp) + '</b>manual XP in plan</div><div><b>' + fmt(qxp) + '</b>XP from quests/diaries</div>' +
-      (r.diariesInterleaved ? '<div title="Diaries normally wait until the quests are done; here mixing them in needs less manual XP."><b>' + fmt(r.diariesInterleaved) + '</b>manual XP saved by mixing diaries in</div>' : '');
+    $('sum').innerHTML = '<div><b>' + ntask + '</b>quests/diaries to do</div><div><b>' + fmt(r.totalManualXp) + '</b>manual XP in plan</div><div><b>' + fmt(qxp) + '</b>XP from quests/diaries</div>';
 
     var ol = $('plan'); ol.innerHTML = '';
     r.steps.forEach(function (s) {
