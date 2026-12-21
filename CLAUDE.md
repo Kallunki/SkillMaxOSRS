@@ -43,6 +43,7 @@ as far as possible, so that manual skilling becomes minimal.
 - `scripts/test_ui.js` – jsdom UI test (needs `npm install --no-save jsdom`).
 - `web/planner.js` – greedy planner (UMD, `Planner.plan(DATA, input)`); `scripts/test_planner.js` checks invariants (`node scripts/test_planner.js`).
 - `scripts/plan_profile.js` – plans a real account from RuneProfile with diagnostics; `--vs <file>` compares with another planner file.
+- `scripts/check_private.py` – looks for personal data in all tracked files; run before every push (extra terms in git-ignored `scratch/private_terms.txt`).
 - `web/index.html`, `app.js`, `style.css` – UI (opens from disk, no server). State in localStorage key `osrs-quest-optimizer-v1`. Version shown in the footer (`.version` in `index.html`); bump it on each release.
 - `plan.md` – step plan for new implementations and **all open questions, discrepancies and next steps**. Keep them there, not here.
 
