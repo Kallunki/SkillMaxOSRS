@@ -404,54 +404,46 @@
       var a = analyse();
       var ready = remaining.map(function (id) { return tasks[id]; }).filter(prereqsDone);
 
-      // Deprioritize: quests nothing left needs (no quest prereq, no diary except the all-quests cape tiers); 'Very Long' finales stay.
-      // Also just-in-time: a needed quest that is not the last open prerequisite of anything waits (after the quests that are).
-      var needed = {}, lastOpen = {};
-      if (input.deprioritize) remaining.forEach(function (id) {
+      // Dependents of each remaining task (the all-quests cape tiers left out: they need everything).
+      // needed/lastOpen feed the checkbox rules: one-offs (nothing left needs them; 'Very Long' finales stay) and
+      // just-in-time miniquests (a needed miniquest that is not the last open prerequisite of anything waits).
+      var needed = {}, lastOpen = {}, deps = {};
+      remaining.forEach(function (id) {
         var u = tasks[id];
         if (u.kind === 'diary' && u.pre.length >= nQuestTasks) return;
-        u.pre.forEach(function (p) { needed[p] = true; });
         var open = u.pre.filter(function (p) { return !doneIds[p]; });
+        u.pre.forEach(function (p) { needed[p] = true; (deps[p] = deps[p] || []).push(u); });
         if (open.length === 1) lastOpen[open[0]] = true;
       });
-      // Diary-only quests: every remaining dependent is a diary (not a cape tier) or another diary-only quest.
-      // They wait (rank 5) unless they are the last open prerequisite of a diary that is otherwise doable now.
       // One-offs are transitive: a quest whose remaining dependents are all one-off quests is a one-off too.
-      var diaryOnly = {}, diaryReady = {}, oneOffSet = {};
-      if (input.deprioritize) {
-        var deps = {};
-        remaining.forEach(function (id) {
-          var u = tasks[id];
-          if (u.kind === 'diary' && u.pre.length >= nQuestTasks) return;
-          var open = u.pre.filter(function (p) { return !doneIds[p]; });
-          u.pre.forEach(function (p) { (deps[p] = deps[p] || []).push(u); });
-          if (u.kind === 'diary' && open.length === 1 && meets(u, lv, cmb)) diaryReady[open[0]] = true;
+      // Diary-only quests: every remaining dependent is a diary (not a cape tier), another diary-only quest or
+      // (checkbox on) a one-off. They always wait (rank 5), like the diaries themselves (rank 20).
+      // Miniquests are included so chains see through them (Haunted Mine -> Lair of Tarn Razorlor, a miniquest);
+      // diaryWait itself stays quests-only, miniquests have their own just-in-time rule (early).
+      var diaryOnly = {}, oneOffSet = {};
+      var eligible = function (t) { return t.kind === 'quest' && t.length !== 'Very Long'; };
+      remaining.forEach(function (id) { if (eligible(tasks[id])) oneOffSet[id] = true; });
+      var shrunk = true;
+      while (shrunk) {
+        shrunk = false;
+        Object.keys(oneOffSet).forEach(function (id) {
+          if ((deps[id] || []).some(function (u) { return !oneOffSet[u.id]; })) { delete oneOffSet[id]; shrunk = true; }
         });
-        // Miniquests are included so chains see through them (Haunted Mine -> Lair of Tarn Razorlor, a miniquest);
-        // diaryWait itself stays quests-only, miniquests have their own just-in-time rule (early).
-        var eligible = function (t) { return t.kind === 'quest' && t.length !== 'Very Long'; };
-        remaining.forEach(function (id) { if (eligible(tasks[id])) oneOffSet[id] = true; });
-        var shrunk = true;
-        while (shrunk) {
-          shrunk = false;
-          Object.keys(oneOffSet).forEach(function (id) {
-            if ((deps[id] || []).some(function (u) { return !oneOffSet[u.id]; })) { delete oneOffSet[id]; shrunk = true; }
-          });
-        }
-        remaining.forEach(function (id) {
-          if (eligible(tasks[id]) && deps[id] && !oneOffSet[id]) diaryOnly[id] = true;
+      }
+      remaining.forEach(function (id) {
+        if (eligible(tasks[id]) && deps[id] && !oneOffSet[id]) diaryOnly[id] = true;
+      });
+      shrunk = true;
+      while (shrunk) {
+        shrunk = false;
+        Object.keys(diaryOnly).forEach(function (id) {
+          if (deps[id].some(function (u) { return u.kind !== 'diary' && !diaryOnly[u.id] && !(input.deprioritize && oneOffSet[u.id]); })) { delete diaryOnly[id]; shrunk = true; }
         });
-        shrunk = true;
-        while (shrunk) {
-          shrunk = false;
-          Object.keys(diaryOnly).forEach(function (id) {
-            if (deps[id].some(function (u) { return u.kind !== 'diary' && !diaryOnly[u.id] && !oneOffSet[u.id]; })) { delete diaryOnly[id]; shrunk = true; }
-          });
-        }
       }
       var early = function (t) { return !!input.deprioritize && t.mini && needed[t.id] && !lastOpen[t.id]; };
-      var diaryWait = function (t) { return !t.mini && !!diaryOnly[t.id] && !diaryReady[t.id]; };
+      var diaryWait = function (t) { return !t.mini && !!diaryOnly[t.id]; };
       var oneOff = function (t) { return !!input.deprioritize && t.kind === 'quest' && t.length !== 'Very Long' && (!needed[t.id] || !!oneOffSet[t.id]); };
+      var baseRank = function (t) { return t.kind === 'diary' ? 20 : diaryWait(t) ? 15 : oneOff(t) ? 10 : early(t) ? 5 : 0; };
 
       // 1. anything doable right now: best usefulness first
       var doable = ready.filter(function (t) { return meets(t, lv, cmb); });
@@ -473,26 +465,32 @@
           });
           score = score * 1000 + t.qpReward;
           // short-first: only reorders what is doable right now; never pulls in a quest whose requirements are missing
-          var rank = (oneOff(t) ? 10 : early(t) || diaryWait(t) ? 5 : 0) + (input.shortFirst ? lengthRank(t) : 0);
+          var rank = baseRank(t) + (input.shortFirst ? lengthRank(t) : 0);
           if (bestT === null || rank < bestRank || (rank === bestRank && score > bestScore)) { bestScore = score; bestRank = rank; bestT = t; }
         });
-        // A diary-only quest also waits past training for another task, as long as no doable task's XP or lamps
-        // would help that training (so manual XP stays the same).
-        if (diaryWait(bestT)) {
-          var others = ready.filter(function (t) { return doable.indexOf(t) < 0; });
+        // Diaries and diary-only quests also wait past training for a higher-priority task. One comes first only
+        // when its XP/lamps lower the manual XP of that training (a diary-only quest counts together with its
+        // diary when that diary is then doable). Otherwise: train, do that task.
+        if (bestT.kind === 'diary' || diaryWait(bestT)) {
+          var br = baseRank(bestT);
+          var others = ready.filter(function (t) { return doable.indexOf(t) < 0 && baseRank(t) < br; });
           var alt = bestTraining(others, lv, a);
-          var helps = alt && doable.some(function (t) {
-            return t.xp.some(function (p) { return alt.tg[p[0]] != null; }) ||
-              t.lamps.some(function (l) { return l.skills.some(function (s) { return alt.tg[s] != null; }); });
-          });
-          if (alt && !helps) { train(alt.tg); complete(alt.t, levels()); continue; }
+          // training for another waiting task can still be cheaper (its XP is then not wasted later)
+          var altAll = alt && alt.extra > 0.5 ? preferNonDiary(ready.filter(function (t) { return doable.indexOf(t) < 0; }), lv, a) : null;
+          if (altAll && altAll.extra < alt.extra - 0.5) alt = altAll;
+          if (alt) {
+            var unit = bestSaver(doable, alt, lv, a, deps);
+            if (unit) { unit.forEach(function (t) { complete(t, levels()); }); continue; }
+            train(alt.tg); complete(alt.t, levels()); continue;
+          }
         }
         complete(bestT, lv);
         continue;
       }
 
-      // 2. nothing doable: pick the task whose missing requirements cost the least extra manual XP
-      var pick = bestTraining(ready, lv, a);
+      // 2. nothing doable: pick the task whose missing requirements cost the least extra manual XP.
+      // Diaries and diary-only quests win only when strictly cheaper than everything else.
+      var pick = preferNonDiary(ready, lv, a);
       if (!pick) {
         remaining.forEach(function (id) { unresolved.push(tasks[id].name); });
         break;
@@ -511,22 +509,77 @@
         var after = Object.assign({}, lv);
         Object.keys(tg).forEach(function (s) { after[s] = tg[s]; });
         if (!meets(t, after, combatLevel(after))) return;
-        var raw = 0, extra = 0, late = xpAfter(t);
-        Object.keys(tg).forEach(function (s) {
-          var cur = xp[s], need = xpFor(tg[s]), Tx = Math.max(xpFor(a.T[s]), need);
-          var direct = need - cur, f = Math.max(0, fut[s] - (late[s] || 0));
-          raw += direct;
-          extra += direct + Math.max(0, Tx - need - f) - Math.max(0, Tx - cur - f);
-        });
+        var late = xpAfter(t), c = trainCost(tg, xp, fut, late, a);
         var reward = 0;
         t.xp.forEach(function (p) { reward += p[1]; });
         t.lamps.forEach(function (l) { reward += l.amount * (l.pairs ? 2 : 1); });
-        var cand = { t: t, tg: tg, extra: extra, raw: raw, reward: reward };
+        var cand = { t: t, tg: tg, extra: c.extra, raw: c.raw, reward: reward, fut: fut, late: late };
         if (!pick || cand.extra < pick.extra ||
             (cand.extra === pick.extra && (cand.reward > pick.reward ||
               (cand.reward === pick.reward && cand.raw < pick.raw)))) pick = cand;
       });
       return pick;
+    }
+
+    // bestTraining, but a diary or diary-only quest only wins when strictly cheaper than every other candidate.
+    function preferNonDiary(cands, lv, a) {
+      var nd = bestTraining(cands.filter(function (t) { return t.kind !== 'diary' && !(diaryOnly[t.id] && !t.mini); }), lv, a);
+      var all = bestTraining(cands, lv, a);
+      return !nd || (all && all.extra < nd.extra - 0.5) ? all : nd;
+    }
+
+    // Manual XP of training to tg from xpNow: raw = the training itself, extra = what it adds to the unavoidable
+    // manual XP (training that future XP fut, minus what only arrives after the task (late), would have covered).
+    function trainCost(tg, xpNow, fut, late, a) {
+      var raw = 0, extra = 0;
+      Object.keys(tg).forEach(function (s) {
+        var cur = xpNow[s], need = xpFor(tg[s]), Tx = Math.max(xpFor(a.T[s]), need);
+        var direct = Math.max(0, need - cur), f = Math.max(0, fut[s] - (late[s] || 0));
+        raw += direct;
+        extra += direct + Math.max(0, Tx - Math.max(need, cur) - f) - Math.max(0, Tx - cur - f);
+      });
+      return { raw: raw, extra: extra };
+    }
+
+    // XP per skill that completing `list` now would give: fixed XP plus lamps placed as settleLamps would place them.
+    function gainsOf(list, lv, a) {
+      var g = {}, now = Object.assign({}, xp), l2 = Object.assign({}, lv);
+      var deficit = function (s) { return Math.max(0, xpFor(a.T[s]) - now[s] - a.fixed[s]); };
+      var add = function (s, n) { g[s] = (g[s] || 0) + n; now[s] += n; l2[s] = levelOf(now[s]); };
+      list.forEach(function (t) {
+        t.xp.forEach(function (p) { add(p[0], p[1]); });
+        t.lamps.slice().sort(function (x, y) { return y.amount - x.amount; }).forEach(function (l) {
+          var d = {};
+          skills.forEach(function (s) { d[s] = deficit(s); });
+          if (l.pairs) { var pr = bestPair(l, d, l2); if (pr) pr.forEach(function (s) { add(s, l.amount); }); return; }
+          var s = pickLampSkill(l, d, l2);
+          if (s !== null) add(s, l.amount);
+        });
+      });
+      return g;
+    }
+
+    // The doable diary or diary-only quest (with its diary, when that diary is then doable) that saves the most manual
+    // XP on the training alt is about to do, as the list of tasks to complete; null when none saves anything.
+    function bestSaver(doable, alt, lv, a, deps) {
+      var best = null, bestSave = 0.5;
+      doable.forEach(function (t) {
+        var unit;
+        if (t.kind === 'diary') unit = [t];
+        else if (diaryOnly[t.id]) {
+          unit = [t];
+          (deps[t.id] || []).some(function (d) {
+            if (d.kind !== 'diary' || doneIds[d.id] || !meets(d, lv, combatLevel(lv))) return false;
+            if (d.pre.some(function (p) { return p !== t.id && !doneIds[p]; })) return false;
+            unit.push(d); return true;
+          });
+        } else return;
+        var g = gainsOf(unit, lv, a), now = Object.assign({}, xp), fut = Object.assign({}, alt.fut);
+        Object.keys(g).forEach(function (s) { now[s] += g[s]; fut[s] = Math.max(0, fut[s] - g[s]); });
+        var save = alt.extra - trainCost(alt.tg, now, fut, alt.late, a).extra;
+        if (save > bestSave) { bestSave = save; best = unit; }
+      });
+      return best;
     }
 
     var totalManual = 0, minManual = 0;

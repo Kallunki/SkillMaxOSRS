@@ -189,25 +189,35 @@ for (const [name, input] of Object.entries(profiles)) {
   // just-in-time miniquests: His Faithful Servants only matters for Desert Treasure II, so it must not come early
   check(pos(b, 'His Faithful Servants') > pos(a, 'His Faithful Servants'), 'His Faithful Servants should move later: ' + pos(a, 'His Faithful Servants') + ' -> ' + pos(b, 'His Faithful Servants'));
 }
-// deprioritize: quests needed only by diaries also move later, without extra manual XP
+// diaries and quests needed only by diaries wait by default (quest cape first)
 {
-  const base = Object.assign({}, profiles['fresh + hard diaries'], { boosts: D.boosts }), dep = Object.assign({}, base, { deprioritize: true });
-  const pos = (r, n) => r.steps.filter(s => s.type !== 'train').findIndex(s => s.name === n);
-  const a = P.plan(D, base), b = P.plan(D, dep);
-  ['Dwarf Cannon', 'Haunted Mine', 'Between a Rock...'].forEach(n => check(pos(b, n) > pos(a, n), n + ' (diary-only) should move later: ' + pos(a, n) + ' -> ' + pos(b, n)));
-  check(b.unresolved.length === 0, 'diary-only deprioritized plan complete');
-  check(b.totalManualXp <= a.totalManualXp, 'diary-only deprioritize must not add manual XP: ' + a.totalManualXp + ' -> ' + b.totalManualXp);
+  const base = Object.assign({}, profiles.fresh, { boosts: D.boosts }), dia = Object.assign({}, profiles['fresh + hard diaries'], { boosts: D.boosts });
+  const qpos = (r, n) => r.steps.filter(s => s.type === 'quest').findIndex(s => s.name === n);
+  const a = P.plan(D, base), b = P.plan(D, dia);
+  ['Dwarf Cannon', 'Haunted Mine', 'Between a Rock...'].forEach(n => check(qpos(b, n) > qpos(a, n), n + ' (diary-only) should come later with diaries selected: ' + qpos(a, n) + ' -> ' + qpos(b, n)));
+  // a diary before the last quest must have its lamp land in a skill that is still trained later (it saved training)
+  const lastQ = b.steps.map(s => s.type).lastIndexOf('quest');
+  let early = 0;
+  b.steps.slice(0, lastQ).forEach((st, i) => {
+    if (st.type !== 'diary') return;
+    early++;
+    const later = new Set(b.steps.slice(i + 1).filter(s => s.type === 'train').map(s => s.skill));
+    check(st.lamps.some(l => later.has(l.skill)), 'diary ' + st.name + ' at #' + st.n + ' comes before the last quest but its lamp saves no training');
+  });
+  console.log('diaries before the last quest (fresh + hard): ' + early);
 }
-// deprioritize: a doable diary-only quest whose XP no upcoming training needs waits past that training
+// a doable diary-only quest whose XP no upcoming training needs waits past that training (default, and with the checkbox)
 {
   const left = new Set(['Spirits of the Elid', 'Enakhra\'s Lament', 'Desert Treasure I', 'Legends\' Quest', 'Dragon Slayer II', 'Song of the Elves', 'Monkey Madness II']);
   const lv = {}; Object.keys(D.boosts).forEach(s => { lv[s] = ['Magic', 'Thieving', 'Prayer', 'Mining', 'Ranged'].includes(s) ? 75 : 45; });
   const base = { xp: xpAtLevels(lv, 45), doneQuests: allQuests.filter(n => !left.has(n)), doneDiaries: [],
     diaryTargets: Object.fromEntries(regions.map(r => [r, r === 'Desert' ? 'Medium' : 'None'])), boosts: D.boosts };
-  const a = P.plan(D, base), b = P.plan(D, Object.assign({}, base, { deprioritize: true }));
-  const firstTrain = r => r.steps.findIndex(s => s.type === 'train'), at = r => r.steps.findIndex(s => s.name === 'Spirits of the Elid');
-  check(at(b) > firstTrain(b), 'Spirits of the Elid should wait past unrelated training: step ' + at(b) + ', first train ' + firstTrain(b));
-  check(b.totalManualXp === a.totalManualXp && b.unresolved.length === 0, 'waiting must not change manual XP: ' + a.totalManualXp + ' -> ' + b.totalManualXp);
+  [base, Object.assign({}, base, { deprioritize: true })].forEach(inp => {
+    const b = P.plan(D, inp);
+    const firstTrain = b.steps.findIndex(s => s.type === 'train'), at = b.steps.findIndex(s => s.name === 'Spirits of the Elid');
+    check(at > firstTrain, 'Spirits of the Elid should wait past unrelated training: step ' + at + ', first train ' + firstTrain);
+    check(b.unresolved.length === 0, 'diary-only wait plan complete');
+  });
 }
 // diary boost flags: the wiki/QH exceptions are never boosted, the rest are
 const flag = (r, t, s) => D.diaries.find(d => d.region === r && d.tier === t).skills.find(x => x.s === s).boost;
