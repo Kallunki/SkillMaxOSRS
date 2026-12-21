@@ -26,12 +26,12 @@ Planner manual XP vs v1.4: mid +145k, fresh+hard +330k, fresh+hard+deprioritize 
    11,621,949 → 11,594,449, fresh+hard+deprioritize 20,247,675 → 20,225,175, the 5 other profiles compared unchanged.
    Consider the same deficit in the doable score, `gainsOf` and `analyse` (there it also raises the lower bound, mid 10.46M → 10.85M).
    Done when `test_planner.js` passes unchanged.
-2. Re-measure strict vs v1.4 on the test profiles and the owner's account (Hard and Medium, both checkboxes). Whatever cost remains is accepted:
+2. Allow chains (decided by the user): several doable diary-only quests may come early together with their doable diary (Fairytale I + II +
+   Lumbridge & Draynor Medium) when that lowers the next training; still never without the diary. Extend the unit in `bestSaver`, which only
+   tries one quest + its diary. Not prototyped, saving unknown. Update the diary rule in CLAUDE.md with the code.
+3. Re-measure strict vs v1.4 on the test profiles and the owner's account (Hard and Medium, both checkboxes). Whatever cost remains is accepted:
    the strict rule is a user decision, not an optimization.
-3. Release: bump to v1.6, update CLAUDE.md if decisions changed, merge to main, ask before pushing.
-
-**Open question (decide before step 2).** May a chain of doable diary-only quests come early together with its doable diary (Fairytale I + II +
-Lumbridge & Draynor Medium) when that lowers the next training? Today only one quest + diary may. Not prototyped, saving unknown.
+4. Release: bump to v1.6, update CLAUDE.md if decisions changed, merge to main, ask before pushing.
 
 **How to measure.**
 - `node scripts/test_planner.js` (invariants + manual XP per profile; `GAP=1` adds the gap to the lower bound per skill).
