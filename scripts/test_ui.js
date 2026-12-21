@@ -131,11 +131,29 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   $(d, 'setall').value = 'Medium'; change(d, $(d, 'setall'));
 
   console.log('9. lookahead replaces the greedy plan');
+  $(d, 'setall').value = 'Hard'; change(d, $(d, 'setall')); // a goal where the lookahead beats plain greedy
   const shownXp = () => +[...$(d, 'sum').children].find(x => /manual XP/.test(x.textContent)).textContent.replace(/\D/g, '');
   const greedyXp = shownXp();
   check(!!$(d, 'better'), 'hint shown while a cheaper order is looked for');
   for (let i = 0; i < 150 && $(d, 'better'); i++) await sleep(100);
   check(!$(d, 'better') && shownXp() < greedyXp, 'cheaper plan shown afterwards: ' + shownXp() + ' < ' + greedyXp);
+
+  $(d, 'setall').value = 'Medium'; change(d, $(d, 'setall'));
+
+  console.log('9b. saved lamps');
+  // at level 50 the 30,000 lamps of The Blood Moon Rises (skill >= 70) wait for a later step, which must name their source
+  const lampStore = { 'osrs-quest-optimizer-v1': JSON.stringify(Object.assign(state(store), { doneQuests: {}, doneDiaries: {}, manual: {}, rp: null,
+    xp: Object.fromEntries(Object.keys(state(store).xp).map(s => [s, 101333])) })) };
+  const dl = await open(lampStore, fetchOk);
+  $(dl, 'setall').value = 'Hard'; change(dl, $(dl, 'setall'));
+  const li = [...$(dl, 'plan').children], lines = x => [...x.querySelectorAll('.lampline')].map(e => e.textContent);
+  const title = x => x.querySelector('.t').textContent;
+  const at = li.findIndex(x => lines(x).some(t => t.startsWith('saved from The Blood Moon Rises: ')));
+  const src = li.find(x => title(x) === 'The Blood Moon Rises');
+  check(at >= 0, 'a later step names the source of the saved lamps: ' + (at >= 0 ? title(li[at]) + ': ' + lines(li[at]).join(' | ') : 'none'));
+  check(at >= 0 && lines(src).some(t => new RegExp('^keep (\\d × )?lamp 30,000 for step ' + (at + 1) + '$').test(t)), 'the quest says which step to keep them for: ' + lines(src).join(' | '));
+  check(li.every(x => new Set(lines(x)).size === lines(x).length), 'equal lamps are shown on one line');
+  dl.window.close();
 
   console.log('10. boost edit');
   const agi = [...$(d, 'skills').children].find(r => r.children[0].textContent === 'Agility').querySelector('input.bo');

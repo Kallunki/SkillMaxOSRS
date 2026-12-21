@@ -253,6 +253,33 @@
   $('qsearch').oninput = renderQuests; $('qtype').onchange = renderQuests;
 
   // ---- plan view -------------------------------------------------------------------------------------------
+  // [{lamp, n}]: equal lamps (same source, amount, skill and purpose) together, in their first order
+  function groupLamps(lamps) {
+    var by = {}, out = [];
+    lamps.forEach(function (l) {
+      var k = [l.from, l.amount, l.skill, l.minLvl, l.next || ''].join('|');
+      if (by[k]) by[k].n++; else out.push(by[k] = { lamp: l, n: 1 });
+    });
+    return out;
+  }
+  function times(n, amount) { return (n > 1 ? n + ' × ' : '') + 'lamp ' + fmt(amount); }
+  // Lamps used at this step. Those from an earlier quest or diary (kept until a skill reached their minimum level) say so.
+  function lampLines(s) {
+    return groupLamps(s.lamps || []).map(function (g) {
+      var l = g.lamp;
+      return '<div class="lampline">' + (l.from === s.name ? '' : 'saved from ' + esc(l.from) + ': ') + times(g.n, l.amount) + ' → ' + l.skill +
+        (l.minLvl > 1 ? ' (requires ' + l.skill + ' ≥ ' + l.minLvl + ')' : ' ') + (l.next ? ' – ahead for ' + esc(l.next) : '') + '</div>';
+    }).join('');
+  }
+  // Lamps this step gives that a later step uses: tell the user to keep them.
+  function keepLines(s, steps) {
+    if (s.type === 'train') return '';
+    return steps.slice(s.n).map(function (u) {
+      return groupLamps((u.lamps || []).filter(function (l) { return l.from === s.name && !(l.pair && l.skill === l.pair[1]); })).map(function (g) {
+        return '<div class="lampline keep">keep ' + times(g.n, g.lamp.amount) + ' for step ' + u.n + '</div>';
+      }).join('');
+    }).join('');
+  }
   function gainText(gs) { return gs.map(function (g) { return '+' + fmt(g.xp) + ' ' + g.skill; }).join(', '); }
   // The plain greedy plan shows at once; the planner's lookahead takes a second or more, so it runs after a short pause
   // and replaces the plan only when it needs less manual XP.
@@ -299,7 +326,7 @@
         if (s.boosts && s.boosts.length) body += '<div class="s">boosts: ' + esc(s.boosts.map(function (b) { return b.skill + ' ' + b.level + ' (+' + b.boost + ')'; }).join(', ')) + '</div>';
         chip = s.type === 'diary' ? 'd' : 'q';
       }
-      (s.lamps || []).forEach(function (l) { body += '<div class="lampline">lamp ' + fmt(l.amount) + ' → ' + l.skill + ' (from ' + esc(l.from) + (l.minLvl > 1 ? ', requires ' + l.skill + ' ≥ ' + l.minLvl : '') + ')' + (l.next ? ' – ahead for ' + esc(l.next) : '') + '</div>'; });
+      body += lampLines(s) + keepLines(s, r.steps);
       li.innerHTML = '<div>' + body + '</div><span class="chip ' + chip + '">' + (chip === 't' ? 'train' : s.type) + '</span>';
       if (s.type !== 'train') {
         var dn = el('input', { type: 'checkbox', title: 'Mark as done' }); dn.className = 'dn';
