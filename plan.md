@@ -21,3 +21,5 @@ This file only holds what is still open. File map and decisions are in CLAUDE.md
 9. Knight Waves Training Grounds: modelled as King's Ransom plus 20k Att/Str/Def/HP, but not the fight (8 knights, level 110+, no Prayer/Ranged/Magic).
 10. Karamja Hard Woodcutting: Quest Helper 15, wiki 10 (no effect, Karamja Medium already needs 50).
 11. Boost table: Mining 3 and Woodcutting 3 assume the dragon pick/axe special attack. Set to 0 if that counts as gating.
+12. Diary waiting (v1.4) costs some manual XP vs v1.3 in test profiles: mid +85k, mid+checkbox +212k, fresh+hard(+checkbox) +18k/+221k.
+    Greedy order drift, not diaries themselves. The saving check only looks at the next training; a lookahead could recover it.
