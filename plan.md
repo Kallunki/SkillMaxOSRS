@@ -4,7 +4,7 @@ This file only holds what is still open. File map and decisions are in CLAUDE.md
 
 ## Current state
 
-v1.10 is on main, not pushed yet. Recent changes, newest first; the rules themselves are in CLAUDE.md:
+v1.10 is released (main, pushed). Recent changes, newest first; the rules themselves are in CLAUDE.md:
 - v1.10: combat level requirements are met with the cheapest combination of levels (`raiseCombat`, exact, also in the lower bound);
   waiting lamps are used in the middle of a training step (`train`); the UI says where saved lamps come from and which step to keep them for.
 - v1.9: all-quests cape tiers are recognised by what they require (`cape`). v1.8: one-offs that save training are not delayed (`savingOneOffs`).
