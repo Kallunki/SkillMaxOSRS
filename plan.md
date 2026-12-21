@@ -18,12 +18,17 @@ the lookahead at training picks (`lookahead` in `planner.js`; the UI shows the g
 | fresh + hard | 19,350,417 | 19,565,926 | 19,379,087 | −186,839 |
 | fresh + hard + deprioritize | 19,553,417 | 19,811,022 | 19,797,222 | −13,800 |
 | fresh + elite | 79,581,087 | 79,689,367 | 79,502,107 | −187,260 |
-| Owner's account, Hard, both checkboxes | 555,886 | 533,386 | not measured | |
-| Owner's account, Medium, both checkboxes | 554,533 | 547,033 | not measured | |
+| Owner's account, Hard, both checkboxes | 555,886 | 533,386 | 518,386 | −15,000 |
+| Owner's account, Hard, no checkboxes | 540,886 | 533,386 | 518,386 | −15,000 |
+| Owner's account, Medium, both checkboxes | 554,533 | 547,033 | 547,033 | 0 |
+| Owner's account, Medium, no checkboxes | 554,533 | 547,033 | 532,033 | −15,000 |
 
 near quest cape and diaries only: unchanged.
 
-**Next step:** measure the owner's account (`plan_profile.js` with `--vs` the v1.6 planner).
+Owner's account, Medium: "Deprioritize one-off quests" costs 15,000 Runecraft XP ("Short quests first" costs nothing). The Graveyard is a
+one-off, so it lands after the Runecraft training for Desert Treasure II that its 15,000 Runecraft XP would have covered.
+
+**Next step:** not chosen; candidates are under "Later" (item 1 first).
 
 **How to measure.**
 - `node scripts/test_planner.js` (invariants + manual XP per profile; `GAP=1` adds the gap to the lower bound per skill).
