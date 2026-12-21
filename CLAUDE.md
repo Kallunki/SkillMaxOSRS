@@ -40,7 +40,7 @@ as far as possible, so that manual skilling becomes minimal.
 - `scripts/fetch_wiki_reqs.py` – regenerates `data/wiki_quest_skill_reqs.txt` (wiki table + quest infoboxes, because the table is incomplete). Boost flag conflicts are set to N.
 - `scripts/fetch_wiki_diary_boosts.py` – regenerates `data/wiki_diary_unboostable.txt` (wiki diary pages).
 - `scripts/test_ui.js` – jsdom UI test (needs `npm install --no-save jsdom`).
-- `web/planner.js` – greedy planner (UMD, `Planner.plan(DATA, input)`); `scripts/test_planner.js` checks invariants (`node scripts/test_planner.js`).
+- `web/planner.js` – greedy planner (UMD, `Planner.plan(DATA, input)`); `scripts/test_planner.js` checks invariants (`node scripts/test_planner.js`; jobs run in parallel, `--job "mid"` runs one).
 - `scripts/plan_profile.js` – plans a real account from RuneProfile with diagnostics; `--vs <file>` compares with another planner file.
 - `scripts/check_private.py` – looks for personal data in all tracked files; run before every push (extra terms in git-ignored `scratch/private_terms.txt`).
 - `web/index.html`, `app.js`, `style.css` – UI (opens from disk, no server). State in localStorage key `osrs-quest-optimizer-v1`. Version shown in the footer (`.version` in `index.html`); bump it on each release.
@@ -58,6 +58,8 @@ as far as possible, so that manual skilling becomes minimal.
 3. Loop: do all quests that are doable now, except diary-only quests, which wait (see "Diaries and quests needed only by diaries").
    When none are left: pick the available quest whose missing requirements cost the least *extra*
    manual XP beyond M_s (tie-break: most XP reward). Add "train" steps, then do the quest.
+   Lookahead: the 3 cheapest picks are each simulated to the end of the plan and the one with the least total manual XP wins
+   (`lookahead` in `planner.js`; `input.lookahead` 0 = plain greedy, which the UI shows first).
 4. Lamps: apply to the allowed skill with the largest remaining deficit, taking the minimum level into account.
 5. Track the QP total for QP requirements.
 

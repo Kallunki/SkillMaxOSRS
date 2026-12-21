@@ -254,12 +254,33 @@
 
   // ---- plan view -------------------------------------------------------------------------------------------
   function gainText(gs) { return gs.map(function (g) { return '+' + fmt(g.xp) + ' ' + g.skill; }).join(', '); }
+  // The plain greedy plan shows at once; the planner's lookahead takes a second or more, so it runs after a short pause
+  // and replaces the plan only when it needs less manual XP.
+  var betterTimer = null;
   function update() {
     save();
-    var r;
+    clearTimeout(betterTimer);
+    var r = makePlan(0);
+    if (!r) return;
+    showPlan(r);
+    if (!r.totalManualXp) return;
+    var hint = el('div', { id: 'better' }, 'Looking for a cheaper order…');
+    $('sum').appendChild(hint);
+    betterTimer = setTimeout(function () {
+      var b = makePlan();
+      // shown in a later task: a click made during the calculation then still hits the plan the user saw
+      betterTimer = setTimeout(function () {
+        hint.remove();
+        if (b && b.totalManualXp < r.totalManualXp - 0.5) showPlan(b);
+      }, 0);
+    }, 400);
+  }
+  function makePlan(lookahead) {
     try {
-      r = P.plan(D, { xp: S.xp, doneQuests: Object.keys(S.doneQuests), doneDiaries: Object.keys(S.doneDiaries), diaryTargets: S.diaryTargets, boosts: S.boosts, lampPriority: S.lampPriority, lampExclude: S.lampExclude, shortFirst: S.shortFirst, deprioritize: S.deprioritize });
-    } catch (e) { $('plan').innerHTML = '<li class="step"><span></span><span class="err">Planner error: ' + esc(e.message) + '</span></li>'; return; }
+      return P.plan(D, { lookahead: lookahead, xp: S.xp, doneQuests: Object.keys(S.doneQuests), doneDiaries: Object.keys(S.doneDiaries), diaryTargets: S.diaryTargets, boosts: S.boosts, lampPriority: S.lampPriority, lampExclude: S.lampExclude, shortFirst: S.shortFirst, deprioritize: S.deprioritize });
+    } catch (e) { $('plan').innerHTML = '<li class="step"><span></span><span class="err">Planner error: ' + esc(e.message) + '</span></li>'; return null; }
+  }
+  function showPlan(r) {
     var qxp = 0;
     r.steps.forEach(function (s) { if (s.type !== 'train') s.gains.forEach(function (g) { qxp += g.xp; }); });
     var ntask = r.steps.filter(function (s) { return s.type !== 'train'; }).length;

@@ -4,38 +4,41 @@ This file only holds what is still open. File map and decisions are in CLAUDE.md
 
 ## Current state
 
-v1.6 is released: strict diary rule, lamp deficit fix (`shortfall`) and diary chains (`diaryUnit`). No step in progress; next candidates are under "Later".
+v1.6 is released: strict diary rule, lamp deficit fix (`shortfall`) and diary chains (`diaryUnit`). After it, not released yet:
+the lookahead at training picks (`lookahead` in `planner.js`; the UI shows the greedy plan first and swaps in the better one).
 
-**Result, manual XP vs v1.4** (measured 2026-12-21; what remains is the accepted cost of the strict rule):
+**Result, manual XP** (measured 2026-12-21):
 
-| Plan | v1.4 | Now | Difference |
-|---|---|---|---|
-| Owner's account, Hard, both checkboxes | 555,886 | 533,386 | −22,500 |
-| Owner's account, Medium, both checkboxes | 554,533 | 547,033 | −7,500 |
-| mid | 11,148,968 | 11,161,968 | +13,000 |
-| mid + deprioritize | 11,276,225 | 11,273,162 | −3,063 |
-| mid + excluded lamp skills | 11,154,968 | 11,161,968 | +7,000 |
-| fresh + hard | 19,350,417 | 19,565,926 | +215,509 (1.1%) |
-| fresh + hard + deprioritize | 19,553,417 | 19,811,022 | +257,605 (1.3%) |
-| fresh + elite | 79,581,087 | 79,689,367 | +108,280 (0.1%) |
+| Plan | v1.4 | v1.6 | Lookahead | vs v1.6 |
+|---|---|---|---|---|
+| mid | 11,148,968 | 11,161,968 | 11,081,968 | −80,000 |
+| mid + deprioritize | 11,276,225 | 11,273,162 | 11,135,735 | −137,427 |
+| mid + excluded lamp skills | 11,154,968 | 11,161,968 | 11,154,468 | −7,500 |
+| fresh | 13,297,155 | 13,297,155 | 13,293,521 | −3,634 |
+| fresh + hard | 19,350,417 | 19,565,926 | 19,379,087 | −186,839 |
+| fresh + hard + deprioritize | 19,553,417 | 19,811,022 | 19,797,222 | −13,800 |
+| fresh + elite | 79,581,087 | 79,689,367 | 79,502,107 | −187,260 |
+| Owner's account, Hard, both checkboxes | 555,886 | 533,386 | not measured | |
+| Owner's account, Medium, both checkboxes | 554,533 | 547,033 | not measured | |
 
-fresh, near quest cape and diaries only: unchanged.
+near quest cape and diaries only: unchanged.
+
+**Next step:** measure the owner's account (`plan_profile.js` with `--vs` the v1.6 planner), then release.
 
 **How to measure.**
 - `node scripts/test_planner.js` (invariants + manual XP per profile; `GAP=1` adds the gap to the lower bound per skill).
 - `node scripts/plan_profile.js <rsn> --targets Hard --dep --short --find "Spirits of the Elid,Desert Easy" --vs <old planner>`
   plans a real account from RuneProfile and prints manual XP, lower bound, XP gained above targets, lamp XP, and per-skill shifts.
-- Old planners: `git show 0f6cd0b:web/planner.js` (v1.4), `git show e325936:web/planner.js` (v1.5), saved outside the repo.
+- Old planners: `git show 0f6cd0b:web/planner.js` (v1.4), `git show e325936:web/planner.js` (v1.5), `git show b415cf3:web/planner.js` (v1.6), saved outside the repo.
 - When lamp XP per skill shifts, check whether the lamps arrive after the training they could have covered (real cost of the order) or were
   just placed elsewhere (drift). Owner's account lower bounds: Hard 338,386, Medium 352,033 (higher than before the deficit fix: tighter bound).
 
 ## Later
 
 **Planner quality and features**
-1. Gap to the lower bound (195k, over a third of the manual XP on the owner's account). Remaining waste is mostly lamps that arrive too late:
-   Desert Treasure II (3 x 100k combat) and Dragon Slayer II (4 x 25k) are done last in mid, after all combat training.
-   Crediting the candidate's lamps in the pick score made plans worse. Next idea: a lookahead (simulate the rest of the plan
-   for the few cheapest picks) or a local search over the order.
+1. Remaining gap to the lower bound (mid 231k, fresh + hard 190k; the bound itself may not be reachable). The lookahead only varies
+   training picks, 3 options each: 6 or 12 options were 3-6x slower and no better overall. Letting it break the waiting ranks gave
+   fresh + hard + deprioritize another 69k, not done because of the rules. Next idea: also vary the order of doable quests, or lamp placement.
 2. Training-method lookup per skill from the wiki: fastest (often expensive) vs free.
    Lamp placement alternative (not decided): weight skills by XP/hour so lamps go to slow skills (least time instead of least XP).
 

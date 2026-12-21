@@ -1,10 +1,15 @@
 // No-dependency tests for web/planner.js:  node scripts/test_planner.js
+// Every job (a profile or a rule) runs in its own process, a few at a time; --job "<name>" runs just one.
+const os = require('os');
+const { execFile } = require('child_process');
 const path = require('path');
 const D = require(path.join(__dirname, '..', 'web', 'data.js'));
 const P = require(path.join(__dirname, '..', 'web', 'planner.js'));
 
 const TIERS = ['Easy', 'Medium', 'Hard', 'Elite'];
 let failures = 0;
+const jobs = [];
+const job = (name, fn) => jobs.push([name, fn]);
 function check(cond, msg) { if (!cond) { failures++; if (failures <= 40) console.log('  FAIL: ' + msg); } }
 
 function closure(names) { // all quests + their prerequisites
@@ -169,17 +174,22 @@ function run(name, input) {
   return res;
 }
 
-for (const [name, input] of Object.entries(profiles)) {
+for (const [name, input] of Object.entries(profiles)) job(name, () => {
   input.boosts = D.boosts;
   const res = run(name, input);
+  // the lookahead never costs more than the plain greedy plan
+  const greedy = P.plan(D, Object.assign({}, input, { lookahead: 0 }));
+  console.log('  plain greedy=' + Math.round(greedy.totalManualXp) + '  saved by lookahead=' + Math.round(greedy.totalManualXp - res.totalManualXp));
+  check(res.totalManualXp <= greedy.totalManualXp + 0.5, 'lookahead costs more than plain greedy: ' + res.totalManualXp + ' > ' + greedy.totalManualXp);
+  if (name === 'mid') check(res.totalManualXp < 11100000, 'lookahead should bring mid below 11.1M manual XP');
   const ahead = res.steps.reduce((a, s) => a.concat(s.lamps.filter(l => l.next)), []);
   console.log('  ahead lamps=' + ahead.length);
   (input.lampExclude || []).forEach(x => check(!res.steps.some(s => s.lamps.some(l => l.skill === x)), 'lamp on excluded skill ' + x));
   if (name === 'near quest cape') check(ahead.length > 0, 'spare lamps should go towards Elite');
   if (name === 'fresh' || name === 'fresh + elite diaries') check(ahead.length === 0, 'no next tier, so no ahead lamps');
-}
+});
 // deprioritize: one-off quests (nothing needs them) move later, Very Long ones are exempt
-{
+job('one-offs move later', () => {
   const base = Object.assign({}, profiles.fresh, { boosts: D.boosts }), dep = Object.assign({}, base, { deprioritize: true });
   const pos = (r, n) => r.steps.filter(s => s.type !== 'train').findIndex(s => s.name === n);
   const a = P.plan(D, base), b = P.plan(D, dep);
@@ -188,9 +198,9 @@ for (const [name, input] of Object.entries(profiles)) {
   check(b.steps.length > 0 && b.unresolved.length === 0, 'deprioritized plan complete');
   // just-in-time miniquests: His Faithful Servants only matters for Desert Treasure II, so it must not come early
   check(pos(b, 'His Faithful Servants') > pos(a, 'His Faithful Servants'), 'His Faithful Servants should move later: ' + pos(a, 'His Faithful Servants') + ' -> ' + pos(b, 'His Faithful Servants'));
-}
+});
 // diaries and quests needed only by diaries wait by default (quest cape first)
-{
+job('diaries wait', () => {
   const base = Object.assign({}, profiles.fresh, { boosts: D.boosts }), dia = Object.assign({}, profiles['fresh + hard diaries'], { boosts: D.boosts });
   const qpos = (r, n) => r.steps.filter(s => s.type === 'quest').findIndex(s => s.name === n);
   const a = P.plan(D, base), b = P.plan(D, dia);
@@ -205,9 +215,9 @@ for (const [name, input] of Object.entries(profiles)) {
     check(st.lamps.some(l => later.has(l.skill)), 'diary ' + st.name + ' at #' + st.n + ' comes before the last quest but its lamp saves no training');
   });
   console.log('diaries before the last quest (fresh + hard): ' + early);
-}
+});
 // a doable diary-only quest whose XP no upcoming training needs waits past that training (default, and with the checkbox)
-{
+job('diary-only quest waits past unrelated training', () => {
   const left = new Set(['Spirits of the Elid', 'Enakhra\'s Lament', 'Desert Treasure I', 'Legends\' Quest', 'Dragon Slayer II', 'Song of the Elves', 'Monkey Madness II']);
   const lv = {}; Object.keys(D.boosts).forEach(s => { lv[s] = ['Magic', 'Thieving', 'Prayer', 'Mining', 'Ranged'].includes(s) ? 75 : 45; });
   const base = { xp: xpAtLevels(lv, 45), doneQuests: allQuests.filter(n => !left.has(n)), doneDiaries: [],
@@ -218,7 +228,7 @@ for (const [name, input] of Object.entries(profiles)) {
     check(at > firstTrain, 'Spirits of the Elid should wait past unrelated training: step ' + at + ', first train ' + firstTrain);
     check(b.unresolved.length === 0, 'diary-only wait plan complete');
   });
-}
+});
 // a diary-only quest never goes early alone: while other quests are left, only diary-only quests and miniquests may stand
 // between it and the next diary (a chain that ends in its diary)
 function earlyAlone(r) {
@@ -245,19 +255,45 @@ function earlyAlone(r) {
   });
   return bad;
 }
-['mid', 'fresh + hard diaries', 'fresh + elite diaries'].forEach(n => {
+['mid', 'fresh + hard diaries', 'fresh + elite diaries'].forEach(n => job('no diary-only quest alone: ' + n, () => {
   const bad = earlyAlone(P.plan(D, profiles[n]));
   check(bad.length === 0, n + ': diary-only quest goes early without its diary: ' + bad.join(', '));
-});
+}));
 // a chain (Fairytale I + II) comes early with its diaries when their lamps save training for Desert Treasure II
-{
+job('chain comes early with its diaries', () => {
   const names = P.plan(D, profiles.mid).steps.map(s => s.name);
   check(names.indexOf('Lumbridge & Draynor Medium') < names.indexOf('Desert Treasure II - The Fallen Empire'), 'Fairytale II chain + Lumbridge Medium should come before Desert Treasure II');
-}
+});
+job('diary boost flags', () => {
 // diary boost flags: the wiki/QH exceptions are never boosted, the rest are
 const flag = (r, t, s) => D.diaries.find(d => d.region === r && d.tier === t).skills.find(x => x.s === s).boost;
 [['Ardougne', 'Elite', 'Fishing'], ['Desert', 'Elite', 'Thieving'], ['Western Provinces', 'Elite', 'Slayer'], ['Varrock', 'Hard', 'Construction'],
   ['Wilderness', 'Elite', 'Strength']].forEach(a => check(flag(...a) === false, a.join(' ') + ' must not be boostable'));
 [['Ardougne', 'Elite', 'Smithing'], ['Ardougne', 'Elite', 'Agility']].forEach(a => check(flag(...a) === true, a.join(' ') + ' must be boostable'));
-console.log(failures ? '\n' + failures + ' check(s) FAILED' : '\nall checks passed');
-process.exit(failures ? 1 : 0);
+});
+
+const only = process.argv.indexOf('--job');
+if (only >= 0) {
+  const j = jobs.find(x => x[0] === process.argv[only + 1]);
+  if (!j) { console.log('no such job; jobs: ' + jobs.map(x => x[0]).join(' | ')); process.exit(1); }
+  j[1]();
+  process.exit(failures ? 1 : 0);
+}
+const out = [], queue = jobs.map((j, i) => i);
+let failed = 0, running = 0;
+function next() {
+  if (!queue.length) {
+    if (running) return;
+    console.log(out.join('') + (failed ? '\n' + failed + ' of ' + jobs.length + ' jobs FAILED' : '\nall checks passed (' + jobs.length + ' jobs)'));
+    process.exit(failed ? 1 : 0);
+  }
+  const i = queue.shift();
+  running++;
+  execFile(process.execPath, [__filename, '--job', jobs[i][0]], (err, stdout, stderr) => {
+    running--;
+    if (err) failed++;
+    out[i] = (err ? 'FAILED ' : 'ok     ') + jobs[i][0] + '\n' + stdout + stderr;
+    next();
+  });
+}
+for (let n = Math.max(1, Math.min(6, os.cpus().length >> 1)); n > 0 && queue.length; n--) next();

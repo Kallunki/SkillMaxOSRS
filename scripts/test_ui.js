@@ -130,6 +130,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check($(d, 'plan').children.length < nHard, 'plan shrinks without diaries: ' + $(d, 'plan').children.length + ' < ' + nHard);
   $(d, 'setall').value = 'Medium'; change(d, $(d, 'setall'));
 
+  console.log('9. lookahead replaces the greedy plan');
+  const shownXp = () => +[...$(d, 'sum').children].find(x => /manual XP/.test(x.textContent)).textContent.replace(/\D/g, '');
+  const greedyXp = shownXp();
+  check(!!$(d, 'better'), 'hint shown while a cheaper order is looked for');
+  for (let i = 0; i < 150 && $(d, 'better'); i++) await sleep(100);
+  check(!$(d, 'better') && shownXp() < greedyXp, 'cheaper plan shown afterwards: ' + shownXp() + ' < ' + greedyXp);
+
   console.log('10. boost edit');
   const agi = [...$(d, 'skills').children].find(r => r.children[0].textContent === 'Agility').querySelector('input.bo');
   agi.value = '7'; change(d, agi);
