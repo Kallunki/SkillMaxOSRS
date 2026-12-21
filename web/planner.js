@@ -35,12 +35,49 @@
     return lo;
   }
 
+  // Combat level in whole 1/40ths (no rounding errors): Defence, Hitpoints and half of Prayer count 0.25 each, and the
+  // best attack style 0.325 per level (Ranged and Magic one and a half times).
+  var STYLES = [['Attack', 'Strength'], ['Ranged'], ['Magic']];
+  function combatPoints(s, level) {
+    if (s === 'Prayer') return 10 * Math.floor(level / 2);
+    if (s === 'Defence' || s === 'Hitpoints') return 10 * level;
+    return 13 * (s === 'Ranged' || s === 'Magic' ? Math.floor(level * 1.5) : level);
+  }
+  function stylePoints(style, lv) {
+    return style.concat(['Defence', 'Hitpoints', 'Prayer']).reduce(function (n, s) { return n + combatPoints(s, lv[s]); }, 0);
+  }
   function combatLevel(lv) {
-    var base = 0.25 * (lv.Defence + lv.Hitpoints + Math.floor(lv.Prayer / 2));
-    var melee = 0.325 * (lv.Attack + lv.Strength);
-    var ranged = 0.325 * Math.floor(lv.Ranged * 1.5);
-    var mage = 0.325 * Math.floor(lv.Magic * 1.5);
-    return Math.floor(base + Math.max(melee, ranged, mage));
+    return Math.floor(Math.max.apply(null, STYLES.map(function (st) { return stylePoints(st, lv); })) / 40);
+  }
+
+  // Cheapest levels that lift the combat level of `lv` to `want`: {skill: newLevel} for the raised skills ({} when it cannot
+  // be reached). cost(s, level) is the price of having s at that level. Exact: per attack style a table of the cheapest
+  // way to get each number of missing points, one skill at a time.
+  function raiseCombat(lv, want, cost) {
+    var best = {}, bestCost = Infinity;
+    if (combatLevel(lv) >= want) return best;
+    STYLES.forEach(function (style) {
+      var miss = want * 40 - stylePoints(style, lv), table = [0], chosen = [];
+      for (var i = 1; i <= miss; i++) table.push(Infinity);
+      var sk = style.concat(['Defence', 'Hitpoints', 'Prayer']);
+      sk.forEach(function (s) {
+        var next = table.slice(), from = {}; // from[points] = [level of s, points before s]
+        for (var l = lv[s] + 1, pts = 0; l <= MAX_LEVEL && pts < miss; l++) {
+          pts = combatPoints(s, l) - combatPoints(s, lv[s]);
+          var c = cost(s, l) - cost(s, lv[s]);
+          if (c >= bestCost) break;
+          for (var k = 0; k < miss; k++) {
+            var to = Math.min(miss, k + pts);
+            if (table[k] + c < next[to]) { next[to] = table[k] + c; from[to] = [l, k]; }
+          }
+        }
+        table = next; chosen.push(from);
+      });
+      if (table[miss] >= bestCost) return;
+      bestCost = table[miss]; best = {};
+      for (var n = sk.length - 1, p = miss; n >= 0; n--) if (chosen[n][p]) { best[sk[n]] = chosen[n][p][0]; p = chosen[n][p][1]; }
+    });
+    return best;
   }
 
   // ---- task construction -----------------------------------------------------------------------------------------
@@ -247,9 +284,9 @@
       });
       // Combat level requirements: raise the cheapest skills until the projected final levels reach the maximum.
       if (maxCombat > 0) {
-        var proj = {};
-        skills.forEach(function (s) { proj[s] = Math.max(T[s], levelOf(xp[s] + fixed[s])); });
-        var add = raiseCombat(proj, maxCombat);
+        var proj = {}, sure = {};
+        skills.forEach(function (s) { sure[s] = Math.max(xpFor(T[s]), xp[s] + fixed[s]); proj[s] = levelOf(sure[s]); });
+        var add = cheapestCombat(proj, maxCombat, sure, sure);
         Object.keys(add).forEach(function (s) { if (add[s] > T[s]) T[s] = add[s]; });
       }
       // Pooled lamp estimate (ignores minLvl/timing): biggest lamps first, to the skill with the largest deficit.
@@ -270,31 +307,17 @@
       return { T: T, fixed: fixed, lampAlloc: lampAlloc, minManual: deficit };
     }
 
-    // Cheapest way (greedy, one combat level at a time) to lift the combat level of `lv` to `want`.
-    // Returns {skill: newLevel} for the raised skills. Memoised: analyse() asks the same question many times.
+    // raiseCombat with, per combat skill, the XP that comes for free (free) and the XP level that is needed later anyway (goal):
+    // training towards goal costs nothing extra. Memoised: analyse() asks the same question many times.
     var combatMemo = {};
-    function raiseCombat(lv, want) {
-      var cs = D.combatSkills, cur = {}, out = {};
-      cs.forEach(function (s) { cur[s] = lv[s]; });
-      var key = want + ':' + cs.map(function (s) { return cur[s]; }).join(',');
-      if (combatMemo[key]) return Object.assign({}, combatMemo[key]);
-      var cmb;
-      while ((cmb = combatLevel(cur)) < want) {
-        var goal = cmb + 1, best = null, bestCost = Infinity, bestLvl = 0;
-        cs.forEach(function (s) {
-          var orig = cur[s], l = orig;
-          while (l < MAX_LEVEL && combatLevel(cur) < goal) cur[s] = ++l;
-          var ok = combatLevel(cur) >= goal;
-          cur[s] = orig;
-          if (!ok) return;
-          var cost = xpFor(l) - xpFor(orig);
-          if (cost < bestCost) { bestCost = cost; best = s; bestLvl = l; }
+    function cheapestCombat(lv, want, free, goal) {
+      var key = want + ':' + COMBAT.map(function (s) { return lv[s] + ',' + free[s] + ',' + goal[s]; }).join(';');
+      if (!combatMemo[key]) {
+        combatMemo[key] = raiseCombat(lv, want, function (s, l) { // the small second term: least training now on a tie
+          return Math.max(0, xpFor(l) - Math.max(free[s], goal[s])) + 0.001 * Math.max(0, xpFor(l) - free[s]);
         });
-        if (best === null) break;
-        cur[best] = bestLvl; out[best] = bestLvl;
       }
-      combatMemo[key] = out;
-      return Object.assign({}, out);
+      return Object.assign({}, combatMemo[key]);
     }
 
     function meets(t, lv, cmb) {
@@ -320,7 +343,7 @@
     }
 
     // Training targets for a task from the current state: {skill: level}
-    function trainTargets(t, lv) {
+    function trainTargets(t, lv, a) {
       var tg = {};
       t.skills.forEach(function (r) {
         if (lv[r.s] >= r.lvl) return;
@@ -330,7 +353,12 @@
       var after = Object.assign({}, lv);
       Object.keys(tg).forEach(function (s) { after[s] = tg[s]; });
       if (combatLevel(after) < t.combat) {
-        var add = raiseCombat(after, t.combat);
+        var late = xpAfter(t), have = {}, goal = {};
+        COMBAT.forEach(function (s) {
+          have[s] = Math.max(xp[s], xpFor(after[s]));
+          goal[s] = xpFor(a.T[s]) - Math.max(0, a.fixed[s] - (late[s] || 0)); // by hand at some point anyway
+        });
+        var add = cheapestCombat(after, t.combat, have, goal);
         Object.keys(add).forEach(function (s) { tg[s] = add[s]; });
       }
       return tg;
@@ -554,7 +582,7 @@
       if (unit) unit.forEach(function (t) { complete(t, levels()); });
       if (unit && !c.before) return;
       (c.before || []).forEach(function (t) { if (!doneIds[t.id]) complete(t, levels()); });
-      train(c.before ? trainTargets(c.t, levels()) : c.tg);
+      train(c.before ? trainTargets(c.t, levels(), analyse()) : c.tg);
       complete(c.t, levels());
     }
 
@@ -627,7 +655,7 @@
       var pick = null;
       cands.forEach(function (t) {
         if (qp < t.qp) return; // QP cannot be trained
-        var tg = trainTargets(t, lv);
+        var tg = trainTargets(t, lv, a);
         var after = Object.assign({}, lv);
         Object.keys(tg).forEach(function (s) { after[s] = tg[s]; });
         if (!meets(t, after, combatLevel(after))) return;
@@ -759,5 +787,5 @@
     };
   }
 
-  return { plan: plan, xpFor: xpFor, levelOf: levelOf, combatLevel: combatLevel };
+  return { plan: plan, xpFor: xpFor, levelOf: levelOf, combatLevel: combatLevel, raiseCombat: raiseCombat };
 });

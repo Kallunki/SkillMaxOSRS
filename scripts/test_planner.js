@@ -198,6 +198,7 @@ for (const [name, input] of Object.entries(profiles)) job(name, () => {
   check(res.totalManualXp <= greedy.totalManualXp + 0.5, 'lookahead costs more than plain greedy: ' + res.totalManualXp + ' > ' + greedy.totalManualXp);
   if (name === 'mid') check(res.totalManualXp < 11100000, 'lookahead should bring mid below 11.1M manual XP');
   if (name === 'mid + deprioritize one-offs') check(res.totalManualXp < 11100000, 'one-offs that save training should bring mid + deprioritize below 11.1M manual XP');
+  if (name === 'fresh + elite diaries') check(res.totalManualXp < 79000000, 'combat requirements should be met the cheapest way: fresh + elite below 79M manual XP');
   const ahead = res.steps.reduce((a, s) => a.concat(s.lamps.filter(l => l.next)), []);
   console.log('  ahead lamps=' + ahead.length);
   (input.lampExclude || []).forEach(x => check(!res.steps.some(s => s.lamps.some(l => l.skill === x)), 'lamp on excluded skill ' + x));
@@ -302,6 +303,27 @@ function earlyAlone(r) {
 job('chain comes early with its diaries', () => {
   const names = P.plan(D, profiles.mid).steps.map(s => s.name);
   check(names.indexOf('Lumbridge & Draynor Medium') < names.indexOf('Desert Treasure II - The Fallen Empire'), 'Fairytale II chain + Lumbridge Medium should come before Desert Treasure II');
+});
+// a combat requirement is met with the cheapest combination of levels: compared with trying every combination
+job('cheapest combat levels', () => {
+  const S = ['Attack', 'Strength', 'Defence', 'Hitpoints', 'Prayer'], up = 6;
+  const cost = (s, l) => P.xpFor(l);
+  [[60, 60, 60, 60, 45], [70, 50, 62, 66, 52], [40, 62, 45, 50, 43], [55, 58, 70, 57, 31]].forEach(v => {
+    const lv = { Ranged: 1, Magic: 1 }; S.forEach((s, i) => { lv[s] = v[i]; });
+    const want = P.combatLevel(lv) + 2;
+    let best = Infinity;
+    const visit = (i, l, sum) => {
+      if (sum >= best) return;
+      if (i === S.length) { if (P.combatLevel(l) >= want) best = sum; return; }
+      for (let n = 0; n <= up; n++) visit(i + 1, Object.assign({}, l, { [S[i]]: lv[S[i]] + n }), sum + cost(S[i], lv[S[i]] + n) - cost(S[i], lv[S[i]]));
+    };
+    visit(0, lv, 0);
+    const got = P.raiseCombat(lv, want, cost), sum = Object.keys(got).reduce((n, s) => n + cost(s, got[s]) - cost(s, lv[s]), 0);
+    check(P.combatLevel(Object.assign({}, lv, got)) >= want, 'combat ' + want + ' not reached from ' + v);
+    check(sum <= best, 'combat ' + want + ' from ' + v + ' costs ' + sum + ', cheapest is ' + best);
+  });
+  check(P.raiseCombat({ Attack: 1, Strength: 1, Defence: 1, Hitpoints: 10, Prayer: 1, Ranged: 1, Magic: 99 }, 100, cost).Magic === undefined, 'a maxed style is not raised');
+  check(Object.keys(P.raiseCombat({ Attack: 50, Strength: 50, Defence: 50, Hitpoints: 50, Prayer: 50, Ranged: 1, Magic: 1 }, 10, cost)).length === 0, 'nothing to raise');
 });
 job('diary boost flags', () => {
 // diary boost flags: the wiki/QH exceptions are never boosted, the rest are
